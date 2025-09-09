@@ -3,50 +3,33 @@
 
 The Blockchain, when initially developed by Satoshi Nakamoto, did not have interoperability in mind. However, as the technology evolved, the need for interoperability between different blockchains became apparent. This paper explores the challenges and solutions related to cross-chain transactions, focusing on the importance of interoperability in the blockchain ecosystem.
 
-The earliest appearance of cross-chain technology can be traced back to the cross-ledger interoperability protocol released by Ripple in 2012. Later, in 2014, Tendermind proposed the concept of cross-chain. The technology gained significant attention in 2016 when the founder of Ethereum published an article \textit{Chain Interoperability} at a conference.
+The earliest appearance of cross-chain technology can be traced back to the cross-ledger interoperability protocol released by Ripple in 2012 \cite{Wei:2022}. Later, in 2014, Tendermind proposed the concept of cross-chain. The technology gained significant attention in 2016 when the founder of Ethereum published an article \textit{Chain Interoperability} at a conference \cite{Wei:2022}.
 
 \medskip
 
-Read and bookmark the page above. You are recommended to follow the ``Stanford InfoLab's patented five-point structure for Introductions''. Unless there's a good argument against it, the Introduction should consist of five paragraphs answering the following five questions:
+The issue with most of the current cross-chain solutions have problems and why new, trust-minimized solutions are being developed is a trade-off often called the \textit{Interoperability Trilemma} \cite{Rafael:2024}. It states that a cross-chain solution can only at most have two of the following three properties:
 
 \begin{enumerate}
-    \item What is the problem?
-    \item Why is it interesting and important?
-    \item Why is it hard? (E.g., why do naive approaches fail?)
-    \item Why hasn't it been solved before? (Or, what's wrong with previous proposed solutions? How does mine differ?)
-    \item What are the key components of my approach and results? Also include any specific limitations.
+    \item Trustlessness: The solution does not require trust in any third party.
+    \item Extensibility: The solution can be extended to support new blockchains without significant changes.
+    \item Generalizability: The solution can support a wide range of use cases and applications.
 \end{enumerate}
 
-\paragraph{\textbf{A few notes on the use of \LaTeX.}}
-First, double quotes are done with \verb|``| and \verb|''|. For example, \verb|``double quotes''| yields ``double quotes''. Note that if you write \verb|"double quotes"|, you obtain "double quotes" (which doesn't look as nice).
+Security remains a critical challenge for cross-chain solutions. As of 2024, approximately \$3 billion have been lost to security breaches in cross-chain bridges \cite{Rafael:2024}. A major contributing factor is the reliance on \textit{external trusted parties}, such as \textit{Multisig Federations} and \textit{Trusted Oracles/Relayers}, which introduce single points of failure.
 
-Citations are done with the \verb@\cite@ command \cite{Goodfellow:2014}.
-Note that it is always preferable to be possible to read your text without the references. For example, sentences like the following should be avoided:
+Additionally, most cross-chain solutions suffer from a lack of standardization and monitoring. There are no widely accepted benchmarks to assess the security and performance of different approaches, and the decentralized nature of blockchains complicates real-time monitoring of their health and security \cite{Rafael:2024}.
 
-\begin{quote}
-    \sl
-    Generative adversarial networks were first introduced in \cite{Goodfellow:2014}.
-\end{quote}
-Instead, one can write:
-\begin{quote}
-    \sl
-    Goodfellow et al. introduced and described Generative adversarial networks~\cite{Goodfellow:2014}.
-\end{quote}
+\medskip
 
-
-Bibliographic entries are placed in the file \textsf{Bibliography.bib}.
-This is another citation \cite{McDonagh:2011dp} and this is another one \cite{Feller:2011ys}.
-\textbf{Important:} in most cases, you do not need to create the bibliographic entry manually; instead, you can use a service like Google Scholar\footnote{Extracting bibtex entries from Google Scholar: \url{https://libguides.usask.ca/c.php?g=218034&p=1445751}}, which is recommended for you to find related work.
-
-For advice on creating professional and clean tables with \LaTeX, see:
-
-\url{https://texblog.org/2017/02/06/proper-tables-with-latex/}
-
-Table~\ref{tab:example} is an example.
+To address these challenges, the industry is shifting from traditional \textbf{cross-chain} models—where heterogeneous blockchains are linked through external bridges—to \textbf{multi-chain} architectures. In multi-chain models, blockchains are interconnected through native, shared security layers, enabling more seamless and secure interoperability \cite{Rafael:2024}.
 
 \subsection{Project Objectives}
-The main objective of this project is to analyze and improve interoperability between different blockchain networks. This involves studying existing cross-chain protocols, identifying their limitations, and proposing enhancements to facilitate seamless communication and transactions across diverse blockchain ecosystems.
+The main objective of this project is to conduct a comprehensive, data-driven analysis of interoperability protocols and cross-chain transaction patterns within the blockchain ecosystem. Specifically, this work aims to:
+\begin{itemize}
+    \item Systematically collect and evaluate data on existing interoperability protocols, highlighting their architectural designs, operational mechanisms, and security models.
+    \item Identify and classify prevalent cross-chain transaction patterns, uncovering trends, commonalities, and unique approaches across different solutions.
+    \item Compare the strengths and limitations of current protocols using quantitative and qualitative metrics, with a focus on scalability, security, and extensibility.
+\end{itemize}
 
 \subsection{Paper structure}
 \lipsum[2] % remove this
-

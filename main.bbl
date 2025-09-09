@@ -20,13 +20,10 @@
 \providecommand{\BIBdecl}{\relax}
 \BIBdecl
 
-\bibitem{Goodfellow:2014}
-I.~J. Goodfellow, J.~Pouget-Abadie, M.~Mirza, B.~Xu, D.~Warde-Farley, S.~Ozair, A.~Courville, and Y.~Bengio, ``Generative adversarial nets,'' in \emph{Proceedings of the 27th International Conference on Neural Information Processing Systems - Volume 2}, 2014, p. 2672–2680.
+\bibitem{Wei:2022}
+W.~Ou, S.~Huang, J.~Zheng, Q.~Zhang, G.~Zeng, and W.~Han, ``An overview on cross-chain: Mechanism, platforms, challenges and advances,'' in \emph{Computer Networks Volume 218}, Dec 2022, pp. 1--3.
 
-\bibitem{McDonagh:2011dp}
-P.~McDonagh, C.~Vallati, A.~Pande, P.~Mohapatra, P.~Perry, and E.~Mingozzi, ``Investigation of scalable video delivery using h.264 svc on an lte network,'' in \emph{Wireless Personal Multimedia Communications (WPMC), 2011 14th International Symposium on}, Oct 2011, pp. 1--5.
-
-\bibitem{Feller:2011ys}
-C.~Feller, J.~Wuenschmann, T.~Roll, and A.~Rothermel, ``{The VP8 video codec - overview and comparison to H.264/AVC},'' in \emph{Consumer Electronics - Berlin (ICCE-Berlin), 2011 IEEE International Conference on}, 2011, pp. 57--61.
+\bibitem{Rafael:2024}
+R.~Belchior, J.~Süßenguth, Q.~Feng, T.~Hardjono, A.~Vasconcelos, and M.~Correia, ``A brief history of blockchain interoperability,'' in \emph{Computer systems organization - Dependable and fault-tolerant systems and networks}, Apr 2024, pp. 1--8.
 
 \end{thebibliography}
