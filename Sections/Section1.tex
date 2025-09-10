@@ -1,18 +1,18 @@
 
 \section{Introduction}
 
-The Blockchain, when initially developed by Satoshi Nakamoto, did not have interoperability in mind. However, as the technology evolved, the need for interoperability between different blockchains became apparent. This paper explores the challenges and solutions related to cross-chain transactions, focusing on the importance of interoperability in the blockchain ecosystem.
+While the blockchain architecture pioneered by Satoshi Nakamoto revolutionized decentralized trust, its design was inherently monolithic, creating isolated systems incapable of communication. As the technology proliferated, a diverse ecosystem of blockchains emerged, each with distinct features, leading to the critical challenge of blockchain interoperability—the ability for these independent ledgers to exchange data and value. This introduction explores the evolution of solutions to this challenge, focusing on the mechanisms that enable cross-chain transactions and their vital role in the blockchain ecosystem.
 
-The earliest appearance of cross-chain technology can be traced back to the cross-ledger interoperability protocol released by Ripple in 2012 \cite{Wei:2022}. Later, in 2014, Tendermind proposed the concept of cross-chain. The technology gained significant attention in 2016 when the founder of Ethereum published an article \textit{Chain Interoperability} at a conference \cite{Wei:2022}.
+The conceptual foundations for interoperability were laid early. The earliest significant implementation was \textbf{Ripple's Interledger Protocol (ILP)} in 2012, which adapted a traditional notary mechanism to facilitate transfers across different ledger systems \cite{Wei:2022}. The specific term \textit{cross-chain} was then formally introduced by the \textbf{Tendermint} team in 2014. The field gained mainstream traction and academic attention in 2016, catalyzed by Vitalik Buterin's seminal article, \textit{Chain Interoperability}, which provided a crucial framework for understanding the problem and its potential solutions \cite{Wei:2022}.
 
 \medskip
 
 The issue with most of the current cross-chain solutions have problems and why new, trust-minimized solutions are being developed is a trade-off often called the \textit{Interoperability Trilemma} \cite{Rafael:2024}. It states that a cross-chain solution can only at most have two of the following three properties:
 
 \begin{enumerate}
-    \item Trustlessness: The solution does not require trust in any third party.
-    \item Extensibility: The solution can be extended to support new blockchains without significant changes.
-    \item Generalizability: The solution can support a wide range of use cases and applications.
+    \item \textbf{Trustlessness}: The solution does not require trust in any third party.
+    \item \textbf{Extensibility}: The solution can be extended to support new blockchains without significant changes.
+    \item \textbf{Generalizability}: The solution can support a wide range of use cases and applications.
 \end{enumerate}
 
 Security remains a critical challenge for cross-chain solutions. As of 2024, approximately \$3 billion have been lost to security breaches in cross-chain bridges \cite{Rafael:2024}. A major contributing factor is the reliance on \textit{external trusted parties}, such as \textit{Multisig Federations} and \textit{Trusted Oracles/Relayers}, which introduce single points of failure.
