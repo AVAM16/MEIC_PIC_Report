@@ -26,4 +26,7 @@ W.~Ou, S.~Huang, J.~Zheng, Q.~Zhang, G.~Zeng, and W.~Han, ``An overview on cross
 \bibitem{Rafael:2024}
 R.~Belchior, J.~Süßenguth, Q.~Feng, T.~Hardjono, A.~Vasconcelos, and M.~Correia, ``A brief history of blockchain interoperability,'' in \emph{Computer systems organization - Dependable and fault-tolerant systems and networks}, Apr 2024, pp. 1--8.
 
+\bibitem{Andre:2025}
+A.~Augusto, A.~Vasconcelos, M.~Correia, and L.~Zhang, ``Xchaindatagen: A cross-chain dataset generation framework,'' Mar 2025, pp. 1--10.
+
 \end{thebibliography}
