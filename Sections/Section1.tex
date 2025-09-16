@@ -5,7 +5,7 @@ While the blockchain architecture pioneered by Satoshi Nakamoto revolutionized d
 
 \medskip
 
-The conceptual foundations for interoperability were laid early. The earliest significant implementation was \textbf{Ripple's Interledger Protocol (ILP)} in 2012, which adapted a traditional notary mechanism to facilitate transfers across different ledger systems \cite{Wei:2022}. The specific term \textit{cross-chain} was then formally introduced by the \textbf{Tendermint} team in 2014. The field gained mainstream traction and academic attention in 2016, catalyzed by Vitalik Buterin's seminal article, \textit{Chain Interoperability}, which provided a crucial framework for understanding the problem and its potential solutions \cite{Wei:2022}.
+The conceptual foundations for interoperability were laid early. The earliest significant implementation was Ripple's Interledger Protocol (ILP) in 2012, which adapted a traditional notary mechanism to facilitate transfers across different ledger systems \cite{Wei:2022}. The specific term \textit{cross-chain} was then formally introduced by the Tendermint team in 2014. The field gained mainstream traction and academic attention in 2016, catalyzed by Vitalik Buterin's seminal article, \textit{Chain Interoperability}, which provided a crucial framework for understanding the problem and its potential solutions \cite{Wei:2022}.
 
 \medskip
 
@@ -22,7 +22,7 @@ Additionally, most cross-chain solutions suffer from a lack of standardization a
 
 \medskip
 
-To address these challenges, the industry is shifting from traditional \textbf{cross-chain} models—where heterogeneous blockchains are linked through external bridges—to \textbf{multi-chain} architectures. In multi-chain models, blockchains are interconnected through native, shared security layers, enabling more seamless and secure interoperability \cite{Rafael:2024}.
+To address these challenges, the industry is shifting from traditional cross-chain models—where heterogeneous blockchains are linked through external bridges—to multi-chain architectures. In multi-chain models, blockchains are interconnected through native, shared security layers, enabling more seamless and secure interoperability \cite{Rafael:2024}.
 
 \medskip
 
@@ -31,9 +31,11 @@ The blockchain ecosystem has evolved to include both Layer 1 (L1) and Layer 2 (L
 \newpage
 
 \subsection{Project Objectives}
-The main objective of this project is to conduct a comprehensive, data-driven analysis of interoperability protocols and cross-chain transaction patterns within the blockchain ecosystem. Specifically, this work aims to:
+This thesis aims to perform an empirical, data-driven study of interoperability protocols and cross-chain transaction patterns. The work will focus on collecting, structuring, and analyzing on-chain data from multiple bridges and messaging protocols across several blockchains. The specific objectives are:
 \begin{itemize}
-    \item Systematically collect and evaluate data on existing interoperability protocols, highlighting their architectural designs, operational mechanisms, and security models.
-    \item Identify and classify prevalent cross-chain transaction patterns, uncovering trends, commonalities, and unique approaches across different solutions.
-    \item Compare the strengths and limitations of current protocols using quantitative and qualitative metrics, with a focus on scalability, security, and extensibility.
+    \item Extract and analyze transaction flows, protocol events, token transfers, and verification logic to identify patterns such as protocol usage trends, asset/token flows, protocol fee models, cross-chain mixing (for laundering or traceability hardening), and artificial TVL or cross-chain transactions.
+    \item Explore additional aspects including transaction frequency, validator behavior, gas costs, and latency to provide a comprehensive view of operational characteristics.
+    \item Conduct in-depth data analysis of usage patterns, operational costs, and latency characteristics in existing interoperability protocols.
+    \item Develop visualizations and metrics to summarize empirical findings, and discuss their implications for protocol design and security.
+    \item Contribute to the academic community through paper publication and by informing best practices for secure and efficient interoperability.
 \end{itemize}

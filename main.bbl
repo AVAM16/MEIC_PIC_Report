@@ -29,4 +29,10 @@ R.~Belchior, J.~Süßenguth, Q.~Feng, T.~Hardjono, A.~Vasconcelos, and M.~Correi
 \bibitem{Andre:2025}
 A.~Augusto, A.~Vasconcelos, M.~Correia, and L.~Zhang, ``Xchaindatagen: A cross-chain dataset generation framework,'' Mar 2025, pp. 1--10.
 
+\bibitem{Satoshi:2008}
+S.~Nakamoto, ``Bitcoin: A peer-to-peer electronic cash system,'' 2008.
+
+\bibitem{Gudgeon:2020}
+L.~Gudgeon, P.~Moreno-Sanchez, S.~Roos, P.~McCorry, and A.~Gervais, ``Sok: Layer-two blockchain protocols,'' in \emph{Financial Cryptography and Data Security - FC 2020}, Jul 2020.
+
 \end{thebibliography}
