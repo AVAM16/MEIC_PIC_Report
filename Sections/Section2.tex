@@ -22,43 +22,70 @@ L2 protocols face challenges such as liquidity fragmentation, interoperability b
 Sidechains are separate blockchains connected to a parent chain, using their own consensus algorithms to validate transactions and reduce the parent chain's load. They allow assets from the parent chain to be used directly on the sidechain via a two-way peg—a mechanism enabling asset transfers between chains at a set exchange rate, typically secured by Simplified Payment Verification (SPV) proofs. Two-way pegs can be symmetric (requiring SPV proofs in both directions) or asymmetric (only needed when moving assets back to the parent chain). While sidechains offer flexibility and interoperability, they introduce added complexity, new attack vectors, and increased risks from centralized mining. \cite{Gudgeon:2020}
 
 \subsubsection{Blockchain Interoperability Mechanisms}
-As said by Wegner in 1996, “interoperability is the ability of two or more software components to cooperate despite differences in language, interface, and execution platforms”.
+\lipsum[1]
+\medbreak
 %Cite SoK: Cross-Chain Bridging Architectural Design Flaws and Mitigations
 \lipsum[1]
 \medbreak
-%Cite SoK: Security and Privacy of Blockchain Interoperability.
-The literature agrees on the existence of three modes of interoperability: asset exchanges (AE), data transfers (DT), and asset transfers (AT). Different interoperation modes require distinct protocol architectures, providing different security and privacy guarantees.
+The literature agrees on the existence of three modes of interoperability: asset exchanges (AE), data transfers (DT), and asset transfers (AT). Different interoperation modes require distinct protocol architectures, providing different security and privacy guarantees. \cite{Andre:2024}
 
 \subsubsection{Privacy and Security of Interoperability}
-%Cite SoK: Security and Privacy of Blockchain Interoperability.
 The secure interoperation of different blockchains involves establishing a new security boundary that depends on the security of at least two existing networks and involves multiple design trade-offs.
-White-hat hackers have been compensated over 20M USD through bug bounty programs, preventing potential losses of a staggering 1B USD.
+White-hat hackers have been compensated over 20M USD through bug bounty programs, preventing potential losses of a staggering 1B USD. \cite{Andre:2024}
 \medbreak
-These are the current security approaches:
-\begin{itemize}
-    \item \textbf{Centralization}
-    \item \textbf{Trusted Computation}
-    \item \textbf{Permissionless Networks}
-    \item \textbf{Permissioned Networks}
-    \item \textbf{Inclusion Proofs}
-    \item \textbf{Validity Proofs}
-    \item \textbf{Fraud Proofs}
-    \item \textbf{Secret-based and time-based locks}
-\end{itemize}
+Security and privacy properties were proposed in the paper \textit{SoK: Security and Privacy of Blockchain Interoperability} \cite{Andre:2024} and are summarized in Table~\ref{tab:sec_priv_properties}.
+\begin{table}[ht]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|l|p{8cm}|}
+        \hline
+        \multirow{6.5}{*}{\rotatebox[origin=c]{90}{\textbf{Security}}}
+         & \textbf{Property}          & \textbf{Definition}                                                                                                   \\ \cline{2-3}
+         & Integrity                  & Every cross-chain transaction follows the protocol's rules.                                                           \\ \cline{2-3}
+         & Accountability             & Events are publicly verifiable and violations can be proven and traced.                                               \\ \cline{2-3}
+         & Availability               & The system can always process valid cross-chain transactions.                                                         \\ \hline
+        \multirow{7.5}{*}{\rotatebox[origin=c]{90}{\textbf{Privacy}}}
+         & Cross-Chain Unlinkability  & Transactions on different chains cannot be linked by external parties, even if they involve related accounts.         \\ \cline{2-3}
+         & Cross-Chain Anonymity      & The identity of an account cannot be linked to its transactions across chains, and those transactions are unlinkable. \\ \cline{2-3}
+         & Cross-Chain Conﬁdentiality & The content of any cross-chain transaction is indistinguishable from others, regardless of sender or recipient.       \\ \hline
+    \end{tabular}
+    \caption{Security and Privacy Approaches in Blockchain Interoperability}
+    \label{tab:sec_priv_properties}
+\end{table}
 \medbreak
-These are the current privacy approaches:
-\begin{itemize}
-    \item \textbf{Zero Knowledge Proofs}
-    \item \textbf{Trusted Execution Environments}
-    \item \textbf{Adaptor Signatures}
-    \item \textbf{Blind Signatures}
-    \item \textbf{Ring Signatures}
-    \item \textbf{Homomorphic Encryption}
-\end{itemize}
+% To achieve these properties, various security and privacy approaches can be employed, each with its own trade-offs in terms of complexity, performance, and trust assumptions.
+% \medbreak
+% These security and privacy approaches were found in literature in the paper \textit{SoK: Security and Privacy of Blockchain Interoperability} \cite{Andre:2024} and are summarized in Table~\ref{tab:sec_priv_approaches}.
+% \begin{table}[ht]
+%     \centering
+%     \renewcommand{\arraystretch}{1.3}
+%     \begin{tabular}{|c|l|p{7cm}|}
+%         \hline
+%         \multirow{9}{*}{\rotatebox[origin=c]{90}{\textbf{Security}}}
+%          & \textbf{Definition}               & \textbf{Approach} \\ \cline{2-3}
+%          & Centralization                    &                   \\ \cline{2-3}
+%          & Trusted Computation               &                   \\ \cline{2-3}
+%          & Permissionless Networks           &                   \\ \cline{2-3}
+%          & Permissioned Networks             &                   \\ \cline{2-3}
+%          & Inclusion Proofs                  &                   \\ \cline{2-3}
+%          & Validity Proofs                   &                   \\ \cline{2-3}
+%          & Fraud Proofs                      &                   \\ \cline{2-3}
+%          & Secret-based and time-based locks &                   \\ \hline
+%         \multirow{7}{*}{\rotatebox[origin=c]{90}{\textbf{Privacy-preserving}}}
+%          & Zero Knowledge Proofs             &                   \\ \cline{2-3}
+%          & Trusted Execution Environments    &                   \\ \cline{2-3}
+%          & Adaptor Signatures                &                   \\ \cline{2-3}
+%          & Blind Signatures                  &                   \\ \cline{2-3}
+%          & Ring Signatures                   &                   \\ \cline{2-3}
+%          & Homomorphic Encryption            &                   \\ \hline
+%     \end{tabular}
+%     \caption{Security and Privacy Approaches in Blockchain Interoperability}
+%     \label{tab:sec_priv_approaches}
+% \end{table}
 
 The importance of comprehensive security in cross-chain operations cannot be understated. Despite extensive research conducted on cross-chain security, ensuring protection across the entire stack remains imperative. Given the vast attack surface, relying solely on preventive measures, such as continuous monitoring and proactive security, does not suffice.
 \medbreak
-Theoretical vulnerabilities and 14 cross-chain bridge hacks were correlated, collectively responsible for 94\% of the total hacked value up to date. The data shows that security is a more pressing concern than privacy and that permissioned intermediary networks are the most vulnerable security approach. Regarding privacy, a survey reveals a prevalent reliance on zero-knowledge technology. Although this method is promising, it requires extensive additional research before being widely adopted. 
+Theoretical vulnerabilities and 14 cross-chain bridge hacks were correlated, collectively responsible for 94\% of the total hacked value up to date. The data shows that security is a more pressing concern than privacy and that permissioned intermediary networks are the most vulnerable security approach. Regarding privacy, a survey reveals a prevalent reliance on zero-knowledge technology. Although this method is promising, it requires extensive additional research before being widely adopted.
 
 % Consider Table~\ref{tab:example} below.
 %% For tables, see:

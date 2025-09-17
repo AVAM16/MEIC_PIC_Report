@@ -35,4 +35,7 @@ S.~Nakamoto, ``Bitcoin: A peer-to-peer electronic cash system,'' 2008.
 \bibitem{Gudgeon:2020}
 L.~Gudgeon, P.~Moreno-Sanchez, S.~Roos, P.~McCorry, and A.~Gervais, ``Sok: Layer-two blockchain protocols,'' in \emph{Financial Cryptography and Data Security - FC 2020}, Jul 2020.
 
+\bibitem{Andre:2024}
+A.~Augusto, R.~Belchior, M.~Correia, A.~Vasconcelos, L.~Zhang, and T.~Hardjono, ``Sok: Security and privacy of blockchain interoperability,'' in \emph{2024 IEEE Symposium on Security and Privacy (SP)}, IEEE, Ed., May 2024, pp. 3840--3852.
+
 \end{thebibliography}
