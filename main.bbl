@@ -32,8 +32,14 @@ A.~Augusto, A.~Vasconcelos, M.~Correia, and L.~Zhang, ``Xchaindatagen: A cross-c
 \bibitem{Satoshi:2008}
 S.~Nakamoto, ``Bitcoin: A peer-to-peer electronic cash system,'' 2008.
 
+\bibitem{Wu:2025}
+H.~Wu, X.~Ren, M.~Liu, T.~Liu, Y.~Wang, C.~Zhang, and L.~Zhu, ``Cross-chain transaction auditing with truth discovery,'' in \emph{Algorithms and Architectures for Parallel Processing}, Springer, Ed., Feb 2025, pp. 122--140.
+
 \bibitem{Gudgeon:2020}
 L.~Gudgeon, P.~Moreno-Sanchez, S.~Roos, P.~McCorry, and A.~Gervais, ``Sok: Layer-two blockchain protocols,'' in \emph{Financial Cryptography and Data Security - FC 2020}, Jul 2020.
+
+\bibitem{Jakob:2024}
+J.~S. Notland, J.~Li, M.~Nowostawski, and P.~H. Haro, ``Sok: Cross-chain bridging architectural design flaws and mitigations,'' in \emph{Blockchain: Research and Applications}, Elsevier, Ed., Jun 2025, pp. 1--13.
 
 \bibitem{Andre:2024}
 A.~Augusto, R.~Belchior, M.~Correia, A.~Vasconcelos, L.~Zhang, and T.~Hardjono, ``Sok: Security and privacy of blockchain interoperability,'' in \emph{2024 IEEE Symposium on Security and Privacy (SP)}, IEEE, Ed., May 2024, pp. 3840--3852.

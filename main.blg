@@ -1,0 +1,59 @@
+This is BibTeX, Version 0.99d (TeX Live 2026/dev/Arch Linux)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: IEEEtran.bst
+Reallocated singl_function (elt_size=8) to 100 items from 50.
+Reallocated singl_function (elt_size=8) to 100 items from 50.
+Reallocated singl_function (elt_size=8) to 100 items from 50.
+Reallocated wiz_functions (elt_size=8) to 6000 items from 3000.
+Reallocated singl_function (elt_size=8) to 100 items from 50.
+Database file #1: ./Bibliography.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+Warning--empty booktitle in Andre:2025
+Warning--empty booktitle in Satoshi:2008
+
+Done.
+You've used 8 entries,
+            4087 wiz_defined-function locations,
+            879 strings with 8950 characters,
+and the built_in function-call counts, 6480 in all, are:
+= -- 435
+> -- 205
+< -- 36
++ -- 105
+- -- 42
+* -- 326
+:= -- 918
+add.period$ -- 16
+call.type$ -- 8
+change.case$ -- 14
+chr.to.int$ -- 90
+cite$ -- 10
+duplicate$ -- 467
+empty$ -- 601
+format.name$ -- 49
+if$ -- 1524
+int.to.chr$ -- 0
+int.to.str$ -- 8
+missing$ -- 101
+newline$ -- 47
+num.names$ -- 14
+pop$ -- 277
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 2
+skip$ -- 472
+stack$ -- 0
+substring$ -- 216
+swap$ -- 344
+text.length$ -- 6
+text.prefix$ -- 0
+top$ -- 5
+type$ -- 8
+warning$ -- 2
+while$ -- 29
+width$ -- 9
+write$ -- 93
+(There were 2 warnings)
