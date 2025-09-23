@@ -1,5 +1,37 @@
 \section{Related Work}
 \subsection{XChainDataGen}
+\textit{XChainDataGen} \cite{Andre:2025} is a tool to extract cross-chain data from blockchains and generate datasets of cross-chain transactions. The framework, at the time of writing, supports 8 bridges deployed across 11 blockchains. The dataset consists of \textbf{11\hspace{0.1em}285\hspace{0.1em}753} cross-chain transactions, involving 5 bridges during the last 7 months of 2024.
+\medbreak
+The paper also compares the major cross-chain bridges in terms of transaction processing performance, costs incurred by users and security, cost and performance trade-offs.
+% continue... after chapter 3 of the paper
 \subsection{CrossAAD}
+\textit{CrossAAD} \cite{Lin:2025} is a cross-chain abnormal account detection approach to protect cross-chain transactions. It is built on top of a cross-chain bridge dataset. The dataset is integrated with feature extraction and processing and XGBoost model. 4 models are compared. The dataset has \textbf{425\hspace{0.1em}889} transactions.
+\medbreak
+The approach detects suspicious cross-chain accounts and reminds user when they attempt to transfer assets to these accounts. The precision and recall of the model on normal labels are 0.95 and 0.87 respectively, and on abnormal labels are 0.71 and 0.87 respectively.
+\medbreak
+The dataset was crawled from the Multichain\footnote{https://scan.multichain.org} website. Multichain supports 93 different chains and has a transaction volume of 104.4B USD, as of June 2021. The dataset spans from 17/08/2020 to 28/04/2023 and contains over 5.5 million cross-chain transactions with the following attributes:
+\medbreak
+\begin{minipage}[t]{0.48\textwidth}
+    \begin{itemize}
+        \item Source chain hash
+        \item Target chain hash
+        \item Source chain
+        \item Target chain
+        \item From
+        \item To
+    \end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \begin{itemize}
+        \item Date
+        \item CoinType
+        \item Send the number
+        \item Number of receiving
+        \item Status
+    \end{itemize}
+\end{minipage}
 \subsection{BlockMAP}
+The paper \textit{MAP the Blockchain World: A Trustless and Scalable Blockchain Interoperability Protocol for Cross-chain Applications} \cite{Cao:2025} proposes a new interoperability protocol called \textit{MAP}.
 \subsection{Blockchain Analysis of the Bitcoin Market}
+This paper \cite{Makarov:2022} provides a detailed analysis of the Bitcoin network.

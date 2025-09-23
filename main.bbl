@@ -50,4 +50,13 @@ G.~Wood, ``Polkadot: Vision for a heterogeneous multi-chain framework,'' 2016.
 \bibitem{Kwon:2019}
 J.~Kwon and E.~Buchman, ``Cosmos whitepaper: A network of distributed ledgers,'' 2019.
 
+\bibitem{Lin:2025}
+Y.~Lin, P.~Jiang, F.~Guo, and L.~Zhu, ``Crossaad: Cross-chain abnormal account detection,'' in \emph{Algorithms and Architectures for Parallel Processing}, Springer, Ed., Feb 2025, pp. 84--104.
+
+\bibitem{Cao:2025}
+Y.~Cao, J.~Cao, D.~Bai, L.~Wen, Y.~Liu, and R.~Li, ``Map the blockchain world: A trustless and scalable blockchain interoperability protocol for cross-chain applications,'' in \emph{WWW '25: Proceedings of the ACM on Web Conference 2025}, Apr 2025, pp. 717--726.
+
+\bibitem{Makarov:2022}
+I.~Makarov and A.~Schoar, ``Blockchain analysis of the bitcoin market,'' April 2022.
+
 \end{thebibliography}

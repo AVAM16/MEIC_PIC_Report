@@ -1,13 +1,12 @@
-
 \section{Introduction}
 
 While the blockchain architecture pioneered by Satoshi Nakamoto revolutionized decentralized trust, its design was inherently monolithic, creating isolated systems incapable of communication. As the technology proliferated, a diverse ecosystem of blockchains emerged, each with distinct features, leading to the critical challenge of blockchain interoperability—the ability for these independent ledgers to exchange data and value. This introduction explores the evolution of solutions to this challenge, focusing on the mechanisms that enable cross-chain transactions and their vital role in the blockchain ecosystem.
 
-\medskip
+\medbreak
 
 The conceptual foundations for interoperability were laid early. The earliest significant implementation was Ripple's Interledger Protocol (ILP) in 2012, which adapted a traditional notary mechanism to facilitate transfers across different ledger systems \cite{Wei:2022}. The specific term \textit{cross-chain} was then formally introduced by the Tendermint team in 2014. The field gained mainstream traction and academic attention in 2016, catalyzed by Vitalik Buterin's seminal article, \textit{Chain Interoperability}, which provided a crucial framework for understanding the problem and its potential solutions \cite{Wei:2022}.
 
-\medskip
+\medbreak
 
 The issue with most of the current cross-chain solutions have problems and why new, trust-minimized solutions are being developed is a trade-off often called the \textit{Interoperability Trilemma} \cite{Rafael:2024}. It states that a cross-chain solution can only at most have two of the following three properties:
 
@@ -20,11 +19,11 @@ The issue with most of the current cross-chain solutions have problems and why n
 Security remains a critical challenge for cross-chain solutions. As of 2024, approximately \$3 billion have been lost to security breaches in cross-chain bridges \cite{Rafael:2024}. A major contributing factor is the reliance on \textit{external trusted parties}, such as \textit{Multisig Federations} and \textit{Trusted Oracles/Relayers}, which introduce single points of failure.
 Additionally, most cross-chain solutions suffer from a lack of standardization and monitoring. There are no widely accepted benchmarks to assess the security and performance of different approaches, and the decentralized nature of blockchains complicates real-time monitoring of their health and security \cite{Rafael:2024}.
 
-\medskip
+\medbreak
 
 To address these challenges, the industry is shifting from traditional cross-chain models—where heterogeneous blockchains are linked through external bridges—to multi-chain architectures. In multi-chain models, blockchains are interconnected through native, shared security layers, enabling more seamless and secure interoperability \cite{Rafael:2024}.
 
-\medskip
+\medbreak
 
 The blockchain ecosystem has evolved to include both Layer 1 (L1) and Layer 2 (L2) networks, each optimizing different aspects of the blockchain trilemma: scalability, decentralization, and security. L1 blockchains, such as Ethereum and Bitcoin, serve as foundational settlement layers but are often limited by low throughput and high transaction costs. To address these limitations, L2 solutions—such as rollups and sidechains—have been developed to process transactions off-chain or in batches, inheriting the security of their underlying L1s while offering lower fees and faster processing times. Interoperability between L1s and L2s is crucial for reducing liquidity fragmentation and enabling seamless asset and data transfers across the increasingly diverse blockchain landscape. Bridges and cross-chain protocols facilitate this communication, but their design introduces trade-offs in terms of security, cost, and performance, as highlighted by recent empirical studies \cite{Andre:2025}.
 
