@@ -1,9 +1,25 @@
 \section{Related Work}
 \subsection{XChainDataGen}
-\textit{XChainDataGen} \cite{Andre:2025} is a tool to extract cross-chain data from blockchains and generate datasets of cross-chain transactions. The framework, at the time of writing, supports 8 bridges deployed across 11 blockchains. The dataset consists of \textbf{11\hspace{0.1em}285\hspace{0.1em}753} cross-chain transactions, involving 5 bridges during the last 7 months of 2024.
+\textit{XChainDataGen} \cite{Andre:2025} is a modular and extensible framework to extract cross-chain data from blockchains and generate datasets of cross-chain transactions. A command line interface is provided with these two possible options: extract and generate. The framework, at the time of writing, supports 8 bridges deployed across 11 blockchains. The following are the supported bridges:
+
+\begin{itemize}
+    \item CCTP by Circle
+    \item CCIP by Chainlink
+    \item Stargate Finance (taxi mode, bus mode, hydra mode and cross-chain swaps)
+    \item Omnibridge
+    \item XDAI bridge
+    \item Polygon PoS
+    \item Ronin bridge
+    \item Across
+\end{itemize}
+
+The dataset consists of \textbf{11\hspace{0.1em}285\hspace{0.1em}753} cross-chain transactions that moved a total value of 28.20B USD, involving 5 bridges during the last 7 months of 2024.
 \medbreak
-The paper also compares the major cross-chain bridges in terms of transaction processing performance, costs incurred by users and security, cost and performance trade-offs.
-% continue... after chapter 3 of the paper
+The paper provides a comprehensive evaluation of cross-chain bridges, focusing on transaction processing performance, user costs, and security trade-offs. XChainDataGen enables reproducible experiments by extracting protocol-specific events and generating large-scale datasets, but its current scope is limited to EVM-based blockchains. Event identification relies on blockchain explorers and project documentation, which may lead to missed events if contract information is incomplete. The framework requires updates when protocols change their event models, though such changes are infrequent.
+\medbreak
+Performance analysis is variable, depending on the number of contracts, event volume, and transaction frequency for each bridge, with durations ranging from minutes to days. Results are cross-validated with block explorer data, but the absence of other open cross-chain datasets precludes direct benchmarking. The study highlights key design trade-offs: protocols prioritizing security (e.g., CCTP, CCIP) incur higher latency, while those optimizing for speed (e.g., Stargate Taxi, Across) accept different security guarantees. Batching mechanisms can reduce costs for expensive chains but may be less efficient for low-fee blockchains, and intent-based models introduce liquidity constraints and shift risk to solvers.
+\medbreak
+Protocols that prioritize security, such as CCTP and CCIP, rely on full-finality: transactions are only processed after the source blockchain reaches irreversible consensus, minimizing risk but increasing latency. In contrast, optimistic-finality protocols (e.g., Stargate Taxi, Across) accept transactions before full finality, enabling faster cross-chain transfers but introducing additional risk, as transactions may be reverted or challenged. This trade-off directly impacts user experience, protocol cost, and vulnerability to attacks, with optimistic-finality solutions favoring performance and flexibility, while full-finality approaches emphasize safety and reliability.
 \subsection{CrossAAD}
 \textit{CrossAAD} \cite{Lin:2025} is a cross-chain abnormal account detection approach to protect cross-chain transactions. It is built on top of a cross-chain bridge dataset. The dataset is integrated with feature extraction and processing and XGBoost model. 4 models are compared. The dataset has \textbf{425\hspace{0.1em}889} transactions.
 \medbreak
@@ -31,7 +47,21 @@ The dataset was crawled from the Multichain\footnote{https://scan.multichain.org
         \item Status
     \end{itemize}
 \end{minipage}
+\medbreak
+CrossAAD addresses several unique challenges in cross-chain abnormal account detection. The decentralized nature of cross-chain transactions, heterogeneous address formats, and non-uniform asset values complicate the identification of suspicious behavior. The authors employ manual feature engineering and SMOTE to mitigate data imbalance and improve predictive accuracy. Nineteen statistical features are extracted for each account, including transaction frequency, asset flow, and timing metrics, with all asset values normalized to Ether for consistency. The final XGBoost model demonstrates robust performance, achieving high precision and recall on both normal and abnormal labels. The framework is extensible and can be adapted to other cross-chain bridges and transaction types.
 \subsection{BlockMAP}
-The paper \textit{MAP the Blockchain World: A Trustless and Scalable Blockchain Interoperability Protocol for Cross-chain Applications} \cite{Cao:2025} proposes a new interoperability protocol called \textit{MAP}.
-\subsection{Blockchain Analysis of the Bitcoin Market}
-This paper \cite{Makarov:2022} provides a detailed analysis of the Bitcoin network.
+The paper \textit{MAP the Blockchain World: A Trustless and Scalable Blockchain Interoperability Protocol for Cross-chain Applications} \cite{Cao:2025} proposes a new trustless interoperability protocol that relays cross-chain transactions across heterogeneous chains with high scalability called \textit{MAP}.
+\medbreak
+By 2025, the deployed \textit{MAP} supports over 6 public chains, 50 cross-chain applications, and 200K+ cross-chain transactions, with a total value of 640M+ USD. Based on the deployment records, the first real world cross-chain dataset was constructed, named \textit{BlockMAP}. The dataset includes several essential attributes, such as transaction direction, start and end timestamps, token types, and amounts.
+\medbreak
+The BlockMAP dataset is of particular relevance, as it provides a foundational, real-world corpus for empirical analysis. Its structure—which captures transaction direction (source and destination chain), start and end timestamps, token types, and amounts—provides the necessary fields to analyze temporal trends, quantify the volume and direction of asset flows, and categorize the types of assets being moved cross-chain. This data is crucial for identifying patterns such as high-frequency, circular transfers that may indicate artificial transaction volume, as well as complex asset movements that could be associated with cross-chain mixing.
+\medbreak
+However, to ensure a comprehensive and comparative study, the research must extend beyond a single protocol.
+\subsection{Piecing Together the Jigsaw Puzzle of Transactions on Heterogeneous Blockchain Networks}
+The paper \textit{Piecing Together the Jigsaw Puzzle of Transactions on Heterogeneous Blockchain Networks} \cite{Hu:2024} presents the first comprehensive analysis of cross-chain transactions. The authors focus on reconstructing cross-chain transaction flows from heterogeneous blockchains, where related events such as token lock, mint, and burn occur on different ledgers.
+\medbreak
+They design algorithms to identify and correlate these events across chains, overcoming challenges due to inconsistent timestamps, varying logging formats, and incomplete cross-chain records. Their study sheds light on the scale and characteristics of cross-chain activity, including protocol usage patterns and the role of bridges in facilitating asset transfers.
+\medbreak
+This work makes several key contributions to the understanding of interoperability protocols. By reconstructing heterogeneous transaction flows, the authors provide the first large-scale measurement study of cross-chain activity across multiple blockchains. Their analysis reveals usage trends of major interoperability protocols, patterns of asset and token flows, and insights into operational behaviors such as transaction fees and latency.
+\medbreak
+Furthermore, they highlight security-relevant aspects, including the prevalence of laundering activities and the challenges of ensuring traceability in cross-chain transfers. Overall, the paper establishes an important foundation for future research on cross-chain ecosystems by offering both methodological tools and empirical findings.

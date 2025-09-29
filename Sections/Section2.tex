@@ -159,7 +159,6 @@ The following table categorizes various blockchain bridges and interoperability 
   \item \textbf{Polkadot}: Polkadot \cite{Wood:2016} is a cross-chain protocol developed by the Web3 Foundation to facilitate interoperability among diverse blockchains. Its architecture is based on a central relay chain that provides shared security and consensus for the network, while independent parachains connect to the relay chain and communicate through it. This design enables scalable, flexible cross-chain communication and allows parachains to operate autonomously while benefiting from the security guarantees of the relay chain.
   \item \textbf{Cosmos}: Cosmos \cite{Kwon:2019} is an interoperability ecosystem created by the Tendermint team, designed to link independent blockchains into a unified network. It leverages the Tendermint consensus protocol for robust performance and security, and the Inter-Blockchain Communication (IBC) protocol for secure messaging and data exchange between chains. Cosmos's modular approach enables heterogeneous blockchains to interconnect, forming a scalable and adaptable blockchain network.
 \end{itemize}
-
 \subsubsection{Privacy and Security of Interoperability}
 The secure interoperation of different blockchains involves establishing a new security boundary that depends on the security of at least two existing networks and involves multiple design trade-offs.
 White-hat hackers have been compensated over 20M USD through bug bounty programs, preventing potential losses of a staggering 1B USD. \cite{Andre:2024}
@@ -218,25 +217,3 @@ Security and privacy properties were proposed in the paper \textit{SoK: Security
 The importance of comprehensive security in cross-chain operations cannot be understated. Despite extensive research conducted on cross-chain security, ensuring protection across the entire stack remains imperative. Given the vast attack surface, relying solely on preventive measures, such as continuous monitoring and proactive security, does not suffice.
 \medbreak
 Theoretical vulnerabilities and 14 cross-chain bridge hacks were correlated, collectively responsible for 94\% of the total hacked value up to date. The data shows that security is a more pressing concern than privacy and that permissioned intermediary networks are the most vulnerable security approach. Regarding privacy, a survey reveals a prevalent reliance on zero-knowledge technology. Although this method is promising, it requires extensive additional research before being widely adopted. \cite{Andre:2024}
-
-% Consider Table~\ref{tab:example} below.
-%% For tables, see:
-% - https://jdhao.github.io/2019/08/27/latex_table_with_booktabs/
-% - https://people.inf.ethz.ch/markusp/teaching/guides/guide-tables.pdf
-% \begin{table}
-%     \centering
-%     \caption{Description}
-%     \label{tab:example}
-%     \begin{tabular}{@{}lllll@{}}
-%         \toprule
-%         \multirow{2}{*}[-1em]{Models} & \multicolumn{3}{c}{Metric 1} & Metric 2\\
-%         \addlinespace[10pt]
-%         \cmidrule(lr){2-4} \cmidrule(lr){5-5} \\
-%         {} & precision & recall & F-score  & R@10 \\
-%         \midrule
-%         model 1 & 0.67  & 0.8 & 0.729  & 0.75 \\
-%         model 2 & 0.8 & 0.9 & 0.847 & 0.85 \\
-%         \bottomrule
-%     \end{tabular}
-% \end{table}
-
