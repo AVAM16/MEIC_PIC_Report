@@ -53,6 +53,11 @@ G.~Wood, ``Polkadot: Vision for a heterogeneous multi-chain framework,'' 2016.
 \bibitem{Kwon:2019}
 J.~Kwon and E.~Buchman, ``Cosmos whitepaper: A network of distributed ledgers,'' 2019.
 
+\bibitem{zarick2025layerzero}
+\BIBentryALTinterwordspacing
+R.~Zarick, B.~Pellegrino, I.~Zhang, T.~Kim, and C.~Banister, ``Layerzero,'' 2025. [Online]. Available: \url{https://arxiv.org/abs/2312.09118}
+\BIBentrySTDinterwordspacing
+
 \bibitem{Hephaestus:2024}
 R.~Belchior, P.~Somogyvari, J.~Pfannschmidt, A.~Vasconcelos, and M.~Correia, ``Hephaestus: Modeling, analysis, and performance evaluation of cross-chain transactions,'' \emph{IEEE Transactions on Reliability}, vol.~73, no.~2, pp. 1132--1146, 2024.
 
