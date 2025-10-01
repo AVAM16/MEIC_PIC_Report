@@ -26,10 +26,33 @@ State channels generalize payment channels to arbitrary state transitions, allow
 Rollups aggregate multiple transactions into a single batch, which is then posted to the L1 blockchain. Rollups come in two main forms: optimistic rollups, which assume transactions are valid unless challenged, and zero-knowledge (zk) rollups, which use cryptographic proofs to verify correctness. Rollups inherit L1 security and enable significant scalability improvements, supporting thousands of transactions per second. Examples include Optimism (optimistic rollup) and zkSync (zk-rollup).
 \medbreak
 L2 protocols face challenges such as liquidity fragmentation, interoperability between different L2s, and user experience complexity. Despite these issues, L2 solutions are a critical component in the evolution of scalable and efficient blockchain systems \cite{Gudgeon:2020}.
-
 \subsubsection{Sidechains}
 Sidechains are separate blockchains connected to a parent chain, using their own consensus algorithms to validate transactions and reduce the parent chain's load. They allow assets from the parent chain to be used directly on the sidechain via a two-way peg—a mechanism enabling asset transfers between chains at a set exchange rate, typically secured by Simplified Payment Verification (SPV) proofs. Two-way pegs can be symmetric (requiring SPV proofs in both directions) or asymmetric (only needed when moving assets back to the parent chain). While sidechains offer flexibility and interoperability, they introduce added complexity, new attack vectors, and increased risks from centralized mining. \cite{Gudgeon:2020}
 \newpage
+\subsubsection{Total Value Locked (TVL)}
+Total Value Locked (TVL) is the primary metric for assessing the economic scale and performance of Decentralized Finance (DeFi) protocols and the broader DeFi ecosystem. TVL measures the aggregate value of cryptoassets deposited in the smart contracts that constitute a protocol. DeFi protocols typically operate on a peer-to-pool model, where investors deposit cryptoassets into accounts that pool funds to offer financial services such as lending, borrowing, and liquidity provision.
+
+\paragraph{Formal Definition \cite{Saggese:2025}}
+Formally, let $P = \{p_1, \ldots, p_n\}$ be the set of all DeFi protocols and $A = \{a_1, \ldots, a_k\}$ be the set of all cryptoassets deployed on a blockchain. For a protocol $p$, let $C_p = \{c_1, \ldots, c_m\}$ denote the set of protocol-specific smart contracts. The association of a contract to a protocol must be mutually exclusive, i.e., $C_p \cap C_{p'} = \emptyset$ for $p \neq p'$. For each contract $c \in C_p$, a vector $q$ of length $k$ indicates the amount of each token locked in the contract, and $\pi_a$ represents the price of each asset $a \in A$ denominated in a common currency. The TVL for protocol $p$ and the total TVL across all protocols are computed as:
+\begin{equation}
+  \mathrm{TVL}_p = \sum_{i=1}^{m} v_{p_i}, \quad \mathrm{TVL} = \sum_{p=1}^{n} \mathrm{TVL}_p
+\end{equation}
+where $v_{p_i}$ represents the value locked in contract $c_i$ of protocol $p$.
+
+\paragraph{TVL Aggregators and Computation Challenges}
+TVL estimates are published by aggregators such as DeFiLlama, DappRadar, and DefiPulse. These platforms typically adopt a community-driven approach where contributors can integrate new protocols through plugins. While these aggregators claim to rely primarily on on-chain data, empirical studies reveal significant challenges to verifiability and standardization. Research shows that approximately 10.5\% of protocols rely partially or entirely on external servers for TVL computation, compromising reproducibility. Additionally, while most protocols (78.6\%) use standard balance queries (\texttt{balanceOf} for ERC-20 tokens and \texttt{eth\_getBalance} for Ether), a subset of protocols employs non-standard, self-defined balance functions (68 alternative functions identified), making it difficult to independently verify published figures.
+
+\paragraph{Double Counting Problem}
+A major limitation of TVL is the double counting problem, which occurs when the value of an asset is counted multiple times across protocols, leading to inflated representations. This is particularly relevant for derivative tokens—cryptoassets that represent claims on underlying assets, such as liquidity pool (LP) tokens, interest-bearing tokens, liquid staking tokens (LSTs), and crypto-backed stablecoins. Research has identified 240 balance queries executed on the same smart contracts and tokens but associated with different protocols, contributing to potential double counting. At the end of 2021, the value held in these duplicated queries reached almost 16 billion USD, indicating the economic significance of this issue.
+
+\paragraph{Verifiable TVL (vTVL)}
+To address these challenges, the concept of verifiable Total Value Locked (vTVL) has been proposed—a metric that measures TVL using solely on-chain data and standard balance queries. A case study on 400 protocols found that vTVL estimations align closely with published figures for 46.5\% of protocols (discrepancy within $\pm$0.5), with 23.5\% showing near-perfect alignment (discrepancy within $\pm$0.05). The remaining discrepancies arise from the use of alternative computation methods, reliance on external data sources, missing price data, or technical errors during data collection. The vTVL approach enhances transparency, reproducibility, and verifiability by eliminating off-chain dependencies and standardizing computation methods.
+
+\paragraph{TVL in Cross-Chain Context}
+In the context of blockchain interoperability, TVL serves as a key indicator of bridge and protocol adoption, liquidity availability, and security risk exposure. Cross-chain protocols with higher TVL are often more attractive targets for attacks, as evidenced by the over 3 billion USD in losses from bridge exploits. Additionally, artificial TVL inflation—where assets are moved back and forth between chains to increase reported values without meaningful user engagement—poses challenges to accurately assessing protocol health and usage. Understanding TVL composition, including the distinction between derivative and non-derivative tokens, is critical for analyzing cross-chain asset flows and identifying patterns such as liquidity fragmentation, cross-chain mixing, and value manipulation.
+
+\medbreak
+The verifiability and standardization of TVL computation remain open challenges, requiring improved transparency in asset selection, contract attribution, and balance query methods. Future work should focus on standardizing TVL computation across aggregators, distinguishing between derivative and non-derivative tokens, and ensuring that all TVL calculations rely exclusively on auditable on-chain data.
 \subsection{Blockchain Interoperability}
 \subsubsection{Blockchain Interoperability Mechanisms}
 The literature agrees on the existence of three modes of interoperability: asset exchanges (AE), data transfers (DT), and asset transfers (AT). Different interoperation modes require distinct protocol architectures, providing different security and privacy guarantees. \cite{Andre:2024}
@@ -217,3 +240,23 @@ Security and privacy properties were proposed in the paper \textit{SoK: Security
 The importance of comprehensive security in cross-chain operations cannot be understated. Despite extensive research conducted on cross-chain security, ensuring protection across the entire stack remains imperative. Given the vast attack surface, relying solely on preventive measures, such as continuous monitoring and proactive security, does not suffice.
 \medbreak
 Theoretical vulnerabilities and 14 cross-chain bridge hacks were correlated, collectively responsible for 94\% of the total hacked value up to date. The data shows that security is a more pressing concern than privacy and that permissioned intermediary networks are the most vulnerable security approach. Regarding privacy, a survey reveals a prevalent reliance on zero-knowledge technology. Although this method is promising, it requires extensive additional research before being widely adopted. \cite{Andre:2024}
+\subsubsection{Interoperability Performance Metrics}
+Evaluating the performance of cross-chain interoperability protocols requires a comprehensive set of metrics that capture various aspects of system behavior, resource utilization, and user experience. The following metrics, derived from the Hephaestus framework \cite{Hephaestus:2024}, are commonly used to assess cross-chain transaction systems:
+
+\paragraph{Transaction Throughput}
+Transaction throughput measures the number of cross-chain transactions successfully processed per unit of time. In the context of cross-chain systems, throughput is influenced by the performance of both the source and destination blockchains, as well as the intermediary relay or bridge infrastructure. The overall throughput is often bounded by the slowest component in the cross-chain pipeline, making it a critical metric for assessing system scalability.
+
+\paragraph{Transaction Latency}
+Transaction latency represents the end-to-end time required for a cross-chain transaction to complete, measured from the moment a transaction is submitted on the source chain until it is finalized on the destination chain. This metric encompasses multiple phases: (1) transaction confirmation on the source blockchain, (2) detection and processing by relay nodes or bridge infrastructure, (3) proof generation and verification, and (4) transaction execution and confirmation on the destination blockchain. Latency is a key determinant of user experience and varies significantly based on blockchain finality models, bridge architecture, and network conditions.
+
+\paragraph{Transaction Success Rate}
+The success rate quantifies the proportion of cross-chain transactions that complete successfully without requiring manual intervention or experiencing permanent failure. This metric accounts for various failure modes, including insufficient liquidity, timeout conditions, consensus failures, smart contract errors, and network partitions. A high success rate indicates robust error handling, adequate resource provisioning, and reliable coordination between participating blockchains.
+
+\paragraph{Transaction Cost}
+Transaction cost encompasses all fees incurred during a cross-chain operation, including: (1) gas fees on the source blockchain for initiating the transaction, (2) relay or bridge service fees for processing and forwarding the transaction, and (3) gas fees on the destination blockchain for executing the transaction. This metric is critical for evaluating the economic viability of cross-chain protocols, as high costs can deter user adoption and limit the range of feasible use cases.
+
+\paragraph{Resource Utilization}
+Resource utilization measures the computational, storage, and network resources consumed by cross-chain operations. This includes the processing overhead of relay nodes, the storage requirements for maintaining cross-chain state, and the network bandwidth consumed by cross-chain message passing. Understanding resource utilization is essential for capacity planning and identifying potential bottlenecks in cross-chain infrastructure.
+
+\medbreak
+These metrics collectively provide a multidimensional view of cross-chain protocol performance, enabling comparative analysis and identification of design trade-offs between security, cost, speed, and reliability. The Hephaestus framework demonstrates how formal modeling can be used to predict and optimize these metrics across different interoperability architectures.

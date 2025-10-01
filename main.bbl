@@ -38,6 +38,9 @@ H.~Wu, X.~Ren, M.~Liu, T.~Liu, Y.~Wang, C.~Zhang, and L.~Zhu, ``Cross-chain tran
 \bibitem{Gudgeon:2020}
 L.~Gudgeon, P.~Moreno-Sanchez, S.~Roos, P.~McCorry, and A.~Gervais, ``Sok: Layer-two blockchain protocols,'' in \emph{Financial Cryptography and Data Security - FC 2020}, Jul 2020.
 
+\bibitem{Saggese:2025}
+P.~Saggese, M.~Fröwis, S.~Kitzler, B.~Haslhofer, and R.~Auer, ``Towards verifiability of total value locked (tvl) in decentralized finance,'' in \emph{2025 IEEE International Conference on Blockchain and Cryptocurrency (ICBC)}, 2025, pp. 1--9.
+
 \bibitem{Andre:2024}
 A.~Augusto, R.~Belchior, M.~Correia, A.~Vasconcelos, L.~Zhang, and T.~Hardjono, ``Sok: Security and privacy of blockchain interoperability,'' in \emph{2024 IEEE Symposium on Security and Privacy (SP)}, IEEE, Ed., May 2024, pp. 3840--3852.
 
@@ -49,6 +52,9 @@ G.~Wood, ``Polkadot: Vision for a heterogeneous multi-chain framework,'' 2016.
 
 \bibitem{Kwon:2019}
 J.~Kwon and E.~Buchman, ``Cosmos whitepaper: A network of distributed ledgers,'' 2019.
+
+\bibitem{Hephaestus:2024}
+R.~Belchior, P.~Somogyvari, J.~Pfannschmidt, A.~Vasconcelos, and M.~Correia, ``Hephaestus: Modeling, analysis, and performance evaluation of cross-chain transactions,'' \emph{IEEE Transactions on Reliability}, vol.~73, no.~2, pp. 1132--1146, 2024.
 
 \bibitem{Lin:2025}
 Y.~Lin, P.~Jiang, F.~Guo, and L.~Zhu, ``Crossaad: Cross-chain abnormal account detection,'' in \emph{Algorithms and Architectures for Parallel Processing}, Springer, Ed., Feb 2025, pp. 84--104.
