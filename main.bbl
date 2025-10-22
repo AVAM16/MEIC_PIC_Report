@@ -82,4 +82,39 @@ Y.~Cao, J.~Cao, D.~Bai, L.~Wen, Y.~Liu, and R.~Li, ``Map the blockchain world: A
 X.~Hu, H.~Feng, P.~Xia, G.~Tyson, L.~Wu, Y.~Zhou, and H.~Wang, ``Piecing together the jigsaw puzzle of transactions on heterogeneous blockchain networks,'' \emph{Proc. ACM Meas. Anal. Comput. Syst.}, vol.~8, no.~3, Dec. 2024. [Online]. Available: \url{https://doi.org/10.1145/3700424}
 \BIBentrySTDinterwordspacing
 
+\bibitem{defillamaapi}
+\BIBentryALTinterwordspacing
+``Defillama api.'' [Online]. Available: \url{https://api-docs.defillama.com/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{duneapi}
+\BIBentryALTinterwordspacing
+``Dune api.'' [Online]. Available: \url{https://docs.dune.com/api-reference/overview/introduction}
+\BIBentrySTDinterwordspacing
+
+\bibitem{layerzeroapi}
+\BIBentryALTinterwordspacing
+``Layerzero v1 api.'' [Online]. Available: \url{https://scan.layerzero-api.com/v1/swagger}
+\BIBentrySTDinterwordspacing
+
+\bibitem{chainlistapi}
+\BIBentryALTinterwordspacing
+``Chainlist api.'' [Online]. Available: \url{https://chainlist.org/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{etherscanapi}
+\BIBentryALTinterwordspacing
+``Etherscan api.'' [Online]. Available: \url{https://docs.etherscan.io/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{chainbaseapi}
+\BIBentryALTinterwordspacing
+``Chainbase api.'' [Online]. Available: \url{https://docs.chainbase.com/api-reference/overview}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Andre:xchainwatcher}
+\BIBentryALTinterwordspacing
+A.~Augusto, R.~Belchior, J.~Pfannschmidt, A.~Vasconcelos, and M.~Correia, ``Xchainwatcher: Monitoring and identifying attacks in cross-chain bridges,'' 2025. [Online]. Available: \url{https://arxiv.org/abs/2410.02029}
+\BIBentrySTDinterwordspacing
+
 \end{thebibliography}
