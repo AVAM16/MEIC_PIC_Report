@@ -1,37 +1,14 @@
 \section{Evaluation}
-\textbf{Important:} scientific work should be reproducible! 
-When applicable, you are strongly encouraged to create a replication package that follows the open science policies as adopted by SIGSOFT (see \url{https://github.com/acmsigsoft/open-science-policies}).
+To properly evaluate the performance and effectiveness of the entire framework, a comprehensive testing strategy should be implemented that systematically assesses all components of the proposed infrastructure. The evaluation framework should cover data collection reliability, data storage integrity, and the efficacy of various analysis techniques.
 
-\medskip
+\paragraph{Data Collection Evaluation}
+The data collection component should be tested by comparing collected and processed cross-chain transaction data across multiple sources (blockchain nodes, bridge APIs, blockchain explorers, etc.). Discrepancies between sources should be systematically analyzed to identify potential data loss, inaccuracies, or inconsistencies in representation.
 
-\lipsum[2-3]
+\paragraph{Data Analysis Evaluation}
+The misbehavior detection algorithms should be evaluated using labeled datasets of known cross-chain transaction patterns, encompassing both normal and malicious activities. Multiple performance metrics should quantify the effectiveness of detection algorithms, including precision, recall, and false positive rates. The DeFi pattern prediction models should be assessed using historical transaction data to measure their accuracy in forecasting future behavioral patterns and market trends. The performance analytics component should be validated by comparing its outputs against established benchmarks and protocol specifications.
 
-Figure \ref{fig:CodeJava} shows a Java code snippet example.
+\paragraph{Integration and End-to-End Testing}
+All infrastructure components should be integrated and tested end-to-end to ensure seamless data flow and proper interaction between modules. The entire pipeline from data collection through storage and analysis should be validated to confirm correct system operation under realistic conditions. The system must perform efficiently under expected workloads, and any performance bottlenecks should be identified and addressed to ensure scalability.
 
-\begin{figure}
-    \centering
-    \begin{lstlisting}[language=Java]
-        private void adjustRowHeights(Jtable table) {
-            for(int row = num; row < table.getRowCount(); row++) {
-                int rowHeight = table.getRowHeight();
-                for(int column = num; column < table.getColumnCount(); column++) {
-                    component comp = table.prepareenderer(table.getCellenderer(row, column), row, column);
-                    rowHeight = math.max(rowHeight, comp.getPreferredSize().height);
-                }
-                table.setRowHeight(row, rowHeight);
-            }
-        }
-    \end{lstlisting}
-    \caption{Java code snippet.}
-    \label{fig:CodeJava}
-\end{figure}
-
-
-Figure \ref{fig:CodePython} shows an example of a Python code snippet imported from a file.
-
-\begin{figure}
-    \centering
-    \lstinputlisting[language=Python]{Tables_and_code/code.py}
-    \caption{Python code snippet.}
-    \label{fig:CodePython}
-\end{figure}
+\subsection{Objectives and Limitations}
+The primary objective of this evaluation framework is to ensure the reliability and effectiveness of all infrastructure components. However, several limitations warrant acknowledgment. Comprehensive, publicly available datasets for testing and validation are limited, which may constrain the comprehensiveness of the evaluation. Additionally, few comparable frameworks exist for cross-chain analysis, making direct comparative analysis and performance benchmarking against established systems challenging.

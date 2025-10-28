@@ -3,7 +3,7 @@
 To develop a proper data-driven study of interoperability protocols and cross-chain transaction patters, a modular and scalable infrastructure is ideally suited for the task. Figure \ref{fig:Infrastructure} shows an overview of the proposed solution infrastructure, which consists of three main components: Data Collection, Data Storage and Data Analysis.
 \begin{figure}
   \centering
-  \includegraphics[width=0.8\textwidth]{Images/infrastructure.png}
+  \includegraphics[width=\textwidth]{Images/infrastructure.png}
   \caption{Solution Infrastructure Overview}
   \label{fig:Infrastructure}
 \end{figure}
@@ -32,14 +32,26 @@ Various experiments were done with bridge APIs. Out of the top 10 bridges by vol
 \medbreak
 However, using multiple bridge APIs introduces challenges such as inconsistent data formats, rate limits and specific request parameters for each API. A test crawler was developed to fetch the last 50 transactions from each of the top 10 bridges by volume. The following bridges were successfully tested: \texttt{Across}, \texttt{deBridge}, \texttt{Hyperliquid}, \texttt{LayerZero}, \texttt{Lighter}, \texttt{Relay}, \texttt{Stargate}, \texttt{USDT0}, \texttt{Wormhole}.
 \medbreak
-The only one of these bridges that had less than ideal data was Lighter, which did not provide all the necessary fields due to its focus on perpetual trading and supporting Ethereum only.
+The only one of these bridges that had less than ideal data was Lighter, which did not provide all the necessary fields due to its focus on perpetual trading and supporting Ethereum only. Part of a function of the crawler that fetches data from the LayerZero API that takes an argument for the bridge name to make it reusable for other LayerZero-based bridges is shown in Figure \ref{fig:BridgeAPICrawler}.
+\begin{figure}
+  \centering
+  \lstinputlisting[language=Go]{Tables_and_code/crawler_part.go}
+  \caption{Bridge API Crawler Function Example}
+  \label{fig:BridgeAPICrawler}
+\end{figure}
 
 \paragraph{Direct Node Access}
-A test crawler was developed to connect directly to EVM-powered blockchain nodes using \texttt{Go-Ethereum} or \texttt{Alloy}. Only open RPC nodes were used, choosing from Chainlist's API \cite{chainlistapi}. The function \texttt{get\_logs} or \texttt{FilterLogs} was used rather than scanning each block individually, as it is significantly faster, more efficient and does not overload the free nodes, that have strict rate limits.
+A test crawler was developed to connect directly to EVM-powered blockchain nodes using \texttt{Go-Ethereum} or \texttt{Alloy}. Go and Rust were employed respectively, leveraging their performance characteristics and ecosystem support, particularly for established EVM packages. Only open RPC nodes were used, selected from Chainlist's API \cite{chainlistapi}. The function \texttt{get\_logs} or \texttt{FilterLogs} was used rather than scanning each block individually, as it is significantly faster, more efficient and does not overload the free nodes, that have strict rate limits. Part of the crawler code that connects to an EVM node and fetches logs for the CCTP bridge on Ethereum is shown in Figure \ref{fig:NodeAPICrawler}.
 \medbreak
 Manual setup was required for each bridge and chain, given that bridge contact addresses vary across chains Circle CCTP even required multiple contract addresses on the same chain, given that one address is exclusive to USDC transfers.
 \medbreak
 This approach provides the most complete and reliable data, but it requires more initial setup and maintenance compared to using APIs from aggregators or bridges. It is also more resource-intensive, as it involves running and maintaining multiple blockchain nodes or relying on third-party node providers.
+\begin{figure}
+  \centering
+  \lstinputlisting[language=Go]{Tables_and_code/node_searcher_part.go}
+  \caption{Direct Node Access Crawler Example}
+  \label{fig:NodeAPICrawler}
+\end{figure}
 
 \paragraph{Blockchain Explorers}
 A similar approach to \textbf{Direct Node Access}, but using blockchain explorers' APIs such as Etherscan \cite{etherscanapi}, Solscan, BscScan and Chainbase \cite{chainbaseapi}, instead of direct node connections. This method is easier to set up and maintain, as it leverages existing infrastructure provided by the explorers. However, it may be subject to rate limits or subscription costs. This approach was still not tested.

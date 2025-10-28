@@ -69,6 +69,11 @@ R.~Zarick, B.~Pellegrino, I.~Zhang, T.~Kim, and C.~Banister, ``Layerzero,'' 2025
 \bibitem{Hephaestus:2024}
 R.~Belchior, P.~Somogyvari, J.~Pfannschmidt, A.~Vasconcelos, and M.~Correia, ``Hephaestus: Modeling, analysis, and performance evaluation of cross-chain transactions,'' \emph{IEEE Transactions on Reliability}, vol.~73, no.~2, pp. 1132--1146, 2024.
 
+\bibitem{Andre:xchainwatcher}
+\BIBentryALTinterwordspacing
+A.~Augusto, R.~Belchior, J.~Pfannschmidt, A.~Vasconcelos, and M.~Correia, ``Xchainwatcher: Monitoring and identifying attacks in cross-chain bridges,'' 2025. [Online]. Available: \url{https://arxiv.org/abs/2410.02029}
+\BIBentrySTDinterwordspacing
+
 \bibitem{Lin:2025}
 Y.~Lin, P.~Jiang, F.~Guo, and L.~Zhu, ``Crossaad: Cross-chain abnormal account detection,'' in \emph{Information Security and Privacy}, T.~Zhu and Y.~Li, Eds.\hskip 1em plus 0.5em minus 0.4em\relax Singapore: Springer Nature Singapore, 2024, pp. 84--104.
 
@@ -110,11 +115,6 @@ X.~Hu, H.~Feng, P.~Xia, G.~Tyson, L.~Wu, Y.~Zhou, and H.~Wang, ``Piecing togethe
 \bibitem{chainbaseapi}
 \BIBentryALTinterwordspacing
 ``Chainbase api.'' [Online]. Available: \url{https://docs.chainbase.com/api-reference/overview}
-\BIBentrySTDinterwordspacing
-
-\bibitem{Andre:xchainwatcher}
-\BIBentryALTinterwordspacing
-A.~Augusto, R.~Belchior, J.~Pfannschmidt, A.~Vasconcelos, and M.~Correia, ``Xchainwatcher: Monitoring and identifying attacks in cross-chain bridges,'' 2025. [Online]. Available: \url{https://arxiv.org/abs/2410.02029}
 \BIBentrySTDinterwordspacing
 
 \end{thebibliography}

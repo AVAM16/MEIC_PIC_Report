@@ -1,0 +1,118 @@
+{
+    "config": {
+    "dvnConfigError": false,
+    "error": false,
+    "inboundConfig": {
+        "confirmations": 5,
+        "optionalDVNCount": 0,
+        "optionalDVNNames": [],
+        "optionalDVNThreshold": 0,
+        "optionalDVNs": [],
+        "requiredDVNCount": 3,
+        "requiredDVNNames": [
+        "LayerZero Labs",
+        "Stargate",
+        "Nethermind"
+        ],
+        "requiredDVNs": [
+        "0x282b3386571f7f794450d5789911a9804fa346b4",
+        "0x6e70fcdc42d3d63748b7d8883399dcb16bbb5c8c",
+        "0xdd7b5e1db4aafd5c8ec3b764efb8ed265aa5445b"
+        ]
+    },
+    "outboundConfig": {
+        "confirmations": 5,
+        "optionalDVNCount": 0,
+        "optionalDVNNames": [],
+        "optionalDVNThreshold": 0,
+        "optionalDVNs": [],
+        "requiredDVNCount": 3,
+        "requiredDVNNames": [
+        "Stargate",
+        "LayerZero Labs",
+        "Nethermind"
+        ],
+        "requiredDVNs": [
+        "0x56053a8f4db677e5774f8ee5bdd9d2dc270075f3",
+        "0x9c061c9a4782294eef65ef28cb88233a987f4bdd",
+        "0xdd7b5e1db4aafd5c8ec3b764efb8ed265aa5445b"
+        ]
+    },
+    "receiveLibrary": "0xe1844c5D63a9543023008D332Bd3d2e6f1FE1043",
+    "sendLibrary": "0xe1844c5D63a9543023008D332Bd3d2e6f1FE1043",
+    "ulnReceiveVersion": "V302",
+    "ulnSendVersion": "V302"
+    },
+    "created": "2025-10-20T15:59:34.000Z",
+    "destination": {
+    "status": "WAITING"
+    },
+    "guid": "0xd7efbd6ab719c53e68a85f69542e13b5707ee8bcbdd22bd2062f22a63f631b5c",
+    "pathway": {
+    "dstEid": 30362,
+    "id": "30291-30362-0xd56768a659d4c7e2a0a18b6d96f1f74ce3566b97-0x7145855835924a9dfa80f42749e1ff96eed26bc1",
+    "nonce": 2677,
+    "receiver": {
+        "address": "0x7145855835924a9dfa80f42749e1ff96eed26bc1",
+        "chain": "bera",
+        "id": "unknown",
+        "name": "unknown"
+    },
+    "sender": {
+        "address": "0xd56768a659d4c7e2a0a18b6d96f1f74ce3566b97",
+        "chain": "xchain",
+        "id": "unknown",
+        "name": "unknown"
+    },
+    "srcEid": 30291
+    },
+    "source": {
+    "status": "VALIDATING_TX",
+    "tx": {
+        "blockHash": "0x2187adf167cc4c5424a8afaccae4c91e453f56f0288d67164280017a7d44543c",
+        "blockNumber": "9249160",
+        "blockTimestamp": 1760975971,
+        "from": "0xbe818e593e8b961c466523e8c1b7d3111b87cca2",
+        "options": {
+        "compose": [
+            {
+            "gas": "450000",
+            "index": 0,
+            "value": "0"
+            }
+        ],
+        "lzReceive": {
+            "gas": "200000",
+            "value": "0"
+        },
+        "ordered": false
+        },
+        "payload": "0x000000000000000000000000...concatenated for brevity",
+        "txHash": "0x0cceca1dd5d6e23b1458899b0a1ccdeab67df0378529ca26f7c0680802d2c83d"
+    }
+    },
+    "status": {
+    "message": "Source transaction sent",
+    "name": "INFLIGHT"
+    },
+    "updated": "2025-10-20T15:59:34.000Z",
+    "verification": {
+    "dvn": {
+        "dvns": {
+        "0x282b3386571f7f794450d5789911a9804fa346b4": {
+            "status": "WAITING"
+        },
+        "0x6e70fcdc42d3d63748b7d8883399dcb16bbb5c8c": {
+            "status": "WAITING"
+        },
+        "0xdd7b5e1db4aafd5c8ec3b764efb8ed265aa5445b": {
+            "status": "WAITING"
+        }
+        },
+        "status": "WAITING"
+    },
+    "sealer": {
+        "status": "WAITING"
+    }
+    }
+}
