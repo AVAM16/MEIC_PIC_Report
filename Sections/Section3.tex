@@ -36,20 +36,20 @@ The framework employs a Datalog-based engine to formalize expected bridge behavi
 \medbreak
 Deployment on Nomad and Ronin bridges revealed several critical insights:
 \begin{itemize}
-\item \textbf{Security Violations}: Identified 37 cross-chain finality violations where transactions were accepted before source chain finality, transferring 668.3K USD total
-\item \textbf{Attack Patterns}: Detected all known exploit transactions, including 382 attack events in Nomad involving 279 addresses that stole 159.6M USD.
-\item \textbf{User Behavior Issues}: Discovered 206K USD in user funds sent directly to bridge addresses without proper protocol interaction, and 4.8M USD in not withdrawn funds due to user errors
-\item \textbf{Protocol Inconsistencies}: Found implementation discrepancies where bridges emitted events without corresponding token transfers or handled unexpected inputs inconsistently
+    \item \textbf{Security Violations}: Identified 37 cross-chain finality violations where transactions were accepted before source chain finality, transferring 668.3K USD total
+    \item \textbf{Attack Patterns}: Detected all known exploit transactions, including 382 attack events in Nomad involving 279 addresses that stole 159.6M USD.
+    \item \textbf{User Behavior Issues}: Discovered 206K USD in user funds sent directly to bridge addresses without proper protocol interaction, and 4.8M USD in not withdrawn funds due to user errors
+    \item \textbf{Protocol Inconsistencies}: Found implementation discrepancies where bridges emitted events without corresponding token transfers or handled unexpected inputs inconsistently
 \end{itemize}
 \medbreak
 The framework demonstrated efficient performance, processing 1.57M data tuples for Ronin in 4.89 seconds and 200K tuples for Nomad in 0.51 seconds, supporting both forensic and real-time analysis modes. However, several limitations persist:
 \begin{itemize}
-\item \textbf{Protocol-Specific Modeling}: Rule modeling requires manual exploration of bridge semantics, data models, and token contracts, limiting automation and scalability across diverse implementations
-\item \textbf{Analysis Scope}: Focus on confirmed attack periods may introduce bias and limit discovery of novel or emerging attack vectors
-\item \textbf{Dataset Scale}: The 81K transaction dataset, while valuable, may not capture long-term bridge behavior or exhaustive attack patterns
-\item \textbf{Validation Scope}: Framework validation on only two bridge architectures (trusted validators vs. fraud proofs) leaves generalizability to other security models unproven
-\item \textbf{Event Dependency}: Event-based analysis assumes correct contract event emission; bugs or missing events could lead to incomplete detection
-\item \textbf{Real-time Constraints}: While supporting real-time monitoring, performance depends on stable RPC connections, with native transfer analysis sometimes requiring 10+ seconds per transaction
+    \item \textbf{Protocol-Specific Modeling}: Rule modeling requires manual exploration of bridge semantics, data models, and token contracts, limiting automation and scalability across diverse implementations
+    \item \textbf{Analysis Scope}: Focus on confirmed attack periods may introduce bias and limit discovery of novel or emerging attack vectors
+    \item \textbf{Dataset Scale}: The 81K transaction dataset, while valuable, may not capture long-term bridge behavior or exhaustive attack patterns
+    \item \textbf{Validation Scope}: Framework validation on only two bridge architectures (trusted validators vs. fraud proofs) leaves generalizability to other security models unproven
+    \item \textbf{Event Dependency}: Event-based analysis assumes correct contract event emission; bugs or missing events could lead to incomplete detection
+    \item \textbf{Real-time Constraints}: While supporting real-time monitoring, performance depends on stable RPC connections, with native transfer analysis sometimes requiring 10+ seconds per transaction
 \end{itemize}
 \subsection{CrossAAD}
 \textit{CrossAAD} \cite{Lin:2025} is a cross-chain abnormal account detection approach to protect cross-chain transactions. It is built on top of a cross-chain bridge dataset. The dataset is integrated with feature extraction and processing and XGBoost model. 4 models are compared. The dataset has \textbf{425\hspace{0.1em}889} transactions.
@@ -100,7 +100,7 @@ The paper \textit{Piecing Together the Jigsaw Puzzle of Transactions on Heteroge
 \medbreak
 They design algorithms to identify and correlate these events across chains, overcoming challenges due to inconsistent timestamps, varying logging formats, and incomplete cross-chain records. Their dataset covers over 80 million cross-chain transactions collected from 13 bridges across seven blockchains between March 2021 and January 2024, involving 3.4 million distinct accounts and 8\hspace{0.1em}701 token contracts.
 \medbreak
-The authors leveraged blockchain explorers, such as Chainbase\cite{chainbaseapi} or Etherscan\cite{etherscanapi}, as their primary data source due to their comprehensive coverage and standardized access to on-chain events across multiple blockchains. Explorers aggregate transaction records, event logs, and token movements, enabling researchers to reconstruct cross-chain flows with high fidelity. This approach was optimal because explorers provide reliable, up-to-date, and publicly accessible data, overcoming the challenges posed by heterogeneous ledger formats and inconsistent timestamping. In contrast, using Go-Etheurum nodes requires multiple requests to the node, which can lead to network congestion and significant data delays, regardless of whether using self-hosted or third-party nodes. Maintaining Geth nodes across several blockchains also incurs high storage costs. 
+The authors leveraged blockchain explorers, such as Chainbase\cite{chainbaseapi} or Etherscan\cite{etherscanapi}, as their primary data source due to their comprehensive coverage and standardized access to on-chain events across multiple blockchains. Explorers aggregate transaction records, event logs, and token movements, enabling researchers to reconstruct cross-chain flows with high fidelity. This approach was optimal because explorers provide reliable, up-to-date, and publicly accessible data, overcoming the challenges posed by heterogeneous ledger formats and inconsistent timestamping. In contrast, using Go-Etheurum nodes requires multiple requests to the node, which can lead to network congestion and significant data delays, regardless of whether using self-hosted or third-party nodes. Maintaining Geth nodes across several blockchains also incurs high storage costs.
 \medbreak
 Furthermore, both explorers and Geth nodes can suffer from data integrity issues: network request failures, API rate limits, and excessive query frequency may result in missing or erroneous data. To mitigate these issues, when a Tx\_in cannot be matched, the authors calculate the corresponding block range on the source chain and initiate repetitive collection with Geth nodes. During this process, they discovered significant data inaccuracies in Chainbase, which were reported and confirmed by the Chainbase team. Overall, explorers offer the best trade-off for large-scale cross-chain data collection, but careful validation and fallback mechanisms are necessary to ensure data completeness and accuracy.
 \medbreak
