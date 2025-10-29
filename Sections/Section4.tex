@@ -82,7 +82,9 @@ The methodology proposed by frameworks like XChainWatcher \cite{Andre:xchainwatc
 
 \subsubsection{Pattern Recognition/DeFi}
 % Protocol usage patterns...
-This component analyzes user behavior and protocol usage patterns within interoperability protocols. By examining transaction sequences and interactions, it aims to identify common DeFi strategies and trends. Machine learning techniques can be employed as well to classify user behaviors and predict future trends based on historical data.
+This component analyzes user behavior and protocol usage patterns within interoperability protocols. By examining transaction sequences and interactions, it aims to identify common DeFi strategies and trends. Machine learning techniques can be employed as well to classify user behaviors and predict future trends based on historical data. Since the data is tabular in nature, traditional machine learning algorithms such as decision trees, random forests, and gradient boosting (XGBoost and LightGBM) can be effectively utilized for this analysis.
+\medbreak
+These traditional machine learning algorithms could be compared with modern artificial intelligence-based time-series forecasting models\footnote{Time-series forecasting models available at Hugging Face: \url{https://huggingface.co/models?pipeline_tag=time-series-forecasting&sort=trending}} to assess their effectiveness in predicting user behavior and protocol usage trends. Such a comparison would explore the trade-off between model speed and simplicity versus accuracy and computational complexity, aiding in the selection of the most appropriate approach for various analytical scenarios.
 
 \subsection{Objectives and Limitations}
 The primary objective of this solution is to establish a robust and scalable infrastructure for the comprehensive analysis of interoperability protocols and cross-chain transaction patterns. By leveraging a combination of data collection methods and advanced analysis techniques, the solution aims to provide valuable insights into the performance, security, and user behavior associated with these protocols.

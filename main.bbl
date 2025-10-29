@@ -87,6 +87,16 @@ Y.~Cao, J.~Cao, D.~Bai, L.~Wen, Y.~Liu, and R.~Li, ``Map the blockchain world: A
 X.~Hu, H.~Feng, P.~Xia, G.~Tyson, L.~Wu, Y.~Zhou, and H.~Wang, ``Piecing together the jigsaw puzzle of transactions on heterogeneous blockchain networks,'' \emph{Proc. ACM Meas. Anal. Comput. Syst.}, vol.~8, no.~3, Dec. 2024. [Online]. Available: \url{https://doi.org/10.1145/3700424}
 \BIBentrySTDinterwordspacing
 
+\bibitem{chainbaseapi}
+\BIBentryALTinterwordspacing
+``Chainbase api.'' [Online]. Available: \url{https://docs.chainbase.com/api-reference/overview}
+\BIBentrySTDinterwordspacing
+
+\bibitem{etherscanapi}
+\BIBentryALTinterwordspacing
+``Etherscan api.'' [Online]. Available: \url{https://docs.etherscan.io/}
+\BIBentrySTDinterwordspacing
+
 \bibitem{defillamaapi}
 \BIBentryALTinterwordspacing
 ``Defillama api.'' [Online]. Available: \url{https://api-docs.defillama.com/}
@@ -105,16 +115,6 @@ X.~Hu, H.~Feng, P.~Xia, G.~Tyson, L.~Wu, Y.~Zhou, and H.~Wang, ``Piecing togethe
 \bibitem{chainlistapi}
 \BIBentryALTinterwordspacing
 ``Chainlist api.'' [Online]. Available: \url{https://chainlist.org/}
-\BIBentrySTDinterwordspacing
-
-\bibitem{etherscanapi}
-\BIBentryALTinterwordspacing
-``Etherscan api.'' [Online]. Available: \url{https://docs.etherscan.io/}
-\BIBentrySTDinterwordspacing
-
-\bibitem{chainbaseapi}
-\BIBentryALTinterwordspacing
-``Chainbase api.'' [Online]. Available: \url{https://docs.chainbase.com/api-reference/overview}
 \BIBentrySTDinterwordspacing
 
 \end{thebibliography}
