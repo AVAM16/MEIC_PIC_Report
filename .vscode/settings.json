@@ -19,5 +19,6 @@
   ],
   "latex-workshop.latex.autoBuild.run": "onSave",
   "latex-workshop.latex.recipe.default": "latexmk",
-  "editor.wordWrap": "on"
+  "editor.wordWrap": "on",
+  "editor.formatOnSave": true
 }

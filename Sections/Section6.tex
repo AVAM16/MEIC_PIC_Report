@@ -4,44 +4,44 @@ Although research commenced during the first semester of the 2025/2026 academic 
   \centering
   \caption{Planned Schedule}
   \rotatebox{90}{
-    \tikzset{every picture/.style={xscale=1.15,yscale=1,transform shape}}
-  \begin{ganttchart}[ y unit chart = 0.7cm,
-      vgrid,
-      bar top shift=-0.1,
-      bar height=0.6,
-      title height=0.7]{1}{24}
-    \gantttitle{Feb'26}{4}
-    \gantttitle{Mar'26}{4}
-    \gantttitle{Apr'26}{4}
-    \gantttitle{May'26}{4}
-    \gantttitle{Jun'26}{4}
-    \gantttitle{Jul'26}{4} \\
-    \gantttitlelist{1,...,4}{1}
-    \gantttitlelist{1,...,4}{1}
-    \gantttitlelist{1,...,4}{1}
-    \gantttitlelist{1,...,4}{1}
-    \gantttitlelist{1,...,4}{1}
-    \gantttitlelist{1,...,4}{1} \\
+    \begin{ganttchart}[ y unit chart = 0.7cm,
+        vgrid,
+        bar top shift=-0.1,
+        bar height=0.6,
+        title height=0.7]{1}{25}
+      \gantttitle{Feb'26}{4}
+      \gantttitle{Mar'26}{4}
+      \gantttitle{Apr'26}{4}
+      \gantttitle{May'26}{4}
+      \gantttitle{Jun'26}{4}
+      \gantttitle{Jul'26}{4} \\
+      \gantttitlelist{1,...,4}{1}
+      \gantttitlelist{1,...,4}{1}
+      \gantttitlelist{1,...,4}{1}
+      \gantttitlelist{1,...,4}{1}
+      \gantttitlelist{1,...,4}{1}
+      \gantttitlelist{1,...,4}{1} \\
 
-    \ganttgroup{Study selected tools in more detail}{4}{12} \\
-    \ganttbar{Test selected tools}{4}{8} \\
-    \ganttbar{Evaluate results and select tool to extend}{9}{9} \\
-    \ganttbar{Deeper study of the selected tool}{10}{12} \\
+      \ganttgroup{Implement Data Collection and Storage}{3}{10} \\
+      \ganttbar{Test studied tools}{3}{6} \\
+      \ganttbar{Implement selected tools}{6}{9} \\
+      \ganttbar{Implement Storage Mechanism}{10}{10} \\
 
-    \ganttgroup{Implementation}{13}{18} \\
-    \ganttbar{Extend selected tool}{13}{18} \\
+      \ganttgroup{Data Analysis}{11}{18} \\
+      \ganttbar{Study and Select approach for each analysis task}{11}{12} \\
+      \ganttbar{Build analysis modules}{13}{18} \\
 
+      \ganttgroup{Experimental evaluation}{19}{22} \\
+      \ganttbar{Run unit tests}{19}{20} \\
+      \ganttbar{Run system-wide tests}{21}{22} \\
+      \ganttbar{Evaluate Solution}{21}{22} \\
 
-    \ganttgroup{Experimental evaluation}{19}{22} \\
-    \ganttbar{Run tests}{19}{20} \\
-    \ganttbar{Evaluate Solution}{21}{22} \\
+      \ganttgroup{Writing dissertation}{4}{24} \\
+      \ganttbar{Alpha version}{4}{24} \\
+      \ganttbar{Final revision by advisor}{22}{24} \\
+      \ganttbar{Beta version}{23}{24} \\
 
-    \ganttgroup{Writing dissertation}{4}{24} \\
-    \ganttbar{Alpha version}{4}{24} \\
-    \ganttbar{Final revision by advisor}{22}{24} \\
-    \ganttbar{Beta version}{23}{24} \\
-
-  \end{ganttchart}
+    \end{ganttchart}
   }
   \label{ganttchart}
 \end{figure}
