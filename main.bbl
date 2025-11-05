@@ -117,4 +117,14 @@ X.~Hu, H.~Feng, P.~Xia, G.~Tyson, L.~Wu, Y.~Zhou, and H.~Wang, ``Piecing togethe
 ``Chainlist api.'' [Online]. Available: \url{https://chainlist.org/}
 \BIBentrySTDinterwordspacing
 
+\bibitem{XGBoost:2016}
+\BIBentryALTinterwordspacing
+T.~Chen and C.~Guestrin, ``Xgboost: A scalable tree boosting system,'' in \emph{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, ser. KDD '16.\hskip 1em plus 0.5em minus 0.4em\relax New York, NY, USA: Association for Computing Machinery, 2016, pp. 785--794. [Online]. Available: \url{https://doi.org/10.1145/2939672.2939785}
+\BIBentrySTDinterwordspacing
+
+\bibitem{LightGBM:2017}
+\BIBentryALTinterwordspacing
+G.~Ke, Q.~Meng, T.~Finley, T.~Wang, W.~Chen, W.~Ma, Q.~Ye, and T.-Y. Liu, ``Lightgbm: A highly efficient gradient boosting decision tree,'' in \emph{Advances in Neural Information Processing Systems}, I.~Guyon, U.~V. Luxburg, S.~Bengio, H.~Wallach, R.~Fergus, S.~Vishwanathan, and R.~Garnett, Eds., vol.~30.\hskip 1em plus 0.5em minus 0.4em\relax Curran Associates, Inc., 2017. [Online]. Available: \url{https://proceedings.neurips.cc/paper_files/paper/2017/file/6449f44a102fde848669bdd9eb6b76fa-Paper.pdf}
+\BIBentrySTDinterwordspacing
+
 \end{thebibliography}
