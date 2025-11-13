@@ -10,13 +10,13 @@ This technology was first conceptualized in 2008 \cite{Satoshi:2008} and impleme
 
 Blockchains are commonly classified by how nodes participate and how the network is managed. The three main types are \cite{Wu:2025}:
 \begin{itemize}
-  \item \textbf{Public Blockchains} are fully decentralized networks open to anyone. All transaction records are transparent, and security is maintained through consensus mechanisms like Proof of Work (PoW) or Proof of Stake (PoS). Public blockchains offer maximum accessibility—anyone can join or leave freely. Examples include Bitcoin and Ethereum.
+  \item \textbf{Public Blockchains} are fully decentralized networks open to anyone. All transaction records are transparent, and security is maintained through consensus mechanisms like Proof of Work (PoW) or Proof of Stake (PoS). Public blockchains offer maximum accessibility, where anyone can join or leave freely. Examples include Bitcoin and Ethereum.
 
   \item \textbf{Private Blockchains} are operated by a single organization or institution. Only authorized nodes can participate, and transaction data is visible exclusively to those users. With fewer nodes, private blockchains provide faster transaction processing and lower energy consumption, making them ideal for internal enterprise systems or bank settlements.
 
   \item \textbf{Consortium Blockchains} are governed by a group of organizations. Participation requires permission, and consensus is achieved using efficient algorithms such as Byzantine Fault Tolerance (PBFT) or Delegated Proof of Stake (DPoS). Consortium blockchains balance privacy and transparency: members share transaction records, but some information remains hidden from outsiders. These blockchains are well-suited for supply chain management, collaborative finance, and healthcare data sharing. This paper considers transaction auditing in consortium blockchains.
 \end{itemize}
-\subsubsection{Layer-two (L2) Solutions}
+\subsubsection{Layer-two Solutions}
 Layer-two (L2) blockchain protocols are off-chain scaling solutions that operate atop Layer-one (L1) blockchains, aiming to improve scalability, reduce transaction costs, and enhance privacy while retaining the security guarantees of the underlying chain \cite{Gudgeon:2020}. L2 solutions can be classified into three main categories: payment channels, state channels, and rollups.
 
 Payment channels enable two or more parties to transact off-chain by locking funds in a smart contract on the L1. Participants exchange signed messages representing payments, with only the channel's opening and closing settled on-chain. This approach minimizes on-chain interactions and supports high transaction throughput. Notable examples include the Lightning Network for Bitcoin and the Raiden Network for Ethereum.
@@ -27,10 +27,9 @@ Rollups aggregate multiple transactions into a single batch, which is then poste
 \medbreak
 L2 protocols face challenges such as liquidity fragmentation, interoperability between different L2s, and user experience complexity. Despite these issues, L2 solutions are a critical component in the evolution of scalable and efficient blockchain systems \cite{Gudgeon:2020}.
 \subsubsection{Sidechains}
-Sidechains are separate blockchains connected to a parent chain, using their own consensus algorithms to validate transactions and reduce the parent chain's load. They allow assets from the parent chain to be used directly on the sidechain via a two-way peg—a mechanism enabling asset transfers between chains at a set exchange rate, typically secured by Simplified Payment Verification (SPV) proofs. Two-way pegs can be symmetric (requiring SPV proofs in both directions) or asymmetric (only needed when moving assets back to the parent chain). While sidechains offer flexibility and interoperability, they introduce added complexity, new attack vectors, and increased risks from centralized mining. \cite{Gudgeon:2020}
-\newpage
-\subsubsection{Total Value Locked (TVL)}
-Total Value Locked (TVL) is the primary metric for assessing the economic scale and performance of Decentralized Finance (DeFi) protocols and the broader DeFi ecosystem. TVL measures the aggregate value of cryptoassets deposited in the smart contracts that constitute a protocol. DeFi protocols typically operate on a peer-to-pool model, where investors deposit cryptoassets into accounts that pool funds to offer financial services such as lending, borrowing, and liquidity provision.
+Sidechains are separate blockchains connected to a parent chain, using their own consensus algorithms to validate transactions and reduce the parent chain's load. They allow assets from the parent chain to be used directly on the sidechain via a two-way peg: a mechanism enabling asset transfers between chains at a set exchange rate, typically secured by Simplified Payment Verification (SPV) proofs. Two-way pegs can be symmetric (requiring SPV proofs in both directions) or asymmetric (only needed when moving assets back to the parent chain). While sidechains offer flexibility and interoperability, they introduce added complexity, new attack vectors, and increased risks from centralized mining. \cite{Gudgeon:2020}
+\subsubsection{Total Value Locked}
+Total Value Locked (TVL) is the primary metric for assessing the economic scale and performance of Decentralized Finance (DeFi) protocols and the broader DeFi ecosystem. TVL measures the aggregate value of cryptoassets deposited in the smart contracts that constitute a protocol. For clarity: DeFi protocols are smart-contract-based applications that provide financial services on-chain (examples include decentralized exchanges and lending platforms). Liquidity provision is a common DeFi activity where users deposit assets into a protocol-managed pool (a \textit{"liquidity pool"}) so that other users can trade or borrow against those assets; in return, liquidity providers earn fees or rewards proportional to their share of the pool. The peer-to-pool model used by many DeFi systems contrasts with traditional peer-to-peer exchanges: instead of matching two users directly, the protocol mediates interactions using pooled funds and algorithmic pricing.
 
 \paragraph{Formal Definition \cite{Saggese:2025}}
 Formally, let $P = \{p_1, \ldots, p_n\}$ be the set of all DeFi protocols and $A = \{a_1, \ldots, a_k\}$ be the set of all cryptoassets deployed on a blockchain. For a protocol $p$, let $C_p = \{c_1, \ldots, c_m\}$ denote the set of protocol-specific smart contracts. The association of a contract to a protocol must be mutually exclusive, i.e., $C_p \cap C_{p'} = \emptyset$ for $p \neq p'$. For each contract $c \in C_p$, a vector $q$ of length $k$ indicates the amount of each token locked in the contract, and $\pi_a$ represents the price of each asset $a \in A$ denominated in a common currency. The TVL for protocol $p$ and the total TVL across all protocols are computed as:
@@ -43,18 +42,35 @@ where $v_{p_i}$ represents the value locked in contract $c_i$ of protocol $p$.
 TVL estimates are published by aggregators such as DeFiLlama, DappRadar, and DefiPulse. These platforms typically adopt a community-driven approach where contributors can integrate new protocols through plugins. While these aggregators claim to rely primarily on on-chain data, empirical studies reveal significant challenges to verifiability and standardization. Research shows that approximately 10.5\% of protocols rely partially or entirely on external servers for TVL computation, compromising reproducibility. Additionally, while most protocols (78.6\%) use standard balance queries (\texttt{balanceOf} for ERC-20 tokens and \texttt{eth\_getBalance} for Ether), a subset of protocols employs non-standard, self-defined balance functions (68 alternative functions identified), making it difficult to independently verify published figures.
 
 \paragraph{Double Counting Problem}
-A major limitation of TVL is the double counting problem, which occurs when the value of an asset is counted multiple times across protocols, leading to inflated representations. This is particularly relevant for derivative tokens—cryptoassets that represent claims on underlying assets, such as liquidity pool (LP) tokens, interest-bearing tokens, liquid staking tokens (LSTs), and crypto-backed stablecoins. Research has identified 240 balance queries executed on the same smart contracts and tokens but associated with different protocols, contributing to potential double counting. At the end of 2021, the value held in these duplicated queries reached almost 16 billion USD, indicating the economic significance of this issue.
+A major limitation of TVL is the double counting problem, which occurs when the value of an asset is counted multiple times across protocols, leading to inflated representations. This is particularly relevant for derivative tokens: cryptoassets that represent claims on underlying assets, such as liquidity pool (LP) tokens, interest-bearing tokens, liquid staking tokens (LSTs), and crypto-backed stablecoins. Research has identified 240 balance queries executed on the same smart contracts and tokens but associated with different protocols, contributing to potential double counting. At the end of 2021, the value held in these duplicated queries reached almost 16 billion USD, indicating the economic significance of this issue.
 
 \paragraph{Verifiable TVL (vTVL)}
-To address these challenges, the concept of verifiable Total Value Locked (vTVL) has been proposed—a metric that measures TVL using solely on-chain data and standard balance queries. A case study on 400 protocols found that vTVL estimations align closely with published figures for 46.5\% of protocols (discrepancy within $\pm$0.5), with 23.5\% showing near-perfect alignment (discrepancy within $\pm$0.05). The remaining discrepancies arise from the use of alternative computation methods, reliance on external data sources, missing price data, or technical errors during data collection. The vTVL approach enhances transparency, reproducibility, and verifiability by eliminating off-chain dependencies and standardizing computation methods.
+To address these challenges, the concept of verifiable Total Value Locked (vTVL) has been proposed. It is a metric that measures TVL using solely on-chain data and standard balance queries. A case study on 400 protocols found that vTVL estimations align closely with published figures for 46.5\% of protocols (discrepancy within $\pm$0.5), with 23.5\% showing near-perfect alignment (discrepancy within $\pm$0.05). The remaining discrepancies arise from the use of alternative computation methods, reliance on external data sources, missing price data, or technical errors during data collection. The vTVL approach enhances transparency, reproducibility, and verifiability by eliminating off-chain dependencies and standardizing computation methods.
 
 \medbreak
 The verifiability and standardization of TVL computation remain open challenges, requiring improved transparency in asset selection, contract attribution, and balance query methods. Future work should focus on standardizing TVL computation across aggregators, distinguishing between derivative and non-derivative tokens, and ensuring that all TVL calculations rely exclusively on auditable on-chain data.
 \subsection{Blockchain Interoperability}
+Interoperability refers to the ability of distinct blockchain networks to exchange information, assets, and state in a secure and reliable way. Enabling communication across chains unlocks cross-chain composability, broader liquidity pools, and new classes of decentralized applications, but it also introduces additional trust assumptions, coordination requirements, and a larger attack surface. In the following subsections we survey common interoperability mechanisms, classify bridge architectures, and discuss their security, privacy, and performance trade-offs.
+
 \subsubsection{Blockchain Interoperability Mechanisms}
-The literature agrees on the existence of three modes of interoperability: asset exchanges (AE), data transfers (DT), and asset transfers (AT). Different interoperation modes require distinct protocol architectures, providing different security and privacy guarantees. \cite{Andre:2024}
+Interoperability manifests in three primary modes: asset exchanges, data transfers and asset transfers. Each mode demands distinct protocol architectures and entails different security and privacy trade-offs \cite{Andre:2024}.
 \medbreak
-The following table categorizes various blockchain bridges and interoperability protocols based on their verification models and classes. The classification helps in understanding the security and trust assumptions associated with each protocol. \cite{Jakob:2024}
+The following table \ref{tab:bridge_table} categorizes various blockchain bridges and interoperability protocols. The classification helps in understanding the security and trust assumptions associated with each protocol. \cite{Jakob:2024} The bridges are arranged by communication protocol (columns) and bridge type(rows).
+\medbreak
+The represented bridge types are the following:
+\begin{itemize}
+  \item \textbf{Liquidity networks}: Tokens are held in liquidity pools and users can swap assets directly from these pools.
+  \item \textbf{Token bridges}: Tokens are locked or burned on the source chain and minted or released on the destination chain.
+  \item \textbf{Coordination protocols}: Functionalities across different chains can be combined to create complex functionalities.
+\end{itemize}
+\medbreak
+The represented communication protocols are the following:
+\begin{itemize}
+  \item \textbf{State validating}: Trust assumptions from underlying chains guarantee security.
+  \item \textbf{Consensus verifying}: The receiving chain verifies on the source chain that the transaction was finalized.
+  \item \textbf{Third-party attestation}: A trusted entity validates transactions.
+  \item \textbf{Optimistic}: A validator can detect fraudulent transactions.
+\end{itemize}
 
 \begin{table}[ht]
   \centering
@@ -171,76 +187,28 @@ The following table categorizes various blockchain bridges and interoperability 
     \hline
   \end{tabular}
   \caption{Categorisation of bridges/protocols by verification model (columns) and class (rows). Color coding: \textcolor{red}{Red = exploited}, \textcolor{cyan}{Cyan = known vulnerabilities fixed}, \textcolor{magenta}{Magenta = out of scope}.}
-  \label{tab:bridge_taxonomy_no_logos}
+  \label{tab:bridge_table}
 \end{table}
 \medbreak
-\noindent The following provides a concise overview of two prominent interoperability frameworks currently utilized in the blockchain ecosystem \cite{Wu:2025}:
-\begin{itemize}
-  \item \textbf{Polkadot}: Polkadot \cite{Wood:2016} is a cross-chain protocol developed by the Web3 Foundation to facilitate interoperability among diverse blockchains. Its architecture is based on a central relay chain that provides shared security and consensus for the network, while independent parachains connect to the relay chain and communicate through it. This design enables scalable, flexible cross-chain communication and allows parachains to operate autonomously while benefiting from the security guarantees of the relay chain.
-  \item \textbf{Cosmos}: Cosmos \cite{Kwon:2019} is an interoperability ecosystem created by the Tendermint team, designed to link independent blockchains into a unified network. It leverages the Tendermint consensus protocol for robust performance and security, and the Inter-Blockchain Communication (IBC) protocol for secure messaging and data exchange between chains. Cosmos's modular approach enables heterogeneous blockchains to interconnect, forming a scalable and adaptable blockchain network.
-\end{itemize}
 According to DeFiLlama\footnote{DeFiLlama bridge ranking: \url{https://defillama.com/bridges}}, as of October 2025, the leading bridge by transaction volume is \textit{LayerZero}\cite{zarick2025layerzero}, a general message passing (GMP) protocol. This protocol was selected for further analysis because it serves as the messaging backbone for several of the most widely used bridges, including \textit{USDT0}, \textit{Hyperliquid Bridge}, and \textit{Stargate}, among others. Notably, as of October 2025, \textit{USDT0} ranked as the second most popular bridge by volume, reflecting recent trends in stablecoin usage.
 \medbreak
 \textit{LayerZero} enables direct cross-chain communication through a novel architecture based on immutable, permissionless Endpoint contracts deployed on each supported blockchain. The protocol defines unique messaging channels between sender and receiver smart contracts, maintaining message ordering through nonce tracking to ensure exactly-once delivery. Each channel is defined by four components: (1) the sender contract (source OApp) initiating communication, (2) the source Endpoint ID, (3) the destination Endpoint ID, and (4) the receiver contract (destination OApp) processing the message.
 \medbreak
-The LayerZero protocol operates through four distinct steps. First, a smart contract on the source blockchain initiates a cross-chain message by calling the Endpoint's entry function (\texttt{endpoint.send()}), providing an arbitrary message payload, destination Endpoint details, and the receiver's contract address. The Endpoint uses a configurable Message Library to generate a standardized Message Packet based on the sender's configuration. Second, the generated Message Packet is emitted as an event by the source Endpoint, containing critical information including source and destination Endpoint IDs, sender and receiver addresses, and the message payload, which collectively define the unique messaging channel. Third, on the destination chain, the configured Security Stack—composed of Decentralized Verifier Networks (DVNs) delivers the corresponding payload hash to the receiver contract's Message Library. Once the verification threshold satisfies the configured X-of-Y-of-N requirement, the Message Packet is marked as verified and committed to the destination channel. Fourth and finally, an authorized caller (typically the Executor contract) invokes the Endpoint's exit function (\texttt{lzReceive()}) to trigger execution of the verified message, delivering the payload to the receiver contract for processing.
+The LayerZero protocol operates through four distinct steps. First, a smart contract on the source blockchain initiates a cross-chain message by calling the Endpoint's entry function (\texttt{endpoint.send()}), providing an arbitrary message payload, destination Endpoint details, and the receiver's contract address. The Endpoint uses a configurable Message Library to generate a standardized Message Packet based on the sender's configuration. Second, the generated Message Packet is emitted as an event by the source Endpoint, containing critical information including source and destination Endpoint IDs, sender and receiver addresses, and the message payload, which collectively define the unique messaging channel. Third, on the destination chain, the configured Security Stack, composed of Decentralized Verifier Networks (DVNs) delivers the corresponding payload hash to the receiver contract's Message Library. Once the verification threshold satisfies the configured X-of-Y-of-N requirement, the Message Packet is marked as verified and committed to the destination channel. Fourth and finally, an authorized caller (typically the Executor contract) invokes the Endpoint's exit function (\texttt{lzReceive()}) to trigger execution of the verified message, delivering the payload to the receiver contract for processing.
 \medbreak
 LayerZero's design emphasizes security and flexibility through immutable and permissionless Endpoint contracts, ensuring protocol integrity across diverse blockchain environments. The protocol is VM-agnostic, supporting various execution environments including Solidity on Ethereum, Rust on Solana, Move on Aptos and Hyperliquid. Each channel maintains an independent message sequence, enabling multiple applications to communicate across the same chain pairs without interference, providing both scalability and flexibility in cross-chain solution design.
+\medbreak
+The second most used bridge that does not rely on \textit{LayerZero} is \textit{Circle CCTP} \cite{CCTP:2025}, also a messaging protocol, more specifically, the second version. It facilitates the native burning and minting of USDC and consists of the following three steps:
+\begin{enumerate}
+  \item An component on the chain of the source domain that emits a message.
+  \item An off-chain service signs the message.
+  \item The component on the chain of the destination domain receives the message and forwards the message to the recepient.
+\end{enumerate}
+\textit{Circle CCTP}'s benefits are maximum flexibility for integrators, with support for EVM and non-EVM chains, compliance by maintaining a boundary between CCTP's message passing and application logic, and security by keeping the hook execution outside the core protocol.
 \subsubsection{Privacy and Security of Interoperability}
 The secure interoperation of different blockchains involves establishing a new security boundary that depends on the security of at least two existing networks and involves multiple design trade-offs.
 White-hat hackers have been compensated over 20M USD through bug bounty programs, preventing potential losses of a staggering 1B USD. \cite{Andre:2024}
 \medbreak
-Security and privacy properties were proposed in the paper \textit{SoK: Security and Privacy of Blockchain Interoperability} \cite{Andre:2024} and are summarized in Table~\ref{tab:sec_priv_properties}.
-\begin{table}[ht]
-  \centering
-  \small
-  \renewcommand{\arraystretch}{1.3}
-  \begin{tabular}{|c|l|p{8cm}|}
-    \hline
-    \multirow{5.5}{*}{\rotatebox[origin=c]{90}{\textbf{Security}}}
-     & \textbf{Property}          & \textbf{Definition}                                                                                                   \\ \cline{2-3}
-     & Integrity                  & Every cross-chain transaction follows the protocol's rules.                                                           \\ \cline{2-3}
-     & Accountability             & Events are publicly verifiable and violations can be proven and traced.                                               \\ \cline{2-3}
-     & Availability               & The system can always process valid cross-chain transactions.                                                         \\ \hline
-    \multirow{6}{*}{\rotatebox[origin=c]{90}{\textbf{Privacy}}}
-     & Cross-Chain Unlinkability  & Transactions on different chains cannot be linked by external parties, even if they involve related accounts.         \\ \cline{2-3}
-     & Cross-Chain Anonymity      & The identity of an account cannot be linked to its transactions across chains, and those transactions are unlinkable. \\ \cline{2-3}
-     & Cross-Chain Conﬁdentiality & The content of any cross-chain transaction is indistinguishable from others, regardless of sender or recipient.       \\ \hline
-  \end{tabular}
-  \caption{Security and Privacy Approaches in Blockchain Interoperability}
-  \label{tab:sec_priv_properties}
-\end{table}
-\medbreak
-% To achieve these properties, various security and privacy approaches can be employed, each with its own trade-offs in terms of complexity, performance, and trust assumptions.
-% \medbreak
-% These security and privacy approaches were found in literature in the paper \textit{SoK: Security and Privacy of Blockchain Interoperability} \cite{Andre:2024} and are summarized in Table~\ref{tab:sec_priv_approaches}.
-% \begin{table}[ht]
-%     \centering
-%     \renewcommand{\arraystretch}{1.3}
-%     \begin{tabular}{|c|l|p{7cm}|}
-%         \hline
-%         \multirow{9}{*}{\rotatebox[origin=c]{90}{\textbf{Security}}}
-%          & \textbf{Definition}               & \textbf{Approach} \\ \cline{2-3}
-%          & Centralization                    &                   \\ \cline{2-3}
-%          & Trusted Computation               &                   \\ \cline{2-3}
-%          & Permissionless Networks           &                   \\ \cline{2-3}
-%          & Permissioned Networks             &                   \\ \cline{2-3}
-%          & Inclusion Proofs                  &                   \\ \cline{2-3}
-%          & Validity Proofs                   &                   \\ \cline{2-3}
-%          & Fraud Proofs                      &                   \\ \cline{2-3}
-%          & Secret-based and time-based locks &                   \\ \hline
-%         \multirow{7}{*}{\rotatebox[origin=c]{90}{\textbf{Privacy-preserving}}}
-%          & Zero Knowledge Proofs             &                   \\ \cline{2-3}
-%          & Trusted Execution Environments    &                   \\ \cline{2-3}
-%          & Adaptor Signatures                &                   \\ \cline{2-3}
-%          & Blind Signatures                  &                   \\ \cline{2-3}
-%          & Ring Signatures                   &                   \\ \cline{2-3}
-%          & Homomorphic Encryption            &                   \\ \hline
-%     \end{tabular}
-%     \caption{Security and Privacy Approaches in Blockchain Interoperability}
-%     \label{tab:sec_priv_approaches}
-% \end{table}
-
 The importance of comprehensive security in cross-chain operations cannot be understated. Despite extensive research conducted on cross-chain security, ensuring protection across the entire stack remains imperative. Given the vast attack surface, relying solely on preventive measures, such as continuous monitoring and proactive security, does not suffice.
 \medbreak
 Theoretical vulnerabilities and 14 cross-chain bridge hacks were correlated, collectively responsible for 94\% of the total hacked value up to date. The data shows that security is a more pressing concern than privacy and that permissioned intermediary networks are the most vulnerable security approach. Regarding privacy, a survey reveals a prevalent reliance on zero-knowledge technology. Although this method is promising, it requires extensive additional research before being widely adopted. \cite{Andre:2024}

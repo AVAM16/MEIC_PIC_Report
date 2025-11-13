@@ -1,6 +1,6 @@
 \section{Introduction}
 
-While the blockchain architecture pioneered by Satoshi Nakamoto revolutionized decentralized trust, its design was inherently monolithic, creating isolated systems incapable of communication. As the technology proliferated, a diverse ecosystem of blockchains emerged, each with distinct features, leading to the critical challenge of blockchain interoperability—the ability for these independent ledgers to exchange data and value. This introduction explores the evolution of solutions to this challenge, focusing on the mechanisms that enable cross-chain transactions and their vital role in the blockchain ecosystem.
+While the blockchain architecture pioneered by Nakamoto revolutionized decentralized trust, its design was inherently monolithic, creating isolated systems incapable of communication. As the technology proliferated, a diverse ecosystem of blockchains emerged, each with distinct features, leading to the critical challenge of blockchain interoperability, which is the ability for these independent ledgers to exchange data and value. This introduction explores the evolution of solutions to this challenge, focusing on the mechanisms that enable cross-chain transactions and their vital role in the blockchain ecosystem.
 
 \medbreak
 
@@ -16,18 +16,24 @@ The issue with most of the current cross-chain solutions have problems and why n
     \item \textbf{Generalizability}: The solution can support a wide range of use cases and applications.
 \end{enumerate}
 
-Security remains a critical challenge for cross-chain solutions. As of 2024, approximately \$3 billion have been lost to security breaches in cross-chain bridges \cite{Rafael:2024}. A major contributing factor is the reliance on \textit{external trusted parties}, such as \textit{Multisig Federations} and \textit{Trusted Oracles/Relayers}, which introduce single points of failure.
+Cross-chain transactions have become essential to the blockchain ecosystem, enabling asset transfers, data exchange, and communication between disparate networks. They enable decentralized finance (DeFi), cross-chain smart contracts (contracts that execute across multiple chains), and multi-chain decentralized applications (dApps). According to DeFiLlama, total combined bridge inflows have exceeded USD 600 billion this year so far\footnote{DeFiLlama bridge ranking: \url{https://defillama.com/bridges}}. DeFiLlama is a popular blockchain analytics platform and is the largest TVL aggregator for DeFi. The data is fully open-source and 473 chains are currently tracked. This platform is going to be used extensively in this document to obtain current statistics about cross-chain activity.
+
+\medbreak
+
+Security remains a critical challenge for cross-chain solutions. As of 2024, approximately \$3 billion have been lost to security breaches in cross-chain mechanisms \cite{Rafael:2024}. A major contributing factor is the reliance on external trusted parties which introduce single points of failure.
 Additionally, most cross-chain solutions suffer from a lack of standardization and monitoring. There are no widely accepted benchmarks to assess the security and performance of different approaches, and the decentralized nature of blockchains complicates real-time monitoring of their health and security \cite{Rafael:2024}.
 
 \medbreak
 
-To address these challenges, the industry is shifting from traditional cross-chain models—where heterogeneous blockchains are linked through external bridges—to multi-chain architectures. In multi-chain models, blockchains are interconnected through native, shared security layers, enabling more seamless and secure interoperability \cite{Rafael:2024}.
+To address these challenges, the industry is shifting from traditional cross-chain models, where heterogeneous blockchains are linked through external bridges to multi-chain architectures. In multi-chain models, blockchains are interconnected through native, shared security layers, enabling more seamless and secure interoperability \cite{Rafael:2024}.
 
 \medbreak
 
-The blockchain ecosystem has evolved to include both Layer 1 (L1) and Layer 2 (L2) networks, each optimizing different aspects of the blockchain trilemma: scalability, decentralization, and security. L1 blockchains, such as Ethereum and Bitcoin, serve as foundational settlement layers but are often limited by low throughput and high transaction costs. To address these limitations, L2 solutions—such as rollups and sidechains—have been developed to process transactions off-chain or in batches, inheriting the security of their underlying L1s while offering lower fees and faster processing times. Interoperability between L1s and L2s is crucial for reducing liquidity fragmentation and enabling seamless asset and data transfers across the increasingly diverse blockchain landscape. Bridges and cross-chain protocols facilitate this communication, but their design introduces trade-offs in terms of security, cost, and performance, as highlighted by recent empirical studies \cite{Andre:2025}.
+The blockchain ecosystem has evolved to include both Layer 1 (L1) and Layer 2 (L2) networks, each optimizing different aspects of the blockchain trilemma: scalability, decentralization, and security. L1 blockchains, such as Ethereum and Bitcoin, serve as foundational settlement layers but are often limited by low throughput and high transaction costs. To address these limitations, L2 solutions (such as rollups and sidechains) have been developed to process transactions off-chain or in batches, inheriting the security of their underlying L1s while offering lower fees and faster processing times. Interoperability between L1s and L2s is crucial for reducing split liquidity (assets and trading activity being spread across many separate networks, which makes it harder and costlier to move value) and enabling seamless asset and data transfers across the increasingly diverse blockchain landscape. Bridges and cross-chain protocols facilitate this communication, but their design introduces trade-offs in terms of security, cost, and performance, as highlighted by recent empirical studies \cite{Andre:2025}.
 
-\newpage
+\medbreak
+
+The primary motivation for this thesis is the absence of a comprehensive, data-driven study of interoperability protocols and cross-chain transaction patterns. There is no agreed-upon standard methodology or unified infrastructure for collecting, normalizing, and analyzing cross-chain transaction data across multiple interoperability solutions. Existing studies are typically narrow in scope, focusing on specific protocols or use cases and lacking datasets that capture the full complexity of cross-chain interactions. A wide variety of chains and interoperability mechanisms exist, each with distinct data structures, transaction formats, and communication models. This heterogeneity complicates data collection and analysis and hinders the ability to draw generalizable conclusions about cross-chain behavior and security.
 
 \subsection{Project Objectives}
 This thesis aims to perform an empirical, data-driven study of interoperability protocols and cross-chain transaction patterns. The work will focus on collecting, structuring, and analyzing on-chain data from multiple bridges and messaging protocols across several blockchains. The specific objectives are:
