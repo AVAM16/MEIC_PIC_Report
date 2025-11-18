@@ -2,13 +2,13 @@
 This section presents the proposed solution architecture for building a data-driven study of blockchain interoperability. The design goals are simple: (1) be modular and extensible so new chains and protocols can be added; (2) ensure reproducibility and verifiable provenance of collected data; and (3) support multiple data-collection methods and remain protocol-agnostic, so the framework can accommodate heterogeneous bridge architectures (including non-EVM chains) and diverse data sources. The following subsections describe the three core components.
 \subsection{General Infrastructure}
 To develop a proper data-driven study of interoperability protocols and cross-chain transaction patters, a modular and scalable infrastructure is ideally suited for the task. Figure \ref{fig:InfrastructureArch} shows an architectural overview of the proposed solution infrastructure, which consists of three main components: Data Collection, Data Storage and Data Analysis. Figure \ref{fig:InfrastructurePipeline} illustrates the data flow pipeline through the system.
-\begin{figure}[h!]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=0.6\textwidth]{Images/InfrastructureArch.png}
   \caption{Solution Infrastructure Overview - High-Level Architecture}
   \label{fig:InfrastructureArch}
 \end{figure}
-\begin{figure}[h!]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=0.8\textwidth]{Images/InfrastructurePipeline.png}
   \caption{Solution Infrastructure Overview - Flow Pipeline}
@@ -19,7 +19,7 @@ There is a multitude of methods to collect blockchain data, ranging from bridge 
 \medbreak
 For this study, a combination of these methods could be employed to ensure comprehensive data collection across multiple protocols and chains (not EVM only). Figure \ref{fig:DataCollection} illustrates the proposed data collection process, which involves fetching data from various sources, normalizing it, and storing it in a structured format for further analysis.
 
-\begin{figure}[h!]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=0.8\textwidth]{Images/data_crawler.png}
   \caption{Data Collection Overview}
@@ -31,15 +31,15 @@ After evaluating the different data collection methods, here is an overview of t
 \paragraph{Blockchain Aggregators}
 Websites such as DeFiLlama \cite{defillamaapi} and Dune Analytics \cite{duneapi} provide aggregated data on cross-chain transactions and bridge usage. These platforms offer APIs that allow for easy access to historical data, making them a convenient choice. The data is already cleaned and structured, reducing the need for extensive preprocessing.
 \medbreak
-However, the APIs provided by these platforms are somewhat expensive and are not the most detailed. For example, DeFiLlama's API (which requires a paid 300 USD/month plan for bridge data access) provides the following fields for each bridge transaction: \texttt{amount}, \texttt{bridge name}, \texttt{chain}, \texttt{is deposit}, \texttt{token}, \texttt{timestamp}, \texttt{tx block}, \texttt{tx from}, \texttt{tx hash}, \texttt{USD value}.
+However, the APIs provided by these platforms are expensive and are not the most detailed. For example, DeFiLlama's API (which requires a paid 300 USD/month plan for bridge data access) provides the following fields for each bridge transaction: \texttt{amount}, \texttt{bridge name}, \texttt{chain}, \texttt{is deposit}, \texttt{token}, \texttt{timestamp}, \texttt{tx block}, \texttt{tx from}, \texttt{tx hash}, \texttt{USD value}.
 
 \paragraph{Bridge APIs}
 Various experiments were done with bridge APIs. The 10 most popular bridges by volume in October 2025, according to DeFiLlama\footnote{DeFiLlama bridge ranking: \url{https://defillama.com/bridges}}, were tested; and only two bridges did not have a public API that listed transactions (Circle CCTP and Chainlink CCIP). LayerZero-based bridges had the most complete API \cite{layerzeroapi}, with all necessary data points available and 1000 transactions per request. Other bridges were not as complete, but overall usable.
 \medbreak
 However, using multiple bridge APIs introduces challenges such as inconsistent data formats, rate limits and specific request parameters for each API. A test crawler was developed to fetch the last 50 transactions from each of the top 10 bridges by volume. The following bridges were successfully tested: \texttt{Across}, \texttt{deBridge}, \texttt{Hyperliquid}, \texttt{LayerZero}, \texttt{Lighter}, \texttt{Relay}, \texttt{Stargate}, \texttt{USDT0}, \texttt{Wormhole}.
 \medbreak
-The only one of these bridges that had less than ideal data was Lighter, which did not provide all the necessary fields due to its focus on perpetual trading and supporting Ethereum only. Part of a function of the crawler that fetches data from the LayerZero API that takes an argument for the bridge name to make it reusable for other LayerZero-based bridges is shown in Figure \ref{fig:BridgeAPICrawler}.
-\begin{figure}[h!]
+The only one of these bridges that had less than ideal data was \texttt{Lighter}, which did not provide all the necessary fields due to its focus on perpetual trading and supporting Ethereum only. Part of a function of the crawler that fetches data from the LayerZero API that takes an argument for the bridge name to make it reusable for other LayerZero-based bridges is shown in Figure \ref{fig:BridgeAPICrawler}.
+\begin{figure}[!h]
   \centering
   \lstinputlisting[language=Go,basicstyle=\ttfamily\footnotesize]{Tables_and_code/crawler_part.go}
   \caption{Bridge API Crawler Function Example}
@@ -52,7 +52,7 @@ A test crawler was developed to connect directly to EVM-powered blockchain nodes
 Manual setup was required for each bridge and chain, given that bridge contact addresses vary across chains Circle CCTP even required multiple contract addresses on the same chain, given that one address is exclusive to USDC transfers.
 \medbreak
 This approach provides the most complete and reliable data, but it requires more initial setup and maintenance compared to using APIs from aggregators or bridges. It is also more resource-intensive, as it involves running and maintaining multiple blockchain nodes or relying on third-party node providers.
-\begin{figure}[h!]
+\begin{figure}[!h]
   \centering
   \lstinputlisting[language=Go,basicstyle=\ttfamily\footnotesize]{Tables_and_code/node_searcher_part.go}
   \caption{Direct Node Access Crawler Example}
@@ -61,11 +61,11 @@ This approach provides the most complete and reliable data, but it requires more
 
 \paragraph{Blockchain Explorers}
 A similar approach to \textbf{Direct Node Access}, but using blockchain explorers' APIs such as Etherscan \cite{etherscanapi}, Solscan, BscScan and Chainbase \cite{chainbaseapi}, instead of direct node connections. This method is easier to set up and maintain, as it leverages existing infrastructure provided by the explorers. However, it may be subject to rate limits or subscription costs. This approach was still not tested.
-%Fix line above if a test using explorer APIs is done
 \medbreak
 For data storage, a time-series database such as InfluxDB could be used to efficiently store and query large volumes of time-stamped blockchain transactions. Data normalization should be applied to ensure consistency across different data sources. This setup would allow for efficient retrieval of data for future analysis.
 \subsection{Data Analysis}
 The Data Analysis component should be widespread and flexible, allowing for a variety of analysis techniques to be applied to the collected data. The modular approach allows for easy integration of new data sources and fields of study, making it adaptable to the evolving landscape of blockchain technology. The following subsections outline some potential analysis techniques that could be employed.
+\newpage
 \subsubsection{Performance}
 This component evaluates the performance of interoperability protocols by analyzing transaction speed, cost, and reliability. It enables the comparison of different finality mechanisms and consensus algorithms, highlighting their impact on cross-chain transaction efficiency and robustness.
 \medbreak
