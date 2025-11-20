@@ -1,7 +1,7 @@
 \section{Solution}
 This section presents the proposed solution architecture for building a data-driven study of blockchain interoperability. The design goals are simple: (1) be modular and extensible so new chains and protocols can be added; (2) ensure reproducibility and verifiable provenance of collected data; and (3) support multiple data-collection methods and remain protocol-agnostic, so the framework can accommodate heterogeneous bridge architectures (including non-EVM chains) and diverse data sources. The following subsections describe the three core components.
 \subsection{General Infrastructure}
-To develop a proper data-driven study of interoperability protocols and cross-chain transaction patters, a modular and scalable infrastructure is ideally suited for the task. Figure \ref{fig:InfrastructureArch} shows an architectural overview of the proposed solution infrastructure, which consists of three main components: Data Collection, Data Storage and Data Analysis. Figure \ref{fig:InfrastructurePipeline} illustrates the data flow pipeline through the system.
+To develop a proper data-driven study of interoperability protocols and cross-chain transaction patterns, a modular and scalable infrastructure is well suited for the task. Figure \ref{fig:InfrastructureArch} shows an architectural overview of the proposed solution infrastructure, which consists of three main components: Data Collection, Data Storage and Data Analysis. Figure \ref{fig:InfrastructurePipeline} illustrates the data flow pipeline through the system.
 \begin{figure}[!ht]
   \centering
   \includegraphics[width=0.6\textwidth]{Images/InfrastructureArch.png}
@@ -17,7 +17,7 @@ To develop a proper data-driven study of interoperability protocols and cross-ch
 \subsection{Data Collection and Storage}
 There is a multitude of methods to collect blockchain data, ranging from bridge APIs, blockchain explorers, and direct node access. Each method has its own advantages and disadvantages in terms of data completeness, reliability, and ease of use.
 \medbreak
-For this study, a combination of these methods could be employed to ensure comprehensive data collection across multiple protocols and chains (not EVM only). Figure \ref{fig:DataCollection} illustrates the proposed data collection process, which involves fetching data from various sources, normalizing it, and storing it in a structured format for further analysis.
+For this study, a combination of these methods could be employed to ensure comprehensive data collection across multiple protocols and chains (not EVM-only). Figure \ref{fig:DataCollection} illustrates the proposed data collection process, which involves fetching data from various sources, normalizing it, and storing it in a structured format for further analysis.
 
 \begin{figure}[!ht]
   \centering
@@ -38,7 +38,7 @@ Various experiments were done with bridge APIs. The 10 most popular bridges by v
 \medbreak
 However, using multiple bridge APIs introduces challenges such as inconsistent data formats, rate limits and specific request parameters for each API. A test crawler was developed to fetch the last 50 transactions from each of the top 10 bridges by volume. The following bridges were successfully tested: \texttt{Across}, \texttt{deBridge}, \texttt{Hyperliquid}, \texttt{LayerZero}, \texttt{Lighter}, \texttt{Relay}, \texttt{Stargate}, \texttt{USDT0}, \texttt{Wormhole}.
 \medbreak
-The only one of these bridges that had less than ideal data was \texttt{Lighter}, which did not provide all the necessary fields due to its focus on perpetual trading and supporting Ethereum only. Part of a function of the crawler that fetches data from the LayerZero API that takes an argument for the bridge name to make it reusable for other LayerZero-based bridges is shown in Figure \ref{fig:BridgeAPICrawler}.
+The only one of these bridges that had less-than-ideal data was \texttt{Lighter}, which did not provide all the necessary fields due to its focus on perpetual trading and supporting Ethereum only. Figure \ref{fig:BridgeAPICrawler} shows a portion of the crawler function that fetches data from the LayerZero API; the function accepts a bridge-name argument to make it reusable for other LayerZero-based bridges.
 \begin{figure}[!h]
   \centering
   \lstinputlisting[language=Go,basicstyle=\ttfamily\footnotesize]{Tables_and_code/crawler_part.go}
@@ -49,7 +49,7 @@ The only one of these bridges that had less than ideal data was \texttt{Lighter}
 \paragraph{Direct Node Access}
 A test crawler was developed to connect directly to EVM-powered blockchain nodes using \texttt{Go-Ethereum} or \texttt{Alloy}. Go and Rust were employed respectively, leveraging their performance characteristics and ecosystem support, particularly for established EVM packages. Only open RPC nodes were used, selected from Chainlist's API \cite{chainlistapi}. The function \texttt{get\_logs} or \texttt{FilterLogs} was used rather than scanning each block individually, as it is significantly faster, more efficient and does not overload the free nodes, that have strict rate limits. Part of the crawler code that connects to an EVM node and fetches logs for the CCTP bridge on Ethereum is shown in Figure \ref{fig:NodeAPICrawler}.
 \medbreak
-Manual setup was required for each bridge and chain, given that bridge contact addresses vary across chains Circle CCTP even required multiple contract addresses on the same chain, given that one address is exclusive to USDC transfers.
+Manual setup was required for each bridge and chain because bridge contract addresses vary across chains. Circle CCTP even required multiple contract addresses on the same chain because a separate contract handles USDC transfers.
 \medbreak
 This approach provides the most complete and reliable data, but it requires more initial setup and maintenance compared to using APIs from aggregators or bridges. It is also more resource-intensive, as it involves running and maintaining multiple blockchain nodes or relying on third-party node providers.
 \begin{figure}[!h]
@@ -65,7 +65,6 @@ A similar approach to \textbf{Direct Node Access}, but using blockchain explorer
 For data storage, a time-series database such as InfluxDB could be used to efficiently store and query large volumes of time-stamped blockchain transactions. Data normalization should be applied to ensure consistency across different data sources. This setup would allow for efficient retrieval of data for future analysis.
 \subsection{Data Analysis}
 The Data Analysis component should be widespread and flexible, allowing for a variety of analysis techniques to be applied to the collected data. The modular approach allows for easy integration of new data sources and fields of study, making it adaptable to the evolving landscape of blockchain technology. The following subsections outline some potential analysis techniques that could be employed.
-\newpage
 \subsubsection{Performance}
 This component evaluates the performance of interoperability protocols by analyzing transaction speed, cost, and reliability. It enables the comparison of different finality mechanisms and consensus algorithms, highlighting their impact on cross-chain transaction efficiency and robustness.
 \medbreak

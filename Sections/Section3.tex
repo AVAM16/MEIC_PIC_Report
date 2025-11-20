@@ -1,5 +1,5 @@
 \section{Related Work}
-The following subsections present and discuss the most relevant related work regarding cross-chain datasets and analysis tools. These articles provide valuable insights to develop the proposed solution in the future work.
+The following subsections present and discuss the most relevant related work regarding cross-chain datasets and analysis tools. These articles provide valuable insights for developing the proposed solution and for future work.
 \subsection{XChainDataGen}
 \textit{XChainDataGen} \cite{Andre:2025} is a modular and extensible framework to extract cross-chain data from blockchains and generate datasets of cross-chain transactions. A command line interface is provided with two possible options: extract and generate. The framework, at the time of writing, supports 8 bridges deployed across 11 blockchains. The supported bridges are the following:
 
@@ -22,13 +22,13 @@ Performance analysis is variable, depending on the number of contracts, event vo
 \medbreak
 Protocols that prioritize security, such as CCTP and CCIP, rely on full-finality: transactions are only processed after the source blockchain reaches irreversible consensus, minimizing risk but increasing latency. In contrast, optimistic-finality protocols (e.g., Stargate Taxi, Across) accept transactions before full finality, enabling faster cross-chain transfers but introducing additional risk, as transactions may be reverted or challenged. This trade-off directly impacts user experience, protocol cost, and vulnerability to attacks, with optimistic-finality solutions favoring performance and flexibility, while full-finality approaches emphasize safety and reliability.
 \medbreak
-The issues with this paper include:
+Key limitations inherent in the XChainDataGen framework, which our proposed approach seeks to address, are as follows:
 \begin{itemize}
     \item Event identification relies on blockchain explorers and project documentation, which may lead to missed events if contract information is incomplete. The framework requires updates when protocols change their event models, though such changes are infrequent.
     \item No in-depth security analysis of the bridges was provided, such as cross-chain MEV extraction or potential price oracle manipulations.
     \item \textit{Native Bridges} (e.g., Ronin, Polygon, Arbitrum, Base) are tailored to specific blockchain pairs and differ from general cross-chain protocols in security, performance, and cost. Native bridges may require long waiting periods (up to 7 days for L2 $\rightarrow$ L1), while AMP-based protocols typically process transactions in around 1,500 seconds, illustrating a trade-off between speed and security.
     \item An analysis of user patterns (with the eventual use of flow graphs) could provide further insights into user behavior and intent behind cross-chain transactions. Initial observations suggest that users frequently specify different recipient addresses from the depositor on the source chain, indicating that cross-chain transfers may serve purposes beyond simple fund movement, such as deliberate token mixing.
-    \item Multiple components for each bridge needed to be developed due to unstandardized architecture of the protocols. This issue is still present in the cross-chain ecosystem, and this is not fault of the paper.
+    \item The requirement to develop multiple components (decoders and generators) for each bridge is necessary due to the underlying protocols' unstandardized architecture.
 \end{itemize}
 \subsection{XChainWatcher}
 \textit{XChainWatcher} \cite{Andre:xchainwatcher} provides two main contributions: (i) a pluggable monitoring and detection mechanism powered by a cross-chain model built from analyzing two exploited cross-chain bridges (Nomad and Ronin), and (ii) the first empirical analysis of cross-chain bridge vulnerabilities, user practices, and protocol performance. The authors released the first open-source dataset of cross-chain transactions, consisting of over 81\hspace{0.1em}000 \textit{cctxs} (cross-chain transactions) transferring more than 4.2B USD in assets.
@@ -38,7 +38,7 @@ The framework employs a Datalog-based engine to formalize expected bridge behavi
 Deployment on Nomad and Ronin bridges revealed several critical insights:
 \begin{itemize}
     \item \textbf{Security Violations}: Identified 37 cross-chain finality violations where transactions were accepted before source chain finality, transferring 668.3K USD total
-    \item \textbf{Attack Patterns}: Detected all known exploit transactions, including 382 attack events in Nomad involving 279 addresses that stole 159.6M USD.
+    \item \textbf{Attack Patterns}: Detected all known exploit transactions, including 380 attack events in Nomad involving 49 unique externally owned accounts that stole 159.6M USD.
     \item \textbf{User Behavior Issues}: Discovered 206K USD in user funds sent directly to bridge addresses without proper protocol interaction, and 4.8M USD in not withdrawn funds due to user errors
     \item \textbf{Protocol Inconsistencies}: Found implementation discrepancies where bridges emitted events without corresponding token transfers or handled unexpected inputs inconsistently
 \end{itemize}
@@ -53,12 +53,11 @@ The framework demonstrated efficient performance, processing 1.57M data tuples f
     \item \textbf{Real-time Constraints}: While supporting real-time monitoring, performance depends on stable RPC connections, with native transfer analysis sometimes requiring 10+ seconds per transaction
 \end{itemize}
 \subsection{CrossAAD}
-\textit{CrossAAD} \cite{Lin:2025} is a cross-chain abnormal account detection approach to protect cross-chain transactions. It is built on top of a cross-chain bridge dataset. The dataset is integrated with feature extraction, processing and use of XGBoost. 4 models are compared. The dataset has \textbf{425\hspace{0.1em}889} transactions.
+\textit{CrossAAD} \cite{Lin:2025} is a cross-chain abnormal account detection approach to protect cross-chain transactions. It is built on top of a cross-chain bridge dataset. The dataset is integrated with feature extraction, processing and use of XGBoost. Four models are compared. The dataset has \textbf{425\hspace{0.1em}889} transactions.
 \medbreak
-The approach detects suspicious cross-chain accounts and reminds user when they attempt to transfer assets to these accounts. The precision and recall of the model on normal labels are 0.95 and 0.87 respectively, and on abnormal labels are 0.71 and 0.87 respectively.
+The approach detects suspicious cross-chain accounts and reminds users when they attempt to transfer assets to these accounts. The precision and recall of the model on normal labels are 0.95 and 0.87 respectively, and on abnormal labels are 0.71 and 0.87 respectively.
 \medbreak
-The dataset was crawled from the now extinct Multichain\footnote{\url{https://scan.multichain.org}} website. Multichain supported 93 different chains and had a transaction volume of 104.4B USD, as of June 2021. The dataset spans from 17/08/2020 to 28/04/2023 and contains over 5.5 million cross-chain transactions with the following attributes:
-\medbreak
+The dataset was crawled from Multichain\footnote{\url{https://scan.multichain.org}}, which is now defunct. Multichain supported 93 different chains and had a transaction volume of 104.4B USD, as of June 1, 2023. The initial crawl spanned from 17/08/2020 to 28/04/2023 and contained over \textbf{5.5} million cross-chain transactions. However, the dataset used for model training (\textit{CCDataset}) was filtered to span October 2021 to January 2022 and contained a total of \textbf{425\hspace{0.1em}889} cross-chain transactions with the following attributes:
 \begin{minipage}[t]{0.48\textwidth}
     \begin{itemize}
         \item Source chain hash
@@ -80,11 +79,11 @@ The dataset was crawled from the now extinct Multichain\footnote{\url{https://sc
     \end{itemize}
 \end{minipage}
 \medbreak
-CrossAAD addresses several unique challenges in cross-chain abnormal account detection. The decentralized nature of cross-chain transactions, heterogeneous address formats, and non-uniform asset values complicate the identification of suspicious behavior. The authors employ manual feature engineering to mitigate data imbalance and improve predictive accuracy. Nineteen statistical features are extracted for each account, including transaction frequency, asset flow, and timing metrics, with all asset values normalized to Ether for consistency. The final XGBoost model demonstrates robust performance, achieving decent precision and recall on both normal and abnormal labels. The framework is extensible and can be adapted to other cross-chain bridges and transaction types.
+CrossAAD addresses several unique challenges in cross-chain abnormal account detection. The decentralized nature of cross-chain transactions, heterogeneous address formats, and non-uniform asset values complicate the identification of suspicious behavior. The authors employ manual feature engineering to mitigate data imbalance and improve predictive accuracy. Nineteen statistical features are extracted for each account, including transaction frequency, asset flow, and timing metrics, with all asset values normalized to Ether for consistency. The final XGBoost model demonstrates robust performance, achieving moderate precision and recall on both normal and abnormal labels. The framework is extensible and can be adapted to other cross-chain bridges and transaction types.
 \medbreak
-The issues with this paper include:
+The core constraints limiting the scope and impact of this study include:
 \begin{itemize}
-    \item The dataset is limited to Multichain, a bridge that is no longer operational as of October 2025. Other APIs can be used now such as \url{https://scan.layerzero-api.com} that provide similar capabilities. Each bridge API has its own characteristics, so a future Data Collection component needs to adapt to them.
+    \item The dataset is limited to Multichain, a bridge that is no longer operational as of October 2025. Other APIs can be used now, such as \url{https://scan.layerzero-api.com}, which provides similar capabilities. Each bridge API has its own characteristics, so a future Data Collection component needs to adapt to them.
     \item The precision is not very high for abnormal labels (0.71), which may lead to false positives when users are warned about suspicious accounts.
     \item Classic ML models such as SVM, Logistic Regression, Random Forest, and XGBoost are utilized in the paper, but deep learning approaches could potentially improve performance.
 \end{itemize}
@@ -109,16 +108,16 @@ The study provides detailed insights into token usage. They identify that stable
 \medbreak
 Their analysis of temporal patterns highlights active periods for different tokens. Trading volumes spiked in July 2022 and again from May to July 2023, when token diversity sharply increased. By late 2023, the ecosystem stabilized, with USDC emerging as the consistently dominant cross-chain token.
 \medbreak
-A major contribution is the development of \textit{CrossAlert}, an automated system for detecting misbehavior in cross-chain transfers. CrossAlert integrates four components: a token inspector, a transaction replayer, a fund flow builder, and an anomaly scanner. It successfully detected all transactions linked to previously reported bridge exploits and flagged new, undisclosed misbehavior. Specifically, it identified 82 fake tokens used in exploits in the now extinct Multichain (leading to losses exceeding 12.8M ETH), 94 abnormal matching cases worth 605M USD, 2\hspace{0.1em}005 arbitrage transactions (with 18.2\% yielding profits up to 3x deposits), and 119 “extra release” incidents causing an additional 10.1M USD loss.
+A major contribution is the development of \textit{CrossAlert}, an automated system for detecting misbehavior in cross-chain transfers. CrossAlert integrates four components: a token inspector, a transaction replayer, a fund flow builder, and an anomaly scanner. It successfully detected all transactions linked to previously reported bridge exploits and flagged new, undisclosed misbehavior. Specifically, CrossAlert detected 82 fake token issues in Multichain, which is now defunct, present across 1\hspace{0.1em}616 transactions and leading to losses exceeding 12.8M ETH. Of these, 63 were newly detected by CrossAlert and 19 were previously reported. The framework also found 94 abnormal matching cases, with the initial detection of 47 unmatched transactions alone leading to losses exceeding 605M USD, 2\hspace{0.1em}005 arbitrage transactions (with 18.2\% yielding profits of up to 3x deposits), and 119 "extra release" incidents causing an additional 10.1M USD loss.
 \medbreak
 These values do not account for an unprecedented spike that occurred between September 20th and 26th, 2025, visible in DeFiLlama data, where both total bridge deposits and withdrawals reached approximately 76.5B USD in each direction, far exceeding the normal range and representing an all-time high. Further investigation is needed to determine whether this represents a one-off event or a new trend in cross-chain activity.
 \medbreak
 Overall, this work makes several key contributions to the understanding of interoperability protocols. By reconstructing heterogeneous transaction flows, it provides the first large-scale measurement study of cross-chain activity across multiple blockchains. Their empirical findings reveal usage trends of major interoperability protocols, patterns of asset and token flows, and critical security issues, thereby laying a solid foundation for future research in the cross-chain ecosystem.
 \medbreak
-The issues with this paper include:
+Despite its comprehensive scale, the analysis presented in this work faces several critical limitations:
 \begin{itemize}
     \item The analysis is challenged by non-uniform function interfaces of different bridge contracts, complicating cross-chain data analysis and regulatory efforts; standard compliance is needed.
-    \item Data collection supports efficient transaction retrieval and enables comprehensive datasets and fund tracking, but the ecosystem still lacks unified standards.
+    \item The ecosystem's lack of unified standards complicates data collection, despite methods supporting efficient transaction retrieval and comprehensive datasets.
     \item The study relies on heuristics and manual validation due to limited ground-truth data; collecting attacker and scammer addresses depends on explorer labels and media reports, so some malicious accounts may be missed.
     \item The research scope is limited to transactions on seven chains, as data for only these chains was available at the start; future work can expand to more chains.
     \item The root causes of detected unmatched Tx\_ins cannot be systematically traced despite extensive efforts.
@@ -126,27 +125,36 @@ The issues with this paper include:
     \item Simulating transactions for the Replayer and Fund Flow Builder requires either maintaining a full blockchain node (high storage cost) or using third-party simulators (network delays and overheads).
 \end{itemize}
 \subsection{Summary}
-To compare the related work presented, the following table \ref{tab:related_work} summarizes the main characteristics and limitations of each paper. This table highlights the need for the proposed future solution in the next sections, as each paper has its own strengths and weaknesses. A comprehensive solution that combines the best aspects of these works while addressing their limitations would significantly advance the field of cross-chain transaction analysis and security.
+To compare the related work presented, the following Table \ref{tab:related_work} summarizes the main characteristics and limitations of each paper. This table highlights the need for the proposed future solution in the next sections, as each paper has its own strengths and weaknesses. A comprehensive solution that combines the best aspects of these works while addressing their limitations would significantly advance the field of cross-chain transaction analysis and security.
 
 \begin{table}[!h]
     \centering
-    \resizebox{\textwidth}{!}{
-        \begin{tabular}{|l|l|l|l|l|l|}
-            \hline
-            \textbf{Paper}     & \textbf{Dataset Size} & \textbf{Bridges/Chains} & \textbf{Analysis Type} & \textbf{Key Strength}         & \textbf{Main Limitation}                \\
-            \hline
-            XChainDataGen      & 11M+ cctxs            & 8/11                    & Performance            & Modular, extensible           & EVM-only, no in-depth security analysis \\
-            \hline
-            XChainWatcher      & 81K cctxs             & 2/3                     & Security               & Rule-based detection          & Protocol-specific modeling              \\
-            \hline
-            CrossAAD           & 425K cctxs            & 1/93                    & Anomaly Detection      & ML-based classification       & Single bridge, lower precision          \\
-            \hline
-            BlockMAP           & 200K+ cctxs           & 1/6                     & Pattern Analysis       & Real-world deployment data    & Single protocol scope                   \\
-            \hline
-            CCTX \& CrossAlert & 80M+ cctxs            & 13/7                    & Comprehensive          & Largest dataset, multi-bridge & Limited ground-truth, simulation costs  \\
-            \hline
-        \end{tabular}
-    }
+    \tiny
+    \begin{tabular}{|l|l|l|l|l|l|}
+        \hline
+        \textbf{Paper}                                                            & \textbf{Dataset Size} & \textbf{Bridges/Chains} & \textbf{Analysis Type} & \textbf{Key Strength} & \textbf{Main Limitation} \\
+        \hline
+        XChainDataGen                                                             & 11M+ cctxs            & 5/11                    & Performance            &
+        \begin{tabular}[t]{@{}l@{}}Modular,\\ extensible\end{tabular}             &
+        \begin{tabular}[t]{@{}l@{}}EVM-only,\\ no security analysis\end{tabular}                                                                                                                                \\
+        \hline
+        XChainWatcher                                                             & 81K cctxs             & 2/3                     & Security               &
+        \begin{tabular}[t]{@{}l@{}}Rule-based\\ detection\end{tabular}            &
+        \begin{tabular}[t]{@{}l@{}}Protocol-specific\\ modeling\end{tabular}                                                                                                                                    \\
+        \hline
+        CrossAAD                                                                  & 425K cctxs            & 1/93                    & Anomaly Detection      &
+        \begin{tabular}[t]{@{}l@{}}ML-based\\ classification\end{tabular}         &
+        \begin{tabular}[t]{@{}l@{}}Single bridge,\\ lower precision\end{tabular}                                                                                                                                \\
+        \hline
+        BlockMAP                                                                  & 200K+ cctxs           & 1/6                     & Pattern Analysis       &
+        \begin{tabular}[t]{@{}l@{}}Real-world\\ deployment data\end{tabular}      &
+        \begin{tabular}[t]{@{}l@{}}Single protocol\\ scope\end{tabular}                                                                                                                                         \\
+        \hline
+        CCTX \& CrossAlert                                                        & 80M+ cctxs            & 13/7                    & Comprehensive          &
+        \begin{tabular}[t]{@{}l@{}}Largest dataset,\\ broad coverage\end{tabular} &
+        \begin{tabular}[t]{@{}l@{}}Limited ground-truth,\\ simulation costs\end{tabular}                                                                                                                        \\
+        \hline
+    \end{tabular}
     \caption{Comparison of Related Work: Key Characteristics and Trade-offs}
     \label{tab:related_work}
 \end{table}
