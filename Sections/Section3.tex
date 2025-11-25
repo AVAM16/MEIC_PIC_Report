@@ -1,6 +1,8 @@
 \section{Related Work}
 The following subsections present and discuss the most relevant related work regarding cross-chain datasets and analysis tools. These articles provide valuable insights for developing the proposed solution and for future work.
-\subsection{XChainDataGen}
+\medbreak
+These related works were obtained through an extensive literature review using academic databases such as Google Scholar \footnote{\url{https://scholar.google.com}} and they were the few that specifically addressed cross-chain data extraction and analysis, which are directly relevant to our research focus. In other words, building a dataset of cross-chain transactions.
+\subsection{XChainDataGen}\label{sec:xchaindatagen}
 \textit{XChainDataGen} \cite{Andre:2025} is a modular and extensible framework to extract cross-chain data from blockchains and generate datasets of cross-chain transactions. A command line interface is provided with two possible options: extract and generate. The framework, at the time of writing, supports 8 bridges deployed across 11 blockchains. The supported bridges are the following:
 
 \begin{itemize}
@@ -30,7 +32,7 @@ Key limitations inherent in the XChainDataGen framework, which our proposed appr
     \item An analysis of user patterns (with the eventual use of flow graphs) could provide further insights into user behavior and intent behind cross-chain transactions. Initial observations suggest that users frequently specify different recipient addresses from the depositor on the source chain, indicating that cross-chain transfers may serve purposes beyond simple fund movement, such as deliberate token mixing.
     \item The requirement to develop multiple components (decoders and generators) for each bridge is necessary due to the underlying protocols' unstandardized architecture.
 \end{itemize}
-\subsection{XChainWatcher}
+\subsection{XChainWatcher}\label{sec:xchainwatcher}
 \textit{XChainWatcher} \cite{Andre:xchainwatcher} provides two main contributions: (i) a pluggable monitoring and detection mechanism powered by a cross-chain model built from analyzing two exploited cross-chain bridges (Nomad and Ronin), and (ii) the first empirical analysis of cross-chain bridge vulnerabilities, user practices, and protocol performance. The authors released the first open-source dataset of cross-chain transactions, consisting of over 81\hspace{0.1em}000 \textit{cctxs} (cross-chain transactions) transferring more than 4.2B USD in assets.
 \medbreak
 The framework employs a Datalog-based engine to formalize expected bridge behavior through cross-chain rules that validate transaction integrity across chains. The architecture comprises two phases: (1) Facts Extraction from transaction receipts and bridge events, and (2) Cross-Chain Model Execution that evaluates these facts against predefined security rules. The system defines eight core rules validating both deposit and withdrawal flows, checking for consistency in parameters, event ordering, and cross-chain finality compliance.
@@ -52,7 +54,7 @@ The framework demonstrated efficient performance, processing 1.57M data tuples f
     \item \textbf{Event Dependency}: Event-based analysis assumes correct contract event emission; bugs or missing events could lead to incomplete detection
     \item \textbf{Real-time Constraints}: While supporting real-time monitoring, performance depends on stable RPC connections, with native transfer analysis sometimes requiring 10+ seconds per transaction
 \end{itemize}
-\subsection{CrossAAD}
+\subsection{CrossAAD}\label{sec:crossaad}
 \textit{CrossAAD} \cite{Lin:2025} is a cross-chain abnormal account detection approach to protect cross-chain transactions. It is built on top of a cross-chain bridge dataset. The dataset is integrated with feature extraction, processing and use of XGBoost. Four models are compared. The dataset has \textbf{425\hspace{0.1em}889} transactions.
 \medbreak
 The approach detects suspicious cross-chain accounts and reminds users when they attempt to transfer assets to these accounts. The precision and recall of the model on normal labels are 0.95 and 0.87 respectively, and on abnormal labels are 0.71 and 0.87 respectively.
@@ -87,7 +89,7 @@ The core constraints limiting the scope and impact of this study include:
     \item The precision is not very high for abnormal labels (0.71), which may lead to false positives when users are warned about suspicious accounts.
     \item Classic ML models such as SVM, Logistic Regression, Random Forest, and XGBoost are utilized in the paper, but deep learning approaches could potentially improve performance.
 \end{itemize}
-\subsection{BlockMAP}
+\subsection{BlockMAP}\label{sec:blockmap}
 The paper \textit{MAP the Blockchain World} \cite{Cao:2025} proposes a new trustless interoperability protocol that relays cross-chain transactions across heterogeneous chains with high scalability called \textit{MAP}.
 \medbreak
 By 2025, the deployed \textit{MAP} supports over 6 public chains, 50 cross-chain applications, and 200K+ cross-chain transactions, with a total value of 640M+ USD. Based on the deployment records, the first real world cross-chain dataset was constructed, named \textit{BlockMAP}. The dataset includes several essential attributes, such as transaction direction, start and end timestamps, token types, and amounts.
@@ -95,7 +97,7 @@ By 2025, the deployed \textit{MAP} supports over 6 public chains, 50 cross-chain
 The BlockMAP dataset is of particular relevance, as it provides a foundational, real-world corpus for empirical analysis. Its structure, which captures transaction direction (source and destination chain), start and end timestamps, token types, and amounts; provides the necessary fields to analyze temporal trends, quantify the volume and direction of asset flows, and categorize the types of assets being moved cross-chain. This data is crucial for identifying patterns such as high-frequency, circular transfers that may indicate artificial transaction volume, as well as complex asset movements that could be associated with cross-chain mixing.
 \medbreak
 However, to ensure a comprehensive and comparative study, the research must extend beyond a single protocol, this is the single biggest limitation of the paper. The analysis of only 6 public chains may not capture the full diversity of cross-chain activity.
-\subsection{CCTX Dataset and CrossAlert}
+\subsection{CCTX Dataset and CrossAlert}\label{sec:crossalert}
 The article \textit{Piecing Together the Jigsaw Puzzle of Transactions on Heterogeneous Blockchain Networks} \cite{Hu:2024} presents the first comprehensive analysis of cross-chain transactions. The authors focus on reconstructing cross-chain transaction flows from heterogeneous blockchains, where related events such as token lock, mint, and burn occur on different ledgers.
 \medbreak
 They design algorithms to identify and correlate these events across chains, overcoming challenges due to inconsistent timestamps, varying logging formats, and incomplete cross-chain records. The obtained dataset covers over 80 million cross-chain transactions collected from 13 bridges across seven blockchains between March 2021 and January 2024, involving 3.4 million distinct accounts and 8\hspace{0.1em}701 token contracts.
@@ -132,25 +134,25 @@ To compare the related work presented, the following Table \ref{tab:related_work
     \tiny
     \begin{tabular}{|l|l|l|l|l|l|}
         \hline
-        \textbf{Paper}                                                            & \textbf{Dataset Size} & \textbf{Bridges/Chains} & \textbf{Analysis Type} & \textbf{Key Strength} & \textbf{Main Limitation} \\
+        \textbf{Research}                                                         & \textbf{Dataset Size} & \textbf{Bridges/Chains} & \textbf{Analysis Type} & \textbf{Key Strength} & \textbf{Main Limitation} \\
         \hline
-        XChainDataGen                                                             & 11M+ cctxs            & 5/11                    & Performance            &
+        XChainDataGen (\ref{sec:xchaindatagen})                                   & 11M+ cctxs            & 5/11                    & Performance            &
         \begin{tabular}[t]{@{}l@{}}Modular,\\ extensible\end{tabular}             &
         \begin{tabular}[t]{@{}l@{}}EVM-only,\\ no security analysis\end{tabular}                                                                                                                                \\
         \hline
-        XChainWatcher                                                             & 81K cctxs             & 2/3                     & Security               &
+        XChainWatcher (\ref{sec:xchainwatcher})                                   & 81K cctxs             & 2/3                     & Security               &
         \begin{tabular}[t]{@{}l@{}}Rule-based\\ detection\end{tabular}            &
         \begin{tabular}[t]{@{}l@{}}Protocol-specific\\ modeling\end{tabular}                                                                                                                                    \\
         \hline
-        CrossAAD                                                                  & 425K cctxs            & 1/93                    & Anomaly Detection      &
+        CrossAAD (\ref{sec:crossaad})                                             & 425K cctxs            & 1/93                    & Anomaly Detection      &
         \begin{tabular}[t]{@{}l@{}}ML-based\\ classification\end{tabular}         &
         \begin{tabular}[t]{@{}l@{}}Single bridge,\\ lower precision\end{tabular}                                                                                                                                \\
         \hline
-        BlockMAP                                                                  & 200K+ cctxs           & 1/6                     & Pattern Analysis       &
+        BlockMAP (\ref{sec:blockmap})                                             & 200K+ cctxs           & 1/6                     & Pattern Analysis       &
         \begin{tabular}[t]{@{}l@{}}Real-world\\ deployment data\end{tabular}      &
         \begin{tabular}[t]{@{}l@{}}Single protocol\\ scope\end{tabular}                                                                                                                                         \\
         \hline
-        CCTX \& CrossAlert                                                        & 80M+ cctxs            & 13/7                    & Comprehensive          &
+        CCTX \& CrossAlert (\ref{sec:crossalert})                                 & 80M+ cctxs            & 13/7                    & Comprehensive          &
         \begin{tabular}[t]{@{}l@{}}Largest dataset,\\ broad coverage\end{tabular} &
         \begin{tabular}[t]{@{}l@{}}Limited ground-truth,\\ simulation costs\end{tabular}                                                                                                                        \\
         \hline

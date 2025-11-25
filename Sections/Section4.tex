@@ -4,7 +4,7 @@ This section presents the proposed solution architecture for building a data-dri
 To develop a proper data-driven study of interoperability protocols and cross-chain transaction patterns, a modular and scalable infrastructure is well suited for the task. Figure \ref{fig:InfrastructureArch} shows an architectural overview of the proposed solution infrastructure, which consists of three main components: Data Collection, Data Storage and Data Analysis. Figure \ref{fig:InfrastructurePipeline} illustrates the data flow pipeline through the system.
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.6\textwidth]{Images/InfrastructureArch.png}
+  \includegraphics[width=0.5\textwidth]{Images/InfrastructureArch.png}
   \caption{Solution Infrastructure Overview - High-Level Architecture}
   \label{fig:InfrastructureArch}
 \end{figure}
@@ -65,12 +65,12 @@ A similar approach to \textbf{Direct Node Access}, but using blockchain explorer
 For data storage, a time-series database such as InfluxDB could be used to efficiently store and query large volumes of time-stamped blockchain transactions. Data normalization should be applied to ensure consistency across different data sources. This setup would allow for efficient retrieval of data for future analysis.
 \subsection{Data Analysis}
 The Data Analysis component should be widespread and flexible, allowing for a variety of analysis techniques to be applied to the collected data. The modular approach allows for easy integration of new data sources and fields of study, making it adaptable to the evolving landscape of blockchain technology. The following subsections outline some potential analysis techniques that could be employed.
-\subsubsection{Performance}
+\subsubsection{Performance}\label{sec:performance}
 This component evaluates the performance of interoperability protocols by analyzing transaction speed, cost, and reliability. It enables the comparison of different finality mechanisms and consensus algorithms, highlighting their impact on cross-chain transaction efficiency and robustness.
 \medbreak
 Metrics such as latency, throughput, and failure rates are considered to provide a comprehensive assessment of protocol performance. Protocols can be grouped based on their underlying technologies to facilitate comparative analysis.
 
-\subsubsection{Misbehavior Detection}
+\subsubsection{Misbehavior Detection}\label{sec:misbehavior}
 % Flow Graphs, asset/token flows, chain mixing, artificial TVL and transactions...
 This component focuses on identifying and analyzing misbehavior patterns within interoperability protocols. By creating flow graphs and tracking asset/token movements, it aims to detect anomalies such as chain mixing, artificial TVL inflation, and suspicious transaction activities.
 \medbreak
@@ -84,12 +84,11 @@ The methodology proposed by frameworks like XChainWatcher \cite{Andre:xchainwatc
   \item \textbf{Ground Truth for Machine Learning}: The output of this rule-based analysis - a labeled set of anomalous transactions and flows - provides a high-quality ground truth dataset for training and validating supervised machine learning models. This moves beyond pure anomaly detection to targeted classification of specific misbehavior types.
 \end{itemize}
 
-\subsubsection{Pattern Recognition/DeFi}
+\subsubsection{Pattern Recognition/DeFi}\label{sec:patterns}
 % Protocol usage patterns...
 This component analyzes user behavior and protocol usage patterns within interoperability protocols. By examining transaction sequences and interactions, it aims to identify common DeFi strategies and trends. Machine learning techniques can be employed as well to classify user behaviors and predict future trends based on historical data. Since the data is tabular in nature, traditional machine learning algorithms such as decision trees, random forests, and gradient boosting (XGBoost \cite{XGBoost:2016} and LightGBM \cite{LightGBM:2017}) can be effectively utilized for this analysis.
 \medbreak
 These traditional machine learning algorithms could be compared with modern artificial intelligence-based time-series forecasting models\footnote{Time-series forecasting models available at Hugging Face: \url{https://huggingface.co/models?pipeline_tag=time-series-forecasting&sort=trending}} to assess their effectiveness in predicting user behavior and protocol usage trends. Such a comparison would explore the trade-off between model speed and simplicity versus accuracy and computational complexity, aiding in the selection of the most appropriate approach for various analytical scenarios.
-\subsection{Objectives and Limitations}
-The primary objective of this solution is to establish a robust and scalable infrastructure for the comprehensive analysis of interoperability protocols and cross-chain transaction patterns. By leveraging a combination of data collection methods and advanced analysis techniques, the solution aims to provide valuable insights into the performance, security, and user behavior associated with these protocols.
-\medbreak
-However, there are inherent limitations to consider. Data completeness and reliability may vary depending on the sources used and some associated cost might be incurred.
+
+\subsubsection{Visualization}\label{sec:visualization}
+This component focuses on creating visual representations of the analyzed data to facilitate understanding and communication of findings. Visualization techniques such as graphs, charts, and heatmaps can be employed to illustrate transaction flows, protocol performance metrics, and detected anomalies.

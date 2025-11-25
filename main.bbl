@@ -20,15 +20,18 @@
 \providecommand{\BIBdecl}{\relax}
 \BIBdecl
 
+\bibitem{Li:2023}
+\BIBentryALTinterwordspacing
+L.~Li, J.~Wu, and W.~Cui, ``A review of blockchain cross-chain technology,'' \emph{IET Blockchain}, vol.~3, no.~3, pp. 149--158, 2023. [Online]. Available: \url{https://ietresearch.onlinelibrary.wiley.com/doi/abs/10.1049/blc2.12032}
+\BIBentrySTDinterwordspacing
+
 \bibitem{Wei:2022}
 \BIBentryALTinterwordspacing
 W.~Ou, S.~Huang, J.~Zheng, Q.~Zhang, G.~Zeng, and W.~Han, ``An overview on cross-chain: Mechanism, platforms, challenges and advances,'' \emph{Computer Networks}, vol. 218, p. 109378, 2022. [Online]. Available: \url{https://www.sciencedirect.com/science/article/pii/S1389128622004121}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Rafael:2024}
-\BIBentryALTinterwordspacing
-R.~Belchior, J.~S\"{u}\ss{}enguth, Q.~Feng, T.~Hardjono, A.~Vasconcelos, and M.~Correia, ``A brief history of blockchain interoperability,'' \emph{Commun. ACM}, vol.~67, no.~10, pp. 62--69, Sep. 2024. [Online]. Available: \url{https://doi.org/10.1145/3648607}
-\BIBentrySTDinterwordspacing
+R.~Belchior, J.~S\"{u}\ss{}enguth, Q.~Feng, T.~Hardjono, A.~Vasconcelos, and M.~Correia, ``A brief history of blockchain interoperability,'' \emph{Commun. ACM}, vol.~67, no.~10, pp. 62--69, Sep. 2024.
 
 \bibitem{Andre:2025}
 \BIBentryALTinterwordspacing

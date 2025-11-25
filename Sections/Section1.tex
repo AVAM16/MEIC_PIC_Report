@@ -1,6 +1,6 @@
 \section{Introduction}
 
-While the blockchain architecture pioneered by Nakamoto revolutionized decentralized trust, its design was inherently monolithic, creating isolated systems incapable of communication. As the technology proliferated, a diverse ecosystem of blockchains emerged, each with distinct features, leading to the critical challenge of blockchain interoperability, which is the ability for these independent ledgers to exchange data. This introduction explores the evolution of solutions to this challenge, focusing on the mechanisms that enable cross-chain transactions and their vital role in the blockchain ecosystem, and the motivation behind this work.
+While the blockchain architecture pioneered by Nakamoto revolutionized decentralized trust, its design was inherently monolithic, creating isolated systems incapable of communication. As the technology proliferated, a diverse ecosystem of blockchains emerged, each with distinct features, leading to the critical challenge of blockchain interoperability, which is the ability for these independent ledgers to exchange data \cite{Li:2023}. This introduction explores the evolution of solutions to this challenge, focusing on the mechanisms that enable cross-chain transactions and their vital role in the blockchain ecosystem, and the motivation behind this work.
 
 \medbreak
 
@@ -15,11 +15,11 @@ The issue with most of the current cross-chain solutions and why new, trust-mini
     \item \textbf{Generalizability}: The solution can support a wide range of use cases and applications.
 \end{enumerate}
 
-Cross-chain transactions have become essential to the blockchain ecosystem, enabling asset transfers, data exchange, and communication between disparate networks. They enable decentralized finance (DeFi), cross-chain smart contracts (contracts that execute across multiple chains), and multi-chain decentralized applications (dApps). According to \textit{DeFiLlama}, the total combined bridge inflows have exceeded USD 600 billion so far this year\footnote{DeFiLlama bridge ranking: \url{https://defillama.com/bridges}}. \textit{DeFiLlama} is a popular blockchain analytics platform and is the largest TVL aggregator for DeFi. The data is fully open-source and 473 chains are currently tracked. This platform is going to be used extensively in this document to obtain current statistics about cross-chain activity.
+Cross-chain transactions have become essential to the blockchain ecosystem, enabling asset transfers, data exchange, and communication between disparate networks. They enable decentralized finance (DeFi), cross-chain smart contracts (contracts that execute across multiple chains), and multi-chain decentralized applications (dApps). According to \textit{DeFiLlama}, the total combined bridge inflows have exceeded USD 600 billion so far this year\footnote{DeFiLlama bridge ranking: \url{https://defillama.com/bridges}}. \textit{DeFiLlama} is a popular blockchain analytics platform and is the largest TVL (explained in section \ref{sec:TVL})aggregator for DeFi, according to its own reporting. The data is fully open-source and 473 chains are currently tracked. This platform is going to be used extensively in this document to obtain current statistics about cross-chain activity.
 
 \medbreak
 
-Security remains a critical challenge for cross-chain solutions. As of 2024, approximately \$3 billion have been lost to security breaches in cross-chain mechanisms \cite{Rafael:2024}. A major contributing factor is the reliance on external trusted parties which introduce single points of failure.
+Security remains a critical challenge for cross-chain solutions. As of 2024, approximately USD 3 billion have been lost to security breaches in cross-chain mechanisms \cite{Rafael:2024}. A major contributing factor is the reliance on external trusted parties which introduce single points of failure.
 Additionally, most cross-chain solutions suffer from a lack of standardization and monitoring. There are no widely accepted benchmarks to assess the security and performance of different approaches, and the decentralized nature of blockchains complicates real-time monitoring of their health and security \cite{Rafael:2024}.
 
 \medbreak
@@ -35,11 +35,22 @@ The blockchain ecosystem has evolved to include both Layer 1 (L1) and Layer 2 (L
 The primary motivation for this thesis is the absence of a comprehensive, data-driven study of interoperability protocols and cross-chain transaction patterns. There is no agreed-upon standard methodology or unified infrastructure for collecting, normalizing, and analyzing cross-chain transaction data across multiple interoperability solutions. Existing studies are typically narrow in scope, focusing on specific protocols or use cases and lacking datasets that capture the full complexity of cross-chain interactions. A wide variety of chains and interoperability mechanisms exist, each with distinct data structures, transaction formats, and communication models. This heterogeneity complicates data collection and analysis and hinders the ability to draw generalizable conclusions about cross-chain behavior and security.
 
 \subsection{Project Objectives}
-This thesis aims to perform an empirical, data-driven study of interoperability protocols and cross-chain transaction patterns. The work will focus on collecting, structuring, and analyzing on-chain data from multiple bridges and messaging protocols across several blockchains. The specific objectives are:
+This work will focus on collecting, structuring, and analyzing on-chain data from multiple bridges and messaging protocols across several blockchains. The specific objectives are:
 \begin{itemize}
-    \item Extract and analyze transaction flows, protocol events, token transfers, and verification logic to identify patterns such as protocol usage trends, asset/token flows, protocol fee models, cross-chain mixing (for laundering or traceability hardening), and artificial TVL or cross-chain transactions.
-    \item Explore additional aspects including transaction frequency, validator behavior, gas costs, and latency to provide a comprehensive view of operational characteristics.
-    \item Conduct in-depth data analysis of usage patterns, operational costs, and latency characteristics in existing interoperability protocols.
-    \item Develop visualizations and metrics to summarize empirical findings, and discuss their implications for protocol design and security.
-    \item Contribute to the academic community through paper publication and by informing best practices for secure and efficient interoperability.
+    \item Extract and analyze transaction flows, protocol events, token transfers, and verification logic to identify patterns such as protocol usage trends, asset/token flows, protocol fee models, cross-chain mixing (for laundering or traceability hardening), and artificial TVL or cross-chain transactions. Defined in section \ref{sec:misbehavior}
+    \item Explore additional aspects including transaction frequency, validator behavior, gas costs, and latency to provide a comprehensive view of operational characteristics. Defined in section \ref{sec:performance}
+    \item Conduct in-depth data analysis of usage patterns, operational costs, and latency characteristics in existing interoperability protocols. Defined in section \ref{sec:patterns}
+    \item Develop visualizations and metrics to summarize empirical findings, and discuss their implications for protocol design and security. Defined in section \ref{sec:visualization}
+    \item Contribute to the academic community through paper publication and by informing best practices for secure and efficient interoperability. Defined in section \ref{sec:conclusion}
+\end{itemize}
+
+\subsection{Report Structure}
+This report is structured as follows:
+\begin{itemize}
+    \item Section 2 provides background information on blockchain interoperability, cross-chain transaction mechanisms, and relevant concepts.
+    \item Section 3 reviews related work in cross-chain data collection and analysis, identifying gaps that this thesis aims to address and relevant methodologies.
+    \item Section 4 details the proposed solution architecture for data collection, storage and analysis.
+    \item Section 5 outlines the evaluation framework for assessing the performance and effectiveness of the proposed infrastructure.
+    \item Section 6 presents a work schedule for the thesis project.
+    \item Section 7 concludes the report, summarizing key findings and outlining future directions.
 \end{itemize}
