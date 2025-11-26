@@ -1,16 +1,16 @@
 \section{Solution}
 This section presents the proposed solution architecture for building a data-driven study of blockchain interoperability. The design goals are simple: (1) be modular and extensible so new chains and protocols can be added; (2) ensure reproducibility and verifiable provenance of collected data; and (3) support multiple data-collection methods and remain protocol-agnostic, so the framework can accommodate heterogeneous bridge architectures (including non-EVM chains) and diverse data sources. The following subsections describe the three core components.
 \subsection{General Infrastructure}
-To develop a proper data-driven study of interoperability protocols and cross-chain transaction patterns, a modular and scalable infrastructure is well suited for the task. Figure \ref{fig:InfrastructureArch} shows an architectural overview of the proposed solution infrastructure, which consists of three main components: Data Collection, Data Storage and Data Analysis. Figure \ref{fig:InfrastructurePipeline} illustrates the data flow pipeline through the system.
+To develop a proper data-driven study of interoperability protocols and cross-chain transaction patterns, a modular and scalable infrastructure is well suited for the task. Figure \ref{fig:InfrastructureArch} shows an architectural overview of the proposed solution infrastructure, which consists of four main components: Data Collection, Data Storage, Data Analysis and Visualization. Figure \ref{fig:InfrastructurePipeline} illustrates the data flow pipeline through the system.
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.5\textwidth]{Images/InfrastructureArch.png}
+  \includegraphics[width=0.6\textwidth]{Images/InfrastructureArchimate.pdf}
   \caption{Solution Infrastructure Overview - High-Level Architecture}
   \label{fig:InfrastructureArch}
 \end{figure}
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.8\textwidth]{Images/InfrastructurePipeline.png}
+  \includegraphics[width=0.7\textwidth]{Images/PipelineBPMN.png}
   \caption{Solution Infrastructure Overview - Flow Pipeline}
   \label{fig:InfrastructurePipeline}
 \end{figure}
@@ -21,7 +21,7 @@ For this study, a combination of these methods could be employed to ensure compr
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.8\textwidth]{Images/data_crawler.png}
+  \includegraphics[width=0.8\textwidth]{Images/DataCollection.png}
   \caption{Data Collection Overview}
   \label{fig:DataCollection}
 \end{figure}
@@ -39,7 +39,7 @@ Various experiments were done with bridge APIs. The 10 most popular bridges by v
 However, using multiple bridge APIs introduces challenges such as inconsistent data formats, rate limits and specific request parameters for each API. A test crawler was developed to fetch the last 50 transactions from each of the top 10 bridges by volume. The following bridges were successfully tested: \texttt{Across}, \texttt{deBridge}, \texttt{Hyperliquid}, \texttt{LayerZero}, \texttt{Lighter}, \texttt{Relay}, \texttt{Stargate}, \texttt{USDT0}, \texttt{Wormhole}.
 \medbreak
 The only one of these bridges that had less-than-ideal data was \texttt{Lighter}, which did not provide all the necessary fields due to its focus on perpetual trading and supporting Ethereum only. Figure \ref{fig:BridgeAPICrawler} shows a portion of the crawler function that fetches data from the LayerZero API; the function accepts a bridge-name argument to make it reusable for other LayerZero-based bridges.
-\begin{figure}[!h]
+\begin{figure}[!ht]
   \centering
   \lstinputlisting[language=Go,basicstyle=\ttfamily\footnotesize]{Tables_and_code/crawler_part.go}
   \caption{Bridge API Crawler Function Example}
@@ -52,7 +52,7 @@ A test crawler was developed to connect directly to EVM-powered blockchain nodes
 Manual setup was required for each bridge and chain because bridge contract addresses vary across chains. Circle CCTP even required multiple contract addresses on the same chain because a separate contract handles USDC transfers.
 \medbreak
 This approach provides the most complete and reliable data, but it requires more initial setup and maintenance compared to using APIs from aggregators or bridges. It is also more resource-intensive, as it involves running and maintaining multiple blockchain nodes or relying on third-party node providers.
-\begin{figure}[!h]
+\begin{figure}[!ht]
   \centering
   \lstinputlisting[language=Go,basicstyle=\ttfamily\footnotesize]{Tables_and_code/node_searcher_part.go}
   \caption{Direct Node Access Crawler Example}
@@ -90,5 +90,5 @@ This component analyzes user behavior and protocol usage patterns within interop
 \medbreak
 These traditional machine learning algorithms could be compared with modern artificial intelligence-based time-series forecasting models\footnote{Time-series forecasting models available at Hugging Face: \url{https://huggingface.co/models?pipeline_tag=time-series-forecasting&sort=trending}} to assess their effectiveness in predicting user behavior and protocol usage trends. Such a comparison would explore the trade-off between model speed and simplicity versus accuracy and computational complexity, aiding in the selection of the most appropriate approach for various analytical scenarios.
 
-\subsubsection{Visualization}\label{sec:visualization}
+\subsection{Visualization}\label{sec:visualization}
 This component focuses on creating visual representations of the analyzed data to facilitate understanding and communication of findings. Visualization techniques such as graphs, charts, and heatmaps can be employed to illustrate transaction flows, protocol performance metrics, and detected anomalies.
