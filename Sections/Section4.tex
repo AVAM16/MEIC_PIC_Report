@@ -1,7 +1,7 @@
 \section{Solution}
 This section presents the proposed solution architecture for building a data-driven study of blockchain interoperability. The design goals are simple: (1) be modular and extensible so new chains and protocols can be added; (2) ensure reproducibility and verifiable provenance of collected data; and (3) support multiple data-collection methods and remain protocol-agnostic, so the framework can accommodate heterogeneous bridge architectures (including non-EVM chains) and diverse data sources. The following subsections describe the three core components.
 \subsection{General Infrastructure}
-To develop a proper data-driven study of interoperability protocols and cross-chain transaction patterns, a modular and scalable infrastructure is well suited for the task. Figure \ref{fig:InfrastructureArch} shows an architectural overview of the proposed solution infrastructure, which consists of four main components: Data Collection, Data Storage, Data Analysis and Visualization. Figure \ref{fig:InfrastructurePipeline} illustrates the data flow pipeline through the system.
+To obtain valuable data of interoperability protocols and cross-chain transaction patterns and methodically analyze them, we need to implement an  infrastructure that should be modular and scalable to handle increasing data volumes and diverse blockchain networks. Figure \ref{fig:InfrastructureArch} shows an architectural overview of the proposed solution infrastructure, which consists of four main components: Data Collection (\ref{sec:collectionstorage}), Data Storage (\ref{sec:collectionstorage}), Data Analysis (\ref{sec:analysis}) and Visualization (\ref{sec:visualization}). Figure \ref{fig:InfrastructurePipeline} illustrates the data flow pipeline through the system.
 \begin{figure}[!ht]
   \centering
   \includegraphics[width=0.6\textwidth]{Images/InfrastructureArchimate.pdf}
@@ -14,7 +14,7 @@ To develop a proper data-driven study of interoperability protocols and cross-ch
   \caption{Solution Infrastructure Overview - Flow Pipeline}
   \label{fig:InfrastructurePipeline}
 \end{figure}
-\subsection{Data Collection and Storage}
+\subsection{Data Collection and Storage}\label{sec:collectionstorage}
 There is a multitude of methods to collect blockchain data, ranging from bridge APIs, blockchain explorers, and direct node access. Each method has its own advantages and disadvantages in terms of data completeness, reliability, and ease of use.
 \medbreak
 For this study, a combination of these methods could be employed to ensure comprehensive data collection across multiple protocols and chains (not EVM-only). Figure \ref{fig:DataCollection} illustrates the proposed data collection process, which involves fetching data from various sources, normalizing it, and storing it in a structured format for further analysis.
@@ -34,7 +34,7 @@ Websites such as DeFiLlama \cite{defillamaapi} and Dune Analytics \cite{duneapi}
 However, the APIs provided by these platforms are expensive and are not the most detailed. For example, DeFiLlama's API (which requires a paid 300 USD/month plan for bridge data access) provides the following fields for each bridge transaction: \texttt{amount}, \texttt{bridge name}, \texttt{chain}, \texttt{is deposit}, \texttt{token}, \texttt{timestamp}, \texttt{tx block}, \texttt{tx from}, \texttt{tx hash}, \texttt{USD value}.
 
 \paragraph{Bridge APIs}
-Various experiments were done with bridge APIs. The 10 most popular bridges by volume in October 2025, according to DeFiLlama\footnote{DeFiLlama bridge ranking: \url{https://defillama.com/bridges}}, were tested; and only two bridges did not have a public API that listed transactions (Circle CCTP and Chainlink CCIP). LayerZero-based bridges had the most complete API \cite{layerzeroapi}, with all necessary data points available and 1000 transactions per request. Other bridges were not as complete, but overall usable.
+Various experiments were done with bridge APIs. The 10 most popular bridges by volume in October 2025 (the listed bridges vary substantially every month), according to DeFiLlama\footnote{DeFiLlama bridge ranking: \url{https://defillama.com/bridges}}, were tested; and only two bridges did not have a public API that listed transactions (Circle CCTP and Chainlink CCIP). LayerZero-based bridges had the most complete API \cite{layerzeroapi}, with all necessary data points available and 1000 transactions per request. Other bridges were not as complete, but overall usable.
 \medbreak
 However, using multiple bridge APIs introduces challenges such as inconsistent data formats, rate limits and specific request parameters for each API. A test crawler was developed to fetch the last 50 transactions from each of the top 10 bridges by volume. The following bridges were successfully tested: \texttt{Across}, \texttt{deBridge}, \texttt{Hyperliquid}, \texttt{LayerZero}, \texttt{Lighter}, \texttt{Relay}, \texttt{Stargate}, \texttt{USDT0}, \texttt{Wormhole}.
 \medbreak
@@ -63,7 +63,7 @@ This approach provides the most complete and reliable data, but it requires more
 A similar approach to \textbf{Direct Node Access}, but using blockchain explorers' APIs such as Etherscan \cite{etherscanapi}, Solscan, BscScan and Chainbase \cite{chainbaseapi}, instead of direct node connections. This method is easier to set up and maintain, as it leverages existing infrastructure provided by the explorers. However, it may be subject to rate limits or subscription costs. This approach was still not tested.
 \medbreak
 For data storage, a time-series database such as InfluxDB could be used to efficiently store and query large volumes of time-stamped blockchain transactions. Data normalization should be applied to ensure consistency across different data sources. This setup would allow for efficient retrieval of data for future analysis.
-\subsection{Data Analysis}
+\subsection{Data Analysis}\label{sec:analysis}
 The Data Analysis component should be widespread and flexible, allowing for a variety of analysis techniques to be applied to the collected data. The modular approach allows for easy integration of new data sources and fields of study, making it adaptable to the evolving landscape of blockchain technology. The following subsections outline some potential analysis techniques that could be employed.
 \subsubsection{Performance}\label{sec:performance}
 This component evaluates the performance of interoperability protocols by analyzing transaction speed, cost, and reliability. It enables the comparison of different finality mechanisms and consensus algorithms, highlighting their impact on cross-chain transaction efficiency and robustness.
@@ -89,6 +89,5 @@ The methodology proposed by frameworks like XChainWatcher \cite{Andre:xchainwatc
 This component analyzes user behavior and protocol usage patterns within interoperability protocols. By examining transaction sequences and interactions, it aims to identify common DeFi strategies and trends. Machine learning techniques can be employed as well to classify user behaviors and predict future trends based on historical data. Since the data is tabular in nature, traditional machine learning algorithms such as decision trees, random forests, and gradient boosting (XGBoost \cite{XGBoost:2016} and LightGBM \cite{LightGBM:2017}) can be effectively utilized for this analysis.
 \medbreak
 These traditional machine learning algorithms could be compared with modern artificial intelligence-based time-series forecasting models\footnote{Time-series forecasting models available at Hugging Face: \url{https://huggingface.co/models?pipeline_tag=time-series-forecasting&sort=trending}} to assess their effectiveness in predicting user behavior and protocol usage trends. Such a comparison would explore the trade-off between model speed and simplicity versus accuracy and computational complexity, aiding in the selection of the most appropriate approach for various analytical scenarios.
-
 \subsection{Visualization}\label{sec:visualization}
 This component focuses on creating visual representations of the analyzed data to facilitate understanding and communication of findings. Visualization techniques such as graphs, charts, and heatmaps can be employed to illustrate transaction flows, protocol performance metrics, and detected anomalies.

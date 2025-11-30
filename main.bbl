@@ -22,20 +22,22 @@
 
 \bibitem{Li:2023}
 \BIBentryALTinterwordspacing
-L.~Li, J.~Wu, and W.~Cui, ``A review of blockchain cross-chain technology,'' \emph{IET Blockchain}, vol.~3, no.~3, pp. 149--158, 2023. [Online]. Available: \url{https://ietresearch.onlinelibrary.wiley.com/doi/abs/10.1049/blc2.12032}
+L.~Li, J.~Wu, and W.~Cui, ``A review of blockchain cross-chain technology,'' \emph{IET Blockchain}, vol.~3, no.~3, pp. 149--158, 2023. Available: \url{https://ietresearch.onlinelibrary.wiley.com/doi/abs/10.1049/blc2.12032}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Wei:2022}
 \BIBentryALTinterwordspacing
-W.~Ou, S.~Huang, J.~Zheng, Q.~Zhang, G.~Zeng, and W.~Han, ``An overview on cross-chain: Mechanism, platforms, challenges and advances,'' \emph{Computer Networks}, vol. 218, p. 109378, 2022. [Online]. Available: \url{https://www.sciencedirect.com/science/article/pii/S1389128622004121}
+W.~Ou, S.~Huang, J.~Zheng, Q.~Zhang, G.~Zeng, and W.~Han, ``An overview on cross-chain: Mechanism, platforms, challenges and advances,'' \emph{Computer Networks}, vol. 218, p. 109378, 2022. Available: \url{https://www.sciencedirect.com/science/article/pii/S1389128622004121}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Rafael:2024}
-R.~Belchior, J.~S\"{u}\ss{}enguth, Q.~Feng, T.~Hardjono, A.~Vasconcelos, and M.~Correia, ``A brief history of blockchain interoperability,'' \emph{Commun. ACM}, vol.~67, no.~10, pp. 62--69, Sep. 2024.
+\BIBentryALTinterwordspacing
+R.~Belchior, J.~S\"{u}\ss{}enguth, Q.~Feng, T.~Hardjono, A.~Vasconcelos, and M.~Correia, ``A brief history of blockchain interoperability,'' \emph{Commun. ACM}, vol.~67, no.~10, pp. 62--69, Sep. 2024. Available: \url{https://doi.org/10.1145/3648607}
+\BIBentrySTDinterwordspacing
 
 \bibitem{Andre:2025}
 \BIBentryALTinterwordspacing
-A.~Augusto, A.~Vasconcelos, M.~Correia, and L.~Zhang, ``Xchaindatagen: A cross-chain dataset generation framework,'' 2025. [Online]. Available: \url{https://arxiv.org/abs/2503.13637}
+A.~Augusto, A.~Vasconcelos, M.~Correia, and L.~Zhang, ``Xchaindatagen: A cross-chain dataset generation framework,'' 2025. Available: \url{https://arxiv.org/abs/2503.13637}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Satoshi:2008}
@@ -55,12 +57,12 @@ A.~Augusto, R.~Belchior, M.~Correia, A.~Vasconcelos, L.~Zhang, and T.~Hardjono, 
 
 \bibitem{Jakob:2024}
 \BIBentryALTinterwordspacing
-J.~S. Notland, J.~Li, M.~Nowostawski, and P.~H. Haro, ``Sok: Cross-chain bridging architectural design flaws and mitigations,'' \emph{Blockchain: Research and Applications}, p. 100315, 2025. [Online]. Available: \url{https://www.sciencedirect.com/science/article/pii/S2096720925000429}
+J.~S. Notland, J.~Li, M.~Nowostawski, and P.~H. Haro, ``Sok: Cross-chain bridging architectural design flaws and mitigations,'' \emph{Blockchain: Research and Applications}, p. 100315, 2025. Available: \url{https://www.sciencedirect.com/science/article/pii/S2096720925000429}
 \BIBentrySTDinterwordspacing
 
 \bibitem{zarick2025layerzero}
 \BIBentryALTinterwordspacing
-R.~Zarick, B.~Pellegrino, I.~Zhang, T.~Kim, and C.~Banister, ``Layerzero,'' 2025. [Online]. Available: \url{https://arxiv.org/abs/2312.09118}
+R.~Zarick, B.~Pellegrino, I.~Zhang, T.~Kim, and C.~Banister, ``Layerzero,'' 2025. Available: \url{https://arxiv.org/abs/2312.09118}
 \BIBentrySTDinterwordspacing
 
 \bibitem{CCTP:2025}
@@ -71,7 +73,7 @@ R.~Belchior, P.~Somogyvari, J.~Pfannschmidt, A.~Vasconcelos, and M.~Correia, ``H
 
 \bibitem{Andre:xchainwatcher}
 \BIBentryALTinterwordspacing
-A.~Augusto, R.~Belchior, J.~Pfannschmidt, A.~Vasconcelos, and M.~Correia, ``Xchainwatcher: Monitoring and identifying attacks in cross-chain bridges,'' 2025. [Online]. Available: \url{https://arxiv.org/abs/2410.02029}
+A.~Augusto, R.~Belchior, J.~Pfannschmidt, A.~Vasconcelos, and M.~Correia, ``Xchainwatcher: Monitoring and identifying attacks in cross-chain bridges,'' 2025. Available: \url{https://arxiv.org/abs/2410.02029}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Lin:2025}
@@ -79,52 +81,52 @@ Y.~Lin, P.~Jiang, F.~Guo, and L.~Zhu, ``Crossaad: Cross-chain abnormal account d
 
 \bibitem{Cao:2025}
 \BIBentryALTinterwordspacing
-Y.~Cao, J.~Cao, D.~Bai, L.~Wen, Y.~Liu, and R.~Li, ``Map the blockchain world: A trustless and scalable blockchain interoperability protocol for cross-chain applications,'' in \emph{Proceedings of the ACM on Web Conference 2025}, ser. WWW '25.\hskip 1em plus 0.5em minus 0.4em\relax New York, NY, USA: Association for Computing Machinery, 2025, pp. 717--726. [Online]. Available: \url{https://doi.org/10.1145/3696410.3714867}
+Y.~Cao, J.~Cao, D.~Bai, L.~Wen, Y.~Liu, and R.~Li, ``Map the blockchain world: A trustless and scalable blockchain interoperability protocol for cross-chain applications,'' in \emph{Proceedings of the ACM on Web Conference 2025}, ser. WWW '25.\hskip 1em plus 0.5em minus 0.4em\relax New York, NY, USA: Association for Computing Machinery, 2025, pp. 717--726. Available: \url{https://doi.org/10.1145/3696410.3714867}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Hu:2024}
 \BIBentryALTinterwordspacing
-X.~Hu, H.~Feng, P.~Xia, G.~Tyson, L.~Wu, Y.~Zhou, and H.~Wang, ``Piecing together the jigsaw puzzle of transactions on heterogeneous blockchain networks,'' \emph{Proc. ACM Meas. Anal. Comput. Syst.}, vol.~8, no.~3, Dec. 2024. [Online]. Available: \url{https://doi.org/10.1145/3700424}
+X.~Hu, H.~Feng, P.~Xia, G.~Tyson, L.~Wu, Y.~Zhou, and H.~Wang, ``Piecing together the jigsaw puzzle of transactions on heterogeneous blockchain networks,'' \emph{Proc. ACM Meas. Anal. Comput. Syst.}, vol.~8, no.~3, Dec. 2024. Available: \url{https://doi.org/10.1145/3700424}
 \BIBentrySTDinterwordspacing
 
 \bibitem{chainbaseapi}
 \BIBentryALTinterwordspacing
-``Chainbase api.'' [Online]. Available: \url{https://docs.chainbase.com/api-reference/overview}
+``Chainbase api.'' Available: \url{https://docs.chainbase.com/api-reference/overview}
 \BIBentrySTDinterwordspacing
 
 \bibitem{etherscanapi}
 \BIBentryALTinterwordspacing
-``Etherscan api.'' [Online]. Available: \url{https://docs.etherscan.io/}
+``Etherscan api.'' Available: \url{https://docs.etherscan.io/}
 \BIBentrySTDinterwordspacing
 
 \bibitem{defillamaapi}
 \BIBentryALTinterwordspacing
-``Defillama api.'' [Online]. Available: \url{https://api-docs.defillama.com/}
+``Defillama api.'' Available: \url{https://api-docs.defillama.com/}
 \BIBentrySTDinterwordspacing
 
 \bibitem{duneapi}
 \BIBentryALTinterwordspacing
-``Dune api.'' [Online]. Available: \url{https://docs.dune.com/api-reference/overview/introduction}
+``Dune api.'' Available: \url{https://docs.dune.com/api-reference/overview/introduction}
 \BIBentrySTDinterwordspacing
 
 \bibitem{layerzeroapi}
 \BIBentryALTinterwordspacing
-``Layerzero v1 api.'' [Online]. Available: \url{https://scan.layerzero-api.com/v1/swagger}
+``Layerzero v1 api.'' Available: \url{https://scan.layerzero-api.com/v1/swagger}
 \BIBentrySTDinterwordspacing
 
 \bibitem{chainlistapi}
 \BIBentryALTinterwordspacing
-``Chainlist api.'' [Online]. Available: \url{https://chainlist.org/}
+``Chainlist api.'' Available: \url{https://chainlist.org/}
 \BIBentrySTDinterwordspacing
 
 \bibitem{XGBoost:2016}
 \BIBentryALTinterwordspacing
-T.~Chen and C.~Guestrin, ``Xgboost: A scalable tree boosting system,'' in \emph{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, ser. KDD '16.\hskip 1em plus 0.5em minus 0.4em\relax New York, NY, USA: Association for Computing Machinery, 2016, pp. 785--794. [Online]. Available: \url{https://doi.org/10.1145/2939672.2939785}
+T.~Chen and C.~Guestrin, ``Xgboost: A scalable tree boosting system,'' in \emph{Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining}, ser. KDD '16.\hskip 1em plus 0.5em minus 0.4em\relax New York, NY, USA: Association for Computing Machinery, 2016, pp. 785--794. Available: \url{https://doi.org/10.1145/2939672.2939785}
 \BIBentrySTDinterwordspacing
 
 \bibitem{LightGBM:2017}
 \BIBentryALTinterwordspacing
-G.~Ke, Q.~Meng, T.~Finley, T.~Wang, W.~Chen, W.~Ma, Q.~Ye, and T.-Y. Liu, ``Lightgbm: A highly efficient gradient boosting decision tree,'' in \emph{Advances in Neural Information Processing Systems}, I.~Guyon, U.~V. Luxburg, S.~Bengio, H.~Wallach, R.~Fergus, S.~Vishwanathan, and R.~Garnett, Eds., vol.~30.\hskip 1em plus 0.5em minus 0.4em\relax Curran Associates, Inc., 2017. [Online]. Available: \url{https://proceedings.neurips.cc/paper_files/paper/2017/file/6449f44a102fde848669bdd9eb6b76fa-Paper.pdf}
+G.~Ke, Q.~Meng, T.~Finley, T.~Wang, W.~Chen, W.~Ma, Q.~Ye, and T.-Y. Liu, ``Lightgbm: A highly efficient gradient boosting decision tree,'' in \emph{Advances in Neural Information Processing Systems}, I.~Guyon, U.~V. Luxburg, S.~Bengio, H.~Wallach, R.~Fergus, S.~Vishwanathan, and R.~Garnett, Eds., vol.~30.\hskip 1em plus 0.5em minus 0.4em\relax Curran Associates, Inc., 2017. Available: \url{https://proceedings.neurips.cc/paper_files/paper/2017/file/6449f44a102fde848669bdd9eb6b76fa-Paper.pdf}
 \BIBentrySTDinterwordspacing
 
 \end{thebibliography}
