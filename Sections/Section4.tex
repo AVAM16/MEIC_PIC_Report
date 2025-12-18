@@ -17,7 +17,7 @@ To obtain valuable data of interoperability protocols and cross-chain transactio
 \subsection{Data Collection and Storage}\label{sec:collectionstorage}
 There is a multitude of methods to collect blockchain data, ranging from bridge APIs, blockchain explorers, and direct node access. Each method has its own advantages and disadvantages in terms of data completeness, reliability, and ease of use.
 \medbreak
-For this study, a combination of these methods could be employed to ensure comprehensive data collection across multiple protocols and chains (not EVM-only). Figure \ref{fig:DataCollection} illustrates the proposed data collection process, which involves fetching data from various sources, normalizing it, and storing it in a structured format for further analysis.
+For this study, a combination of these methods could be employed to ensure comprehensive data collection across multiple protocols and chains (not EVM-only). Figure \ref{fig:DataCollection} illustrates the proposed data collection process, which involves fetching data from various sources, normalizing it, and storing it in a structured format for further analysis. Here is an overview of the tested approaches:
 
 \begin{figure}[!ht]
   \centering
@@ -26,7 +26,9 @@ For this study, a combination of these methods could be employed to ensure compr
   \label{fig:DataCollection}
 \end{figure}
 
-After evaluating the different data collection methods, here is an overview of the tested approaches:
+% \medbreak
+
+% \noindent After evaluating the different data collection methods, here is an overview of the tested approaches:
 
 \paragraph{Blockchain Aggregators}
 Websites such as DeFiLlama \cite{defillamaapi} and Dune Analytics \cite{duneapi} provide aggregated data on cross-chain transactions and bridge usage. These platforms offer APIs that allow for easy access to historical data, making them a convenient choice. The data is already cleaned and structured, reducing the need for extensive preprocessing.
@@ -60,7 +62,11 @@ This approach provides the most complete and reliable data, but it requires more
 \end{figure}
 
 \paragraph{Blockchain Explorers}
-A similar approach to \textbf{Direct Node Access}, but using blockchain explorers' APIs such as Etherscan \cite{etherscanapi}, Solscan, BscScan and Chainbase \cite{chainbaseapi}, instead of direct node connections. This method is easier to set up and maintain, as it leverages existing infrastructure provided by the explorers. However, it may be subject to rate limits or subscription costs. This approach was still not tested.
+A similar approach to \textbf{Direct Node Access}, but using blockchain explorers' APIs such as Etherscan \cite{etherscanapi}, Solscan, BscScan and Chainbase \cite{chainbaseapi}, instead of direct node connections. This method is easier to set up and maintain, as it leverages existing infrastructure provided by the explorers. However, it may be subject to rate limits or subscription costs.
+\medbreak
+
+The selection of bridges to be monitored should consider factors such as popularity by volume of transactions, support of EVM/Solana chains and existence of a public API specifically for the bridge.
+
 \medbreak
 For data storage, a time-series database such as InfluxDB could be used to efficiently store and query large volumes of time-stamped blockchain transactions. Data normalization should be applied to ensure consistency across different data sources. This setup would allow for efficient retrieval of data for future analysis.
 \subsection{Data Analysis}\label{sec:analysis}
