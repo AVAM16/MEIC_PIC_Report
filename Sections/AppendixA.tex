@@ -1,5 +1,5 @@
 \section{Bridge Data}
-Data obtained from testing the diverse bridge APIs.
+Data obtained from testing the \textit{Layerzero} bridge API for finding the latest cross-chain transactions.
 
 \lstdefinelanguage{JSON}{
     showstringspaces=false,
@@ -9,4 +9,17 @@ Data obtained from testing the diverse bridge APIs.
     morecomment=[l]{//},
 }
 
+\lstdefinelanguage{LOG}{
+    showstringspaces=false,
+    stringstyle=\color{orange},
+    commentstyle=\color{gray},
+    morestring=[b]",
+    morecomment=[l]{//},
+    moredelim=[is][\color{orange}]{@@}{@@}
+}
+
 \lstinputlisting[language=JSON,basicstyle=\ttfamily\scriptsize,numbers=none,breaklines=true]{Tables_and_code/bridge_layerzero_transaction.json}
+
+\noindent Data excerpt obtained from crawling the latest \textit{CCTP} cross-chain transactions in the Ethereum Mainnet.
+
+\lstinputlisting[language=LOG,basicstyle=\ttfamily\scriptsize,numbers=none,breaklines=true]{Tables_and_code/CCTP_Ethereum_Mainnet_search_highlight.log}
