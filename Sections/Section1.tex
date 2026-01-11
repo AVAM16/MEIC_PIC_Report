@@ -4,7 +4,7 @@ While the blockchain architecture pioneered by Nakamoto revolutionized decentral
 
 \medbreak
 
-The conceptual foundations for interoperability were laid early. The earliest significant implementation was Ripple's Interledger Protocol (ILP) in 2012, which adapted a traditional notary mechanism to facilitate transfers across different ledger systems \cite{Wei:2022}. The term \textit{cross-chain} was formally introduced by the Tendermint team in 2014. The field gained mainstream traction and academic attention in 2016, catalyzed by Buterin's seminal article, \textit{Chain Interoperability}, which provided a crucial framework for understanding the problem and its potential solutions \cite{Wei:2022}.
+The conceptual foundations for interoperability were laid early. The earliest significant implementation was Ripple's Interledger Protocol (ILP) in 2012 \cite{vanGlabbeek2023}, which adapted a traditional notary mechanism \cite{Haugum:2022} to facilitate transfers across different ledger systems \cite{Wei:2022}. The term \textit{cross-chain} was formally introduced by the Tendermint team in 2014. The field gained mainstream traction and academic attention in 2016, catalyzed by Buterin's seminal article, \textit{Chain Interoperability}, which provided a crucial framework for understanding the problem and its potential solutions \cite{Wei:2022}.
 \medbreak
 
 The issue with most of the current cross-chain solutions and why new, trust-minimized solutions are being developed is a trade-off often called the \textit{Interoperability Trilemma} \cite{Rafael:2024}. It states that a cross-chain solution can have at most two of the following three properties:
@@ -15,7 +15,7 @@ The issue with most of the current cross-chain solutions and why new, trust-mini
     \item \textbf{Generalizability}: The solution can support a wide range of use cases and applications.
 \end{enumerate}
 
-Cross-chain transactions have become essential to the blockchain ecosystem, enabling asset transfers, data exchange, and communication between disparate networks. They enable decentralized finance (DeFi), cross-chain smart contracts (contracts that execute across multiple chains), and multi-chain decentralized applications (dApps). According to \textit{DeFiLlama}, the total combined bridge inflows have exceeded USD 600 billion so far this year\footnote{DeFiLlama bridge ranking: \url{https://defillama.com/bridges}}. \textit{DeFiLlama} is a popular blockchain analytics platform and is the largest TVL (explained in section \ref{sec:TVL})aggregator for DeFi, according to its own reporting. The data is fully open-source and 473 chains are currently tracked. This platform is going to be used extensively in this document to obtain current statistics about cross-chain activity.
+Cross-chain transactions have become essential to the blockchain ecosystem, enabling asset transfers, data exchange, and communication between disparate networks. They enable decentralized finance (DeFi), cross-chain smart contracts (contracts that execute across multiple chains), and multi-chain decentralized applications (dApps). According to \textit{DeFiLlama}, the total combined bridge inflows have exceeded USD 600 billion so far this year\footnote{DeFiLlama bridge ranking: \url{https://defillama.com/bridges}}. \textit{DeFiLlama} is a popular blockchain analytics platform and is the largest TVL (explained in Section \ref{sec:TVL}) aggregator for DeFi, according to its own reporting. The data is fully open-source and 473 chains are currently tracked. This platform is going to be used extensively in this document to obtain current statistics about cross-chain activity.
 
 \medbreak
 
@@ -28,7 +28,7 @@ To address these challenges, the industry is shifting from traditional cross-cha
 
 \medbreak
 
-The blockchain ecosystem has evolved to include both Layer 1 (L1) and Layer 2 (L2) networks, each optimizing different aspects of the blockchain trilemma: scalability, decentralization, and security. L1 blockchains, such as Ethereum and Bitcoin, serve as foundational settlement layers but are often limited by low throughput and high transaction costs. To address these limitations, L2 solutions (such as rollups and sidechains) have been developed to process transactions off-chain or in batches, inheriting the security of their underlying L1s while offering lower fees and faster processing times. Interoperability between L1s and L2s is crucial for reducing split liquidity (assets and trading activity being spread across many separate networks, which makes it harder and costlier to move value) and enabling seamless asset and data transfers across the increasingly diverse blockchain landscape. Bridges and cross-chain protocols facilitate this communication, but their design introduces trade-offs in terms of security, cost, and performance, as highlighted by recent empirical studies \cite{Andre:2025}.
+The blockchain ecosystem has evolved to include both Layer 1 (L1) and Layer 2 (L2) networks, each optimizing different aspects of the blockchain trilemma: scalability, decentralization, and security. L1 blockchains, such as Ethereum and Bitcoin, serve as foundational settlement layers but are often limited by low throughput and high transaction costs \cite{oz2025:crosschainarbitragefrontiermev}. To address these limitations, L2 solutions (such as rollups and sidechains \cite{Singh:2020}) have been developed to process transactions off-chain or in batches, inheriting the security of their underlying L1s while offering lower fees and faster processing times. Interoperability between L1s and L2s is crucial for reducing split liquidity (assets and trading activity being spread across many separate networks, which makes it harder and costlier to move value) and enabling seamless asset and data transfers across the increasingly diverse blockchain landscape. Bridges and cross-chain protocols facilitate this communication, but their design introduces trade-offs in terms of security, cost, and performance, as highlighted by recent empirical studies \cite{Andre:2025}.
 
 \medbreak
 
@@ -37,11 +37,11 @@ The primary motivation for this thesis is the absence of a comprehensive, data-d
 \subsection{Project Objectives}
 This work will focus on collecting, structuring, and analyzing on-chain data from multiple bridges and messaging protocols across several blockchains. The specific objectives are:
 \begin{itemize}
-    \item Extract and analyze transaction flows, protocol events, token transfers, and verification logic to identify patterns such as protocol usage trends, asset/token flows, protocol fee models, cross-chain mixing (for laundering or traceability hardening), and artificial TVL or cross-chain transactions. Defined in section \ref{sec:misbehavior}
-    \item Explore additional aspects including transaction frequency, validator behavior, gas costs, and latency to provide a comprehensive view of operational characteristics. Defined in section \ref{sec:performance}
-    \item Conduct in-depth data analysis of usage patterns, operational costs, and latency characteristics in existing interoperability protocols. Defined in section \ref{sec:patterns}
-    \item Develop visualizations and metrics to summarize empirical findings, and discuss their implications for protocol design and security. Defined in section \ref{sec:visualization}
-    \item Contribute to the academic community through paper publication and by informing best practices for secure and efficient interoperability. Defined in section \ref{sec:conclusion}
+    \item Define a framework to extract and analyze transaction flows, protocol events, token transfers, and verification logic to identify patterns such as protocol usage trends, asset/token flows, protocol fee models, cross-chain mixing (for laundering or traceability hardening), and artificial TVL or cross-chain transactions. Defined in Section \ref{sec:misbehavior}
+    \item Explore additional aspects including transaction frequency, validator behavior, gas costs, and latency to provide a comprehensive view of operational characteristics. Defined in Section \ref{sec:performance}
+    \item Conduct in-depth data analysis of usage patterns, operational costs, and latency characteristics in existing interoperability protocols. Defined in Section \ref{sec:patterns}
+    \item Develop visualizations and metrics to summarize empirical findings, and discuss their implications for protocol design and security. Defined in Section \ref{sec:visualization}
+    \item Contribute to the academic community through paper publication and by informing best practices for secure and efficient interoperability. Defined in Section \ref{sec:conclusion}
 \end{itemize}
 
 \subsection{Report Structure}

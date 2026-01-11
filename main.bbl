@@ -25,6 +25,16 @@
 L.~Li, J.~Wu, and W.~Cui, ``A review of blockchain cross-chain technology,'' \emph{IET Blockchain}, vol.~3, no.~3, pp. 149--158, 2023. Available: \url{https://ietresearch.onlinelibrary.wiley.com/doi/abs/10.1049/blc2.12032}
 \BIBentrySTDinterwordspacing
 
+\bibitem{vanGlabbeek2023}
+\BIBentryALTinterwordspacing
+R.~van Glabbeek, V.~Gramoli, and P.~Tholoniat, ``Cross-chain payment protocols with success guarantees,'' \emph{Distributed Computing}, vol.~36, no.~2, pp. 137--157, Jun 2023. Available: \url{https://doi.org/10.1007/s00446-023-00446-0}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Haugum:2022}
+\BIBentryALTinterwordspacing
+T.~Haugum, B.~Hoff, M.~Alsadi, and J.~Li, ``Security and privacy challenges in blockchain interoperability - a multivocal literature review,'' in \emph{Proceedings of the 26th International Conference on Evaluation and Assessment in Software Engineering}, ser. EASE '22.\hskip 1em plus 0.5em minus 0.4em\relax New York, NY, USA: Association for Computing Machinery, 2022, pp. 347--356. Available: \url{https://doi.org/10.1145/3530019.3531345}
+\BIBentrySTDinterwordspacing
+
 \bibitem{Wei:2022}
 \BIBentryALTinterwordspacing
 W.~Ou, S.~Huang, J.~Zheng, Q.~Zhang, G.~Zeng, and W.~Han, ``An overview on cross-chain: Mechanism, platforms, challenges and advances,'' \emph{Computer Networks}, vol. 218, p. 109378, 2022. Available: \url{https://www.sciencedirect.com/science/article/pii/S1389128622004121}
@@ -33,6 +43,16 @@ W.~Ou, S.~Huang, J.~Zheng, Q.~Zhang, G.~Zeng, and W.~Han, ``An overview on cross
 \bibitem{Rafael:2024}
 \BIBentryALTinterwordspacing
 R.~Belchior, J.~S\"{u}\ss{}enguth, Q.~Feng, T.~Hardjono, A.~Vasconcelos, and M.~Correia, ``A brief history of blockchain interoperability,'' \emph{Commun. ACM}, vol.~67, no.~10, pp. 62--69, Sep. 2024. Available: \url{https://doi.org/10.1145/3648607}
+\BIBentrySTDinterwordspacing
+
+\bibitem{oz2025:crosschainarbitragefrontiermev}
+\BIBentryALTinterwordspacing
+B.~Öz, C.~F. Torres, C.~Schlegel, B.~Mazorra, J.~Gebele, F.~Rezabek, and F.~Matthes, ``Cross-chain arbitrage: The next frontier of mev in decentralized finance,'' 2025. Available: \url{https://arxiv.org/abs/2501.17335}
+\BIBentrySTDinterwordspacing
+
+\bibitem{Singh:2020}
+\BIBentryALTinterwordspacing
+A.~Singh, K.~Click, R.~M. Parizi, Q.~Zhang, A.~Dehghantanha, and K.-K.~R. Choo, ``Sidechain technologies in blockchain networks: An examination and state-of-the-art review,'' \emph{Journal of Network and Computer Applications}, vol. 149, p. 102471, 2020. Available: \url{https://www.sciencedirect.com/science/article/pii/S1084804519303315}
 \BIBentrySTDinterwordspacing
 
 \bibitem{Andre:2025}
@@ -46,8 +66,16 @@ S.~Nakamoto, ``Bitcoin: A peer-to-peer electronic cash system,'' Aug 2008.
 \bibitem{Wu:2025}
 H.~Wu, X.~Ren, M.~Liu, T.~Liu, Y.~Wang, C.~Zhang, and L.~Zhu, ``Cross-chain transaction auditing with truth discovery,'' in \emph{Algorithms and Architectures for Parallel Processing}, T.~Zhu, J.~Li, and A.~Castiglione, Eds.\hskip 1em plus 0.5em minus 0.4em\relax Singapore: Springer Nature Singapore, 2025, pp. 122--140.
 
+\bibitem{2021:Ghosh}
+B.~C. Ghosh, V.~Ramakrishna, C.~Govindarajan, D.~Behl, D.~Karunamoorthy, E.~Abebe, and S.~Chakraborty, ``Decentralized cross-network identity management for blockchain interoperation,'' in \emph{2021 IEEE International Conference on Blockchain and Cryptocurrency (ICBC)}, 2021, pp. 1--9.
+
 \bibitem{Gudgeon:2020}
 L.~Gudgeon, P.~Moreno-Sanchez, S.~Roos, P.~McCorry, and A.~Gervais, ``Sok: Layer-two blockchain protocols,'' in \emph{Financial Cryptography and Data Security}, J.~Bonneau and N.~Heninger, Eds.\hskip 1em plus 0.5em minus 0.4em\relax Cham: Springer International Publishing, 2020, pp. 201--226.
+
+\bibitem{Nguyen:2020}
+\BIBentryALTinterwordspacing
+K.~Nguyen, M.~Ambrona, and M.~Abe, ``Wi is almost enough: Contingent payment all over again,'' in \emph{Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security}, ser. CCS '20.\hskip 1em plus 0.5em minus 0.4em\relax New York, NY, USA: Association for Computing Machinery, 2020, pp. 641--656. Available: \url{https://doi.org/10.1145/3372297.3417888}
+\BIBentrySTDinterwordspacing
 
 \bibitem{Saggese:2025}
 P.~Saggese, M.~Fröwis, S.~Kitzler, B.~Haslhofer, and R.~Auer, ``Towards verifiability of total value locked (tvl) in decentralized finance,'' in \emph{2025 IEEE International Conference on Blockchain and Cryptocurrency (ICBC)}, 2025, pp. 1--9.
@@ -58,6 +86,11 @@ A.~Augusto, R.~Belchior, M.~Correia, A.~Vasconcelos, L.~Zhang, and T.~Hardjono, 
 \bibitem{Jakob:2024}
 \BIBentryALTinterwordspacing
 J.~S. Notland, J.~Li, M.~Nowostawski, and P.~H. Haro, ``Sok: Cross-chain bridging architectural design flaws and mitigations,'' \emph{Blockchain: Research and Applications}, p. 100315, 2025. Available: \url{https://www.sciencedirect.com/science/article/pii/S2096720925000429}
+\BIBentrySTDinterwordspacing
+
+\bibitem{ietf-satp-core-12}
+\BIBentryALTinterwordspacing
+M.~Hargreaves, T.~Hardjono, R.~Belchior, V.~Ramakrishna, and A.~Chiriac, ``{Secure Asset Transfer Protocol (SATP) Core},'' Internet Engineering Task Force, Internet-Draft draft-ietf-satp-core-12, Nov. 2025, work in Progress. Available: \url{https://datatracker.ietf.org/doc/draft-ietf-satp-core/12/}
 \BIBentrySTDinterwordspacing
 
 \bibitem{zarick2025layerzero}
@@ -72,9 +105,7 @@ W.~Mayerchak, M.~Grant, J.~Lim, C.~McDermott, E.~Poon, A.~Soghoian, K.~Wang, and
 R.~Belchior, P.~Somogyvari, J.~Pfannschmidt, A.~Vasconcelos, and M.~Correia, ``Hephaestus: Modeling, analysis, and performance evaluation of cross-chain transactions,'' \emph{IEEE Transactions on Reliability}, vol.~73, no.~2, pp. 1132--1146, 2024.
 
 \bibitem{Andre:xchainwatcher}
-\BIBentryALTinterwordspacing
-A.~Augusto, R.~Belchior, J.~Pfannschmidt, A.~Vasconcelos, and M.~Correia, ``Xchainwatcher: Monitoring and identifying attacks in cross-chain bridges,'' 2025. Available: \url{https://arxiv.org/abs/2410.02029}
-\BIBentrySTDinterwordspacing
+A.~Augusto, R.~Belchior, J.~Pfannschmidt, A.~Vasconcelos, and M.~Correia, ``Xchainwatcher: Identifying anomalies in cross-chain bridges,'' in \emph{Proceedings of the 26th International Middleware Conference}, 2025, pp. 413--426.
 
 \bibitem{Lin:2025}
 Y.~Lin, P.~Jiang, F.~Guo, and L.~Zhu, ``Crossaad: Cross-chain abnormal account detection,'' in \emph{Information Security and Privacy}, T.~Zhu and Y.~Li, Eds.\hskip 1em plus 0.5em minus 0.4em\relax Singapore: Springer Nature Singapore, 2024, pp. 84--104.

@@ -1,7 +1,7 @@
 \section{Solution}
-This section presents the proposed solution architecture for building a data-driven study of blockchain interoperability. The design goals are simple: (1) be modular and extensible so new chains and protocols can be added; (2) ensure reproducibility and verifiable provenance of collected data; and (3) support multiple data-collection methods and remain protocol-agnostic, so the framework can accommodate heterogeneous bridge architectures (including non-EVM chains) and diverse data sources. The following subsections describe the three core components.
+This section presents the proposed solution architecture for building a data-driven study of blockchain interoperability. The design goals are: (1) modularity and extensibility in data collection via well-structured components so new chains and bridges can be added; (2) reproducibility and verifiable provenance of collected data by storing raw inputs; and (3) support for multiple data-collection methods and protocol-agnostic processing, so the framework can accommodate heterogeneous bridge architectures (including non-EVM chains) and diverse data sources. The following subsections describe the three core components.
 \subsection{General Infrastructure}
-To obtain valuable data of interoperability protocols and cross-chain transaction patterns and methodically analyze them, we need to implement an  infrastructure that should be modular and scalable to handle increasing data volumes and diverse blockchain networks. Figure \ref{fig:InfrastructureArch} shows an architectural overview of the proposed solution infrastructure, which consists of four main components: Data Collection (\ref{sec:collectionstorage}), Data Storage (\ref{sec:collectionstorage}), Data Analysis (\ref{sec:analysis}) and Visualization (\ref{sec:visualization}). Figure \ref{fig:InfrastructurePipeline} illustrates the data flow pipeline through the system.
+To obtain valuable data of interoperability protocols and cross-chain transaction patterns and methodically analyze them, we need to implement an  infrastructure that should be modular and scalable to handle increasing data volumes and diverse blockchain networks. Figure \ref{fig:InfrastructureArch} shows an architectural overview of the proposed solution infrastructure, which consists of four main components: Data Collection (Section \ref{sec:collectionstorage}), Data Storage (Section \ref{sec:collectionstorage}), Data Analysis (Section \ref{sec:analysis}) and Visualization (Section \ref{sec:visualization}). Figure \ref{fig:InfrastructurePipeline} illustrates the data flow pipeline through the system.
 \begin{figure}[!ht]
   \centering
   \includegraphics[width=0.6\textwidth]{Images/InfrastructureArchimate.pdf}
@@ -30,7 +30,7 @@ For this study, a combination of these methods could be employed to ensure compr
 
 % \noindent After evaluating the different data collection methods, here is an overview of the tested approaches:
 
-\paragraph{Blockchain Aggregators}
+\paragraph{Blockchain Data Aggregators}
 Websites such as DeFiLlama \cite{defillamaapi} and Dune Analytics \cite{duneapi} provide aggregated data on cross-chain transactions and bridge usage. These platforms offer APIs that allow for easy access to historical data, making them a convenient choice. The data is already cleaned and structured, reducing the need for extensive preprocessing.
 \medbreak
 However, the APIs provided by these platforms are expensive and are not the most detailed. For example, DeFiLlama's API (which requires a paid 300 USD/month plan for bridge data access) provides the following fields for each bridge transaction: \texttt{amount}, \texttt{bridge name}, \texttt{chain}, \texttt{is deposit}, \texttt{token}, \texttt{timestamp}, \texttt{tx block}, \texttt{tx from}, \texttt{tx hash}, \texttt{USD value}.
@@ -62,7 +62,7 @@ This approach provides the most complete and reliable data, but it requires more
 \end{figure}
 
 \paragraph{Blockchain Explorers}
-A similar approach to \textbf{Direct Node Access}, but using blockchain explorers' APIs such as Etherscan \cite{etherscanapi}, Solscan, BscScan and Chainbase \cite{chainbaseapi}, instead of direct node connections. This method is easier to set up and maintain, as it leverages existing infrastructure provided by the explorers. However, it may be subject to rate limits or subscription costs.
+Blockchain explorers' APIs such as Etherscan \cite{etherscanapi}, Solscan, BscScan, Chainbase \cite{chainbaseapi} are third-party indexers that provide enriched, searchable endpoints and convenient query features, unlike \textbf{Direct Node Access} which retrieves raw logs/blocks. Explorers are easier to set up and good for high-level queries, but they can introduce rate limits and subscription costs.
 \medbreak
 
 The selection of bridges to be monitored should consider factors such as popularity by volume of transactions, support of EVM/Solana chains and existence of a public API specifically for the bridge.
