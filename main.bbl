@@ -93,6 +93,14 @@ J.~S. Notland, J.~Li, M.~Nowostawski, and P.~H. Haro, ``Sok: Cross-chain bridgin
 M.~Hargreaves, T.~Hardjono, R.~Belchior, V.~Ramakrishna, and A.~Chiriac, ``{Secure Asset Transfer Protocol (SATP) Core},'' Internet Engineering Task Force, Internet-Draft draft-ietf-satp-core-12, Nov. 2025, work in Progress. Available: \url{https://datatracker.ietf.org/doc/draft-ietf-satp-core/12/}
 \BIBentrySTDinterwordspacing
 
+\bibitem{burdgesPolkadot:2020}
+\BIBentryALTinterwordspacing
+J.~Burdges, A.~Cevallos, P.~Czaban, R.~Habermeier, S.~Hosseini, F.~Lama, H.~K. Alper, X.~Luo, F.~Shirazi, A.~Stewart, and G.~Wood, ``Overview of polkadot and its design considerations,'' 2020. Available: \url{https://arxiv.org/abs/2005.13456}
+\BIBentrySTDinterwordspacing
+
+\bibitem{hartCosmos:2023}
+S.~Hart, Z.~Manian, E.~Buchman, M.~Einhorn, J.~Tremback, Y.~Amrani, D.~Feiock, V.~Udit, J.~Zampolin, S.~Saint-Leger \emph{et~al.}, ``The cosmos hub.''\hskip 1em plus 0.5em minus 0.4em\relax Cosmos Hub Forum. https://forum. cosmos. network/t/proposal-82-rejected-atom~…, 2023.
+
 \bibitem{zarick2025layerzero}
 \BIBentryALTinterwordspacing
 R.~Zarick, B.~Pellegrino, I.~Zhang, T.~Kim, and C.~Banister, ``Layerzero,'' 2025. Available: \url{https://arxiv.org/abs/2312.09118}
@@ -118,36 +126,6 @@ Y.~Cao, J.~Cao, D.~Bai, L.~Wen, Y.~Liu, and R.~Li, ``Map the blockchain world: A
 \bibitem{Hu:2024}
 \BIBentryALTinterwordspacing
 X.~Hu, H.~Feng, P.~Xia, G.~Tyson, L.~Wu, Y.~Zhou, and H.~Wang, ``Piecing together the jigsaw puzzle of transactions on heterogeneous blockchain networks,'' \emph{Proc. ACM Meas. Anal. Comput. Syst.}, vol.~8, no.~3, Dec. 2024. Available: \url{https://doi.org/10.1145/3700424}
-\BIBentrySTDinterwordspacing
-
-\bibitem{chainbaseapi}
-\BIBentryALTinterwordspacing
-``Chainbase api.'' Available: \url{https://docs.chainbase.com/api-reference/overview}
-\BIBentrySTDinterwordspacing
-
-\bibitem{etherscanapi}
-\BIBentryALTinterwordspacing
-``Etherscan api.'' Available: \url{https://docs.etherscan.io/}
-\BIBentrySTDinterwordspacing
-
-\bibitem{defillamaapi}
-\BIBentryALTinterwordspacing
-``Defillama api.'' Available: \url{https://api-docs.defillama.com/}
-\BIBentrySTDinterwordspacing
-
-\bibitem{duneapi}
-\BIBentryALTinterwordspacing
-``Dune api.'' Available: \url{https://docs.dune.com/api-reference/overview/introduction}
-\BIBentrySTDinterwordspacing
-
-\bibitem{layerzeroapi}
-\BIBentryALTinterwordspacing
-``Layerzero v1 api.'' Available: \url{https://scan.layerzero-api.com/v1/swagger}
-\BIBentrySTDinterwordspacing
-
-\bibitem{chainlistapi}
-\BIBentryALTinterwordspacing
-``Chainlist api.'' Available: \url{https://chainlist.org/}
 \BIBentrySTDinterwordspacing
 
 \bibitem{XGBoost:2016}

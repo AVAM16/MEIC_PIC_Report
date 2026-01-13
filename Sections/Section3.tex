@@ -20,15 +20,15 @@ The dataset consists of \textbf{11\hspace{0.1em}285\hspace{0.1em}753} cross-chai
 \medbreak
 The paper provides a comprehensive evaluation of cross-chain bridges, focusing on transaction processing performance, user costs, and security trade-offs. XChainDataGen enables reproducible experiments by extracting protocol-specific events and generating large-scale datasets, but its current scope is limited to EVM-based blockchains.
 \medbreak
-Performance analysis is variable, depending on the number of contracts, event volume, and transaction frequency for each bridge, with durations ranging from minutes to days. Results are cross-validated with block explorer data, but the absence of other open cross-chain datasets prevents direct benchmarking. The study highlights key design trade-offs: protocols prioritizing security (e.g., CCTP, CCIP) experience higher latency, while those optimizing for speed (e.g., Stargate Taxi, Across) accept different security guarantees. Batching mechanisms (aggregate transfers to save fees) can reduce costs for expensive chains but may be less efficient for low-fee blockchains, and intent-based models introduce liquidity constraints and shift risk to solvers.
+Performance analysis is variable, depending on the number of contracts, event volume, and transaction frequency for each bridge, with durations ranging from minutes to days. Results are cross-validated with block explorer data, but the absence of other open cross-chain datasets prevents direct benchmarking. The study highlights key design trade-offs: protocols prioritizing security (such as CCTP, CCIP) experience higher latency, while those optimizing for speed (such as Stargate Taxi, Across) accept different security guarantees. Batching mechanisms (aggregate transfers to save fees) can reduce costs for expensive chains but may be less efficient for low-fee blockchains, and intent-based models introduce liquidity constraints and shift risk to solvers.
 \medbreak
-Protocols that prioritize security, such as CCTP and CCIP, rely on full-finality: transactions are only processed after the source blockchain reaches irreversible consensus, minimizing risk but increasing latency. In contrast, optimistic-finality protocols (e.g., Stargate Taxi, Across) accept transactions before full finality, enabling faster cross-chain transfers but introducing additional risk, as transactions may be reverted or challenged. This trade-off directly impacts user experience, protocol cost, and vulnerability to attacks, with optimistic-finality solutions favoring performance and flexibility, while full-finality approaches emphasize safety and reliability.
+Protocols that prioritize security, such as CCTP and CCIP, rely on full-finality: transactions are only processed after the source blockchain reaches irreversible consensus, minimizing risk but increasing latency. In contrast, optimistic-finality protocols (such as Stargate Taxi, Across) accept transactions before full finality, enabling faster cross-chain transfers but introducing additional risk, as transactions may be reverted or challenged. This trade-off directly impacts user experience, protocol cost, and vulnerability to attacks, with optimistic-finality solutions favoring performance and flexibility, while full-finality approaches emphasize safety and reliability.
 \medbreak
 Key limitations inherent in the XChainDataGen framework, which our proposed approach seeks to address, are as follows:
 \begin{itemize}
     \item Event identification relies on blockchain explorers and project documentation, which may lead to missed events if contract information is incomplete. The framework requires updates when protocols change their event models, though such changes are infrequent.
     \item No in-depth security analysis of the bridges was provided, such as cross-chain MEV extraction or potential price oracle manipulations.
-    \item \textit{Native Bridges} (e.g., Ronin, Polygon, Arbitrum, Base) are tailored to specific blockchain pairs and differ from general cross-chain protocols in security, performance, and cost. Native bridges may require long waiting periods (up to 7 days for L2 $\rightarrow$ L1), while AMP-based protocols typically process transactions in around 1,500 seconds, illustrating a trade-off between speed and security.
+    \item \textit{Native Bridges} (such as Ronin, Polygon, Arbitrum, Base) are tailored to specific blockchain pairs and differ from general cross-chain protocols in security, performance, and cost. Native bridges may require long waiting periods (up to 7 days for L2 $\rightarrow$ L1), while AMP-based protocols typically process transactions in around 1,500 seconds, illustrating a trade-off between speed and security.
     \item An analysis of user patterns (with the eventual use of flow graphs) could provide further insights into user behavior and intent behind cross-chain transactions. Initial observations suggest that users frequently specify different recipient addresses from the depositor on the source chain, indicating that cross-chain transfers may serve purposes beyond simple fund movement, such as deliberate token mixing.
     \item The requirement to develop multiple components (decoders and generators) for each bridge is necessary due to the underlying protocols' unstandardized architecture.
 \end{itemize}
@@ -59,7 +59,8 @@ The framework demonstrated efficient performance, processing 1.57M data tuples f
 \medbreak
 The approach detects suspicious cross-chain accounts and reminds users when they attempt to transfer assets to these accounts. The precision and recall of the model on normal labels are 0.95 and 0.87 respectively, and on abnormal labels are 0.71 and 0.87 respectively.
 \medbreak
-The dataset was crawled from Multichain\footnote{\url{https://scan.multichain.org}}, which is now defunct. Multichain supported 93 different chains and had a transaction volume of 104.4B USD, as of June 1, 2023. The initial crawl spanned from 17/08/2020 to 28/04/2023 and contained over \textbf{5.5} million cross-chain transactions. However, the dataset used for model training (\textit{CCDataset}) was filtered to span October 2021 to January 2022 and contained a total of \textbf{425\hspace{0.1em}889} cross-chain transactions with the following attributes:
+The dataset was crawled from Multichain, which is now defunct. The initial crawl spanned from 17/08/2020 to 28/04/2023 and contained over \textbf{5.5} million cross-chain transactions. However, the dataset used for model training (\textit{CCDataset}) was filtered to span October 2021 to January 2022 and contained a total of \textbf{425\hspace{0.1em}889} cross-chain transactions with the following attributes:
+\medbreak
 \begin{minipage}[t]{0.48\textwidth}
     \begin{itemize}
         \item Source chain hash
@@ -102,7 +103,7 @@ The article \textit{Piecing Together the Jigsaw Puzzle of Transactions on Hetero
 \medbreak
 They design algorithms to identify and correlate these events across chains, overcoming challenges due to inconsistent timestamps, varying logging formats, and incomplete cross-chain records. The obtained dataset covers over 80 million cross-chain transactions collected from 13 bridges across seven blockchains between March 2021 and January 2024, involving 3.4 million distinct accounts and 8\hspace{0.1em}701 token contracts.
 \medbreak
-The authors used blockchain explorers, such as Chainbase\cite{chainbaseapi} or Etherscan\cite{etherscanapi}, as their primary data source due to their comprehensive coverage and standardized access to on-chain events across multiple blockchains. Explorers aggregate transaction records, event logs, and token movements, enabling researchers to reconstruct cross-chain flows with high fidelity. This approach was optimal because explorers provide reliable, up-to-date, and publicly accessible data, overcoming the challenges posed by heterogeneous ledger formats and inconsistent timestamping. In contrast, using Go-Ethereum nodes requires multiple requests to the node, which can lead to network congestion and significant data delays, regardless of whether using self-hosted or third-party nodes. Maintaining Go-Ethereum nodes across several blockchains also incurs high storage costs.
+The authors used blockchain explorers, such as Chainbase or Etherscan, as their primary data source due to their comprehensive coverage and standardized access to on-chain events across multiple blockchains. Explorers aggregate transaction records, event logs, and token movements, enabling researchers to reconstruct cross-chain flows with high fidelity. This approach was optimal because explorers provide reliable, up-to-date, and publicly accessible data, overcoming the challenges posed by heterogeneous ledger formats and inconsistent timestamping. In contrast, using Go-Ethereum nodes requires multiple requests to the node, which can lead to network congestion and significant data delays, regardless of whether using self-hosted or third-party nodes. Maintaining Go-Ethereum nodes across several blockchains also incurs high storage costs.
 \medbreak
 Furthermore, both explorers and Geth nodes can suffer from data integrity issues: network request failures, API rate limits, and excessive query frequency may result in missing or erroneous data. To mitigate these issues, when a Tx\_in cannot be matched, the authors calculate the corresponding block range on the source chain and initiate repetitive collection with Geth nodes. During this process, they discovered significant data inaccuracies in Chainbase, which were reported and confirmed by the Chainbase team. Overall, explorers offer the best trade-off for large-scale cross-chain data collection, but careful validation and fallback mechanisms are necessary to ensure data completeness and accuracy.
 \medbreak
@@ -137,24 +138,24 @@ To compare the related work presented, the following Table \ref{tab:related_work
         \textbf{Research}                                                         & \textbf{Dataset Size} & \textbf{Bridges/Chains} & \textbf{Analysis Type} & \textbf{Key Strength} & \textbf{Main Limitation} \\
         \hline
         XChainDataGen (Section \ref{sec:xchaindatagen})                           & 11M+ cctxs            & 5/11                    & Performance            &
-        \begin{tabular}[t]{@{}l@{}}Modular,\\ extensible\end{tabular}             &
-        \begin{tabular}[t]{@{}l@{}}EVM-only,\\ no security analysis\end{tabular}                                                                                                                                \\
+        \begin{tabular}[c]{@{}l@{}}Modular,\\ extensible\end{tabular}             &
+        \begin{tabular}[c]{@{}l@{}}EVM-only,\\ no security analysis\end{tabular}                                                                                                                                \\
         \hline
         XChainWatcher (Section \ref{sec:xchainwatcher})                           & 81K cctxs             & 2/3                     & Security               &
-        \begin{tabular}[t]{@{}l@{}}Rule-based\\ detection\end{tabular}            &
-        \begin{tabular}[t]{@{}l@{}}Protocol-specific\\ modeling\end{tabular}                                                                                                                                    \\
+        \begin{tabular}[c]{@{}l@{}}Rule-based\\ detection\end{tabular}            &
+        \begin{tabular}[c]{@{}l@{}}Protocol-specific\\ modeling\end{tabular}                                                                                                                                    \\
         \hline
         CrossAAD (Section \ref{sec:crossaad})                                     & 425K cctxs            & 1/93                    & Anomaly Detection      &
-        \begin{tabular}[t]{@{}l@{}}ML-based\\ classification\end{tabular}         &
-        \begin{tabular}[t]{@{}l@{}}Single bridge,\\ lower precision\end{tabular}                                                                                                                                \\
+        \begin{tabular}[c]{@{}l@{}}ML-based\\ classification\end{tabular}         &
+        \begin{tabular}[c]{@{}l@{}}Single bridge,\\ lower precision\end{tabular}                                                                                                                                \\
         \hline
         BlockMAP (Section \ref{sec:blockmap})                                     & 200K+ cctxs           & 1/6                     & Pattern Analysis       &
-        \begin{tabular}[t]{@{}l@{}}Real-world\\ deployment data\end{tabular}      &
-        \begin{tabular}[t]{@{}l@{}}Single protocol\\ scope\end{tabular}                                                                                                                                         \\
+        \begin{tabular}[c]{@{}l@{}}Real-world\\ deployment data\end{tabular}      &
+        \begin{tabular}[c]{@{}l@{}}Single protocol\\ scope\end{tabular}                                                                                                                                         \\
         \hline
         CCTX \& CrossAlert (Section \ref{sec:crossalert})                         & 80M+ cctxs            & 13/7                    & Comprehensive          &
-        \begin{tabular}[t]{@{}l@{}}Largest dataset,\\ broad coverage\end{tabular} &
-        \begin{tabular}[t]{@{}l@{}}Limited ground-truth,\\ simulation costs\end{tabular}                                                                                                                        \\
+        \begin{tabular}[c]{@{}l@{}}Largest dataset,\\ broad coverage\end{tabular} &
+        \begin{tabular}[c]{@{}l@{}}Limited ground-truth,\\ simulation costs\end{tabular}                                                                                                                        \\
         \hline
     \end{tabular}
     \caption{Comparison of Related Work: Key Characteristics and Trade-offs}
